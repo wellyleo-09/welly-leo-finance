@@ -1908,14 +1908,18 @@
         });
 
         // ========== INTERACTIVE 3D TUBES BACKGROUND ==========
+        let heroTubesApp = null;
+
         async function initHeroTubes() {
+            if (heroTubesApp) return;
             const canvas = document.getElementById('heroTubesCanvas');
             const host = document.querySelector('.hero-tubes-layer');
             if (!canvas || !host) return;
 
             try {
                 const module = await import('https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js');
-                if (!document.body.contains(canvas)) return;
+                // Batal jika canvas sudah diganti (pindah halaman) atau efek sudah menyala
+                if (!document.body.contains(canvas) || heroTubesApp) return;
 
                 const TubesCursor = module.default;
                 const app = TubesCursor(canvas, {
@@ -1927,6 +1931,8 @@
                         }
                     }
                 });
+
+                heroTubesApp = app;
 
                 if (app && app.tubes) {
                     canvas.addEventListener('click', () => {
@@ -1951,6 +1957,32 @@
             } else {
                 setTimeout(run, 600);
             }
+        }
+
+        // Matikan efek saat halaman landing disembunyikan (pindah ke Kalkulator).
+        // Canvas WebGL yang ikut display:none akan berukuran 0x0 dan tidak pulih sendiri,
+        // jadi canvas diganti baru dan efek dibuat ulang saat kembali ke Beranda.
+        function destroyHeroTubes() {
+            const canvas = document.getElementById('heroTubesCanvas');
+            if (heroTubesApp) {
+                try {
+                    if (typeof heroTubesApp.dispose === 'function') heroTubesApp.dispose();
+                    else if (heroTubesApp.three && typeof heroTubesApp.three.dispose === 'function') heroTubesApp.three.dispose();
+                } catch (e) { /* abaikan */ }
+                heroTubesApp = null;
+            }
+            if (canvas && canvas.parentNode) {
+                const fresh = document.createElement('canvas');
+                fresh.id = 'heroTubesCanvas';
+                canvas.parentNode.replaceChild(fresh, canvas);
+            }
+        }
+
+        // Nyalakan lagi saat kembali ke Beranda (tunggu layout selesai agar canvas punya ukuran)
+        function restoreHeroTubes() {
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (window.innerWidth < 768 || reduceMotion) return;
+            requestAnimationFrame(() => requestAnimationFrame(initHeroTubes));
         }
 
         // Counter Animation untuk Angka Statistik Hero Section
@@ -1981,6 +2013,9 @@
             if(targetPage) {
                 targetPage.classList.remove('hidden');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                if (pageId === 'landing') restoreHeroTubes();
+                else destroyHeroTubes();
             }
 
             document.getElementById('mobile-menu').classList.add('hidden');
