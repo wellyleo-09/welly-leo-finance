@@ -1060,7 +1060,7 @@
         
         <!-- HEADER TITLE SECTION -->
         <section class="pt-32 pb-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#0c121c] via-[#07090E] to-[#030407]">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-down" data-aos-duration="800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                 <span class="px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-widest">
                     Interactive Financial Suite
                 </span>
@@ -1073,27 +1073,27 @@
 
                 <!-- TABS NAVIGATION -->
                 <div class="flex flex-wrap justify-center gap-3 mt-10">
-                    <button onclick="switchCalc('krk')" id="tab-krk" class="calc-tab-btn active px-5 py-3 rounded-xl border border-slate-800 bg-obsidian-950 text-slate-300 font-bold text-xs flex items-center gap-2.5 transition-all">
+                    <button onclick="switchCalc('krk')" id="tab-krk" class="calc-tab-btn active px-5 py-3 rounded-xl border border-slate-800 bg-obsidian-950 text-slate-300 font-bold text-xs flex items-center gap-2.5 transition-all cursor-pointer">
                         <i class="fa-solid fa-building-columns text-gold-400 text-base"></i>
                         <span>1. Kalkulator Rekening Koran</span>
                     </button>
-                    <button onclick="switchCalc('cicilan')" id="tab-cicilan" class="calc-tab-btn px-5 py-3 rounded-xl border border-slate-800 bg-obsidian-950 text-slate-300 font-bold text-xs flex items-center gap-2.5 transition-all">
+                    <button onclick="switchCalc('cicilan')" id="tab-cicilan" class="calc-tab-btn px-5 py-3 rounded-xl border border-slate-800 bg-obsidian-950 text-slate-300 font-bold text-xs flex items-center gap-2.5 transition-all cursor-pointer">
                         <i class="fa-solid fa-hand-holding-dollar text-gold-400 text-base"></i>
                         <span>2. Kalkulator Cicilan</span>
                     </button>
-                    <button onclick="switchCalc('deposito')" id="tab-deposito" class="calc-tab-btn px-5 py-3 rounded-xl border border-slate-800 bg-obsidian-950 text-slate-300 font-bold text-xs flex items-center gap-2.5 transition-all">
+                    <button onclick="switchCalc('deposito')" id="tab-deposito" class="calc-tab-btn px-5 py-3 rounded-xl border border-slate-800 bg-obsidian-950 text-slate-300 font-bold text-xs flex items-center gap-2.5 transition-all cursor-pointer">
                         <i class="fa-solid fa-piggy-bank text-emerald-400 text-base"></i>
                         <span>3. Kalkulator Deposito</span>
                     </button>
-                    <button onclick="switchCalc('pensiun')" id="tab-pensiun" class="calc-tab-btn px-5 py-3 rounded-xl border border-slate-800 bg-obsidian-950 text-slate-300 font-bold text-xs flex items-center gap-2.5 transition-all">
+                    <button onclick="switchCalc('pensiun')" id="tab-pensiun" class="calc-tab-btn px-5 py-3 rounded-xl border border-slate-800 bg-obsidian-950 text-slate-300 font-bold text-xs flex items-center gap-2.5 transition-all cursor-pointer">
                         <i class="fa-solid fa-umbrella text-emerald-400 text-base"></i>
                         <span>4. Dana Pensiun</span>
                     </button>
-                    <button onclick="switchCalc('pendidikan')" id="tab-pendidikan" class="calc-tab-btn px-5 py-3 rounded-xl border border-slate-800 bg-obsidian-950 text-slate-300 font-bold text-xs flex items-center gap-2.5 transition-all">
+                    <button onclick="switchCalc('pendidikan')" id="tab-pendidikan" class="calc-tab-btn px-5 py-3 rounded-xl border border-slate-800 bg-obsidian-950 text-slate-300 font-bold text-xs flex items-center gap-2.5 transition-all cursor-pointer">
                         <i class="fa-solid fa-graduation-cap text-gold-400 text-base"></i>
                         <span>5. Dana Pendidikan</span>
                     </button>
-                    <button onclick="switchCalc('pesangon')" id="tab-pesangon" class="calc-tab-btn px-5 py-3 rounded-xl border border-slate-800 bg-obsidian-950 text-slate-300 font-bold text-xs flex items-center gap-2.5 transition-all">
+                    <button onclick="switchCalc('pesangon')" id="tab-pesangon" class="calc-tab-btn px-5 py-3 rounded-xl border border-slate-800 bg-obsidian-950 text-slate-300 font-bold text-xs flex items-center gap-2.5 transition-all cursor-pointer">
                         <i class="fa-solid fa-file-invoice-dollar text-emerald-400 text-base"></i>
                         <span>6. Dana Pesangon PHK (UU 27/2026)</span>
                     </button>
@@ -1104,7 +1104,7 @@
         <!-- CALCULATOR MAIN CONTAINER -->
         <section class="pb-24 bg-obsidian">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="morph-card p-6 sm:p-10 border-gold-500/20" data-aos="fade-up" data-aos-duration="800">
+                <div class="morph-card p-6 sm:p-10 border-gold-500/20">
 
                     <!-- 1. KALKULATOR REKENING KORAN (KRK) -->
                     <div id="calc-krk" class="calc-content space-y-8">
@@ -1120,22 +1120,22 @@
                             <div class="lg:col-span-5 space-y-4">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-300 mb-1">Plafon Kredit / Limit KRK (Rp)</label>
-                                    <input type="text" id="krk-plafon" oninput="formatInputFormatted(this); calcKRK();" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
-                                    <p id="krk-hint-plafon" class="text-[10px] text-emerald-400 mt-1">Terbilang: Rp 0</p>
+                                    <input type="text" id="krk-plafon" placeholder="Masukkan plafon kredit" oninput="formatInputFormatted(this); updateKrkTerbilang();" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
+                                    <p id="krk-hint-plafon" class="text-[10px] text-emerald-400 mt-1">Terbilang: -</p>
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-slate-300 mb-1">Baki Debet / Outstanding O/S (Rp)</label>
-                                    <input type="text" id="krk-os" oninput="formatInputFormatted(this); calcKRK();" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
-                                    <p id="krk-hint-os" class="text-[10px] text-emerald-400 mt-1">Terbilang: Rp 0</p>
+                                    <input type="text" id="krk-os" placeholder="Masukkan baki debet (O/S)" oninput="formatInputFormatted(this); updateKrkTerbilang();" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
+                                    <p id="krk-hint-os" class="text-[10px] text-emerald-400 mt-1">Terbilang: -</p>
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-slate-300 mb-1">Suku Bunga (% p.a.)</label>
-                                    <input type="number" id="krk-rate" step="0.01" oninput="calcKRK()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
+                                    <input type="number" id="krk-rate" step="0.01" placeholder="Contoh: 11.5" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
                                 </div>
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
                                         <label class="block text-xs font-bold text-slate-300 mb-1">Bulan</label>
-                                        <select id="krk-month" onchange="calcKRK()" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
+                                        <select id="krk-month" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
                                             <option value="" selected disabled>Pilih bulan</option>
                                             <option value="0">Januari</option>
                                             <option value="1">Februari</option>
@@ -1153,40 +1153,43 @@
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-slate-300 mb-1">Tahun</label>
-                                        <input type="number" id="krk-year" oninput="calcKRK()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
+                                        <input type="number" id="krk-year" placeholder="2026" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
                                     </div>
                                 </div>
                                 <div class="p-3 rounded-xl bg-obsidian-950 border border-slate-800 text-xs text-slate-400">
                                     <span class="text-gold-400 font-bold">Pembagi Hari:</span> 360 Hari / Tahun (Standar Baku KRK Perbankan)
                                 </div>
-                                <button onclick="calcKRK()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian-950 font-extrabold text-xs uppercase shadow-lg hover:scale-[1.01] transition-all">Hitung Bunga KRK</button>
+                                <div class="grid grid-cols-3 gap-2.5">
+                                    <button type="button" onclick="calcKRK()" class="col-span-2 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian-950 font-extrabold text-xs uppercase shadow-lg hover:scale-[1.01] transition-all cursor-pointer">Hitung Bunga KRK</button>
+                                    <button type="button" onclick="resetKRK()" class="py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs uppercase border border-slate-700 transition-all cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i>Reset</button>
+                                </div>
                             </div>
 
                             <div class="lg:col-span-7 space-y-4">
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div class="p-4 rounded-xl bg-obsidian-950 border border-slate-800">
                                         <span class="text-[11px] text-slate-400 block uppercase tracking-wider">Bunga Harian</span>
-                                        <span id="res-krk-harian" class="text-xl font-black text-gold-400">Rp 0</span>
+                                        <span id="res-krk-harian" class="text-xl font-black text-gold-400">-</span>
                                         <p class="text-[10px] text-slate-500 mt-1 font-mono">(O/S × Bunga) / 360</p>
                                     </div>
                                     <div class="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30">
                                         <span class="text-[11px] text-emerald-300 block uppercase tracking-wider">Total Bunga Bulan Berjalan</span>
-                                        <span id="res-krk-total" class="text-2xl font-black text-emerald-400">Rp 0</span>
+                                        <span id="res-krk-total" class="text-2xl font-black text-emerald-400">-</span>
                                         <p id="res-krk-periode" class="text-[10px] text-emerald-300/70 mt-1">Akumulasi Bunga</p>
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-3 gap-3">
                                     <div class="p-3 rounded-xl bg-obsidian-950 border border-slate-800 text-center">
                                         <span class="text-[10px] text-slate-400 block">Penggunaan Plafon</span>
-                                        <span id="res-krk-penggunaan" class="text-base font-bold text-white">0%</span>
+                                        <span id="res-krk-penggunaan" class="text-base font-bold text-white">-</span>
                                     </div>
                                     <div class="p-3 rounded-xl bg-obsidian-950 border border-slate-800 text-center">
                                         <span class="text-[10px] text-slate-400 block">Sisa Limit</span>
-                                        <span id="res-krk-sisa" class="text-base font-bold text-white">Rp 0</span>
+                                        <span id="res-krk-sisa" class="text-base font-bold text-white">-</span>
                                     </div>
                                     <div class="p-3 rounded-xl bg-obsidian-950 border border-slate-800 text-center">
                                         <span class="text-[10px] text-slate-400 block">O/S + Bunga</span>
-                                        <span id="res-krk-kewajiban" class="text-base font-bold text-gold-400">Rp 0</span>
+                                        <span id="res-krk-kewajiban" class="text-base font-bold text-gold-400">-</span>
                                     </div>
                                 </div>
 
@@ -1208,6 +1211,7 @@
                                                 </tr>
                                             </thead>
                                             <tbody id="res-krk-table" class="divide-y divide-slate-800/60 text-slate-300">
+                                                <tr><td colspan="4" class="p-4 text-center text-slate-500">Isi data lalu klik "Hitung Bunga KRK"</td></tr>
                                             </tbody>
                                         </table>
                                     </div>
@@ -1217,7 +1221,7 @@
                                     <span class="font-bold text-gold-400 flex items-center gap-1.5">
                                         <i class="fa-solid fa-square-poll-vertical"></i> Catatan Profesional Welly Leo:
                                     </span>
-                                    <p id="res-krk-summary" class="text-slate-300 leading-relaxed"></p>
+                                    <p id="res-krk-summary" class="text-slate-400 leading-relaxed">Silakan isi Baki Debet (O/S) dan Suku Bunga, lalu klik "Hitung Bunga KRK".</p>
                                 </div>
                             </div>
                         </div>
@@ -1237,21 +1241,21 @@
                             <div class="lg:col-span-5 space-y-4">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-300 mb-1">Jumlah Pinjaman / Plafond (Rp)</label>
-                                    <input type="text" id="cicilan-principal" oninput="formatInputFormatted(this); calcCicilan();" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
+                                    <input type="text" id="cicilan-principal" placeholder="Masukkan jumlah pinjaman" oninput="formatInputFormatted(this)" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
                                 </div>
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
                                         <label class="block text-xs font-bold text-slate-300 mb-1">Suku Bunga (% p.a.)</label>
-                                        <input type="number" id="cicilan-rate" step="0.1" oninput="calcCicilan()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
+                                        <input type="number" id="cicilan-rate" step="0.1" placeholder="Contoh: 8.5" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-slate-300 mb-1">Tenor (Tahun, maks 30)</label>
-                                        <input type="number" id="cicilan-tenure" min="1" max="30" oninput="calcCicilan()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
+                                        <input type="number" id="cicilan-tenure" min="1" max="30" placeholder="Contoh: 10" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
                                     </div>
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-slate-300 mb-1">Skema Bunga</label>
-                                    <select id="cicilan-type" onchange="calcCicilan()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
+                                    <select id="cicilan-type" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
                                         <option value="" selected disabled>Pilih skema bunga</option>
                                         <option value="anuitas">Anuitas (Efektif - Standar Bank)</option>
                                         <option value="flat">Flat (Bunga Tetap)</option>
@@ -1259,29 +1263,32 @@
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-slate-300 mb-1">Pendapatan Bulanan (Rp) <span class="text-emerald-400 font-normal">(wajib untuk DBR)</span></label>
-                                    <input type="text" id="cicilan-income" oninput="formatInputFormatted(this); calcCicilan();" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
+                                    <input type="text" id="cicilan-income" placeholder="Masukkan pendapatan bulanan" oninput="formatInputFormatted(this)" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-slate-300 mb-1">Angsuran Lain per Bulan (Rp) <span class="text-slate-500 font-normal">(opsional)</span></label>
-                                    <input type="text" id="cicilan-existing" oninput="formatInputFormatted(this); calcCicilan();" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
+                                    <input type="text" id="cicilan-existing" placeholder="Masukkan angsuran lain" oninput="formatInputFormatted(this)" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
                                 </div>
-                                <button onclick="calcCicilan()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian-950 font-extrabold text-xs uppercase shadow-lg hover:scale-[1.01] transition-all">Hitung Angsuran & DBR</button>
+                                <div class="grid grid-cols-3 gap-2.5">
+                                    <button type="button" onclick="calcCicilan()" class="col-span-2 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian-950 font-extrabold text-xs uppercase shadow-lg hover:scale-[1.01] transition-all cursor-pointer">Hitung Angsuran & DBR</button>
+                                    <button type="button" onclick="resetCicilan()" class="py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs uppercase border border-slate-700 transition-all cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i>Reset</button>
+                                </div>
                             </div>
 
                             <div class="lg:col-span-7 bg-obsidian-950/90 rounded-2xl p-6 border border-slate-800 space-y-4">
                                 <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block border-b border-slate-800 pb-2">Rincian & Beban Pinjaman</span>
                                 <div class="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30">
                                     <span class="text-xs text-emerald-300 font-semibold block">Angsuran Bulanan:</span>
-                                    <span id="res-cicilan-monthly" class="text-3xl font-black text-emerald-400">Rp 0</span>
+                                    <span id="res-cicilan-monthly" class="text-3xl font-black text-emerald-400">-</span>
                                 </div>
                                 <div class="grid grid-cols-2 gap-3 text-xs">
                                     <div class="p-3 rounded-xl bg-obsidian-900 border border-slate-800">
                                         <span class="text-[11px] text-slate-400 block">Total Bunga:</span>
-                                        <span id="res-cicilan-interest" class="font-bold text-gold-400 text-base">Rp 0</span>
+                                        <span id="res-cicilan-interest" class="font-bold text-gold-400 text-base">-</span>
                                     </div>
                                     <div class="p-3 rounded-xl bg-obsidian-900 border border-slate-800">
                                         <span class="text-[11px] text-slate-400 block">Total Pokok + Bunga:</span>
-                                        <span id="res-cicilan-total" class="font-bold text-white text-base">Rp 0</span>
+                                        <span id="res-cicilan-total" class="font-bold text-white text-base">-</span>
                                     </div>
                                     <div class="p-3 rounded-xl bg-obsidian-900 border border-slate-800">
                                         <span class="text-[11px] text-slate-400 block">DBR (Debt Burden Ratio):</span>
@@ -1296,7 +1303,7 @@
                                     <span class="font-bold text-gold-400 flex items-center gap-1.5 text-sm">
                                         <i class="fa-solid fa-chart-pie"></i> Rekomendasi Profesional Welly Leo
                                     </span>
-                                    <div id="cicilan-rec" class="text-slate-300 leading-relaxed space-y-2"></div>
+                                    <div id="cicilan-rec" class="text-slate-400 leading-relaxed space-y-2">Silakan isi jumlah pinjaman, suku bunga, dan tenor, lalu klik "Hitung Angsuran & DBR".</div>
                                     <p id="cicilan-sum" class="text-slate-400 leading-relaxed"></p>
                                 </div>
                             </div>
@@ -1316,7 +1323,9 @@
                                                 <th class="py-2.5 px-3 text-right">Sisa Pokok</th>
                                             </tr>
                                         </thead>
-                                        <tbody id="cicilan-table-body" class="divide-y divide-slate-800/60"></tbody>
+                                        <tbody id="cicilan-table-body" class="divide-y divide-slate-800/60">
+                                            <tr><td colspan="5" class="p-4 text-center text-slate-500 font-sans">Isi data lalu klik "Hitung Angsuran & DBR"</td></tr>
+                                        </tbody>
                                     </table>
                                 </div>
                             </div>
@@ -1346,12 +1355,12 @@
                                     </div>
                                     <div id="depo-kurs-wrap" class="hidden">
                                         <label class="block text-xs font-bold text-slate-300 mb-1">Kurs USD ke IDR (asumsi)</label>
-                                        <input type="text" id="depo-kurs" oninput="formatInputFormatted(this); calcDeposito();" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
+                                        <input type="text" id="depo-kurs" placeholder="Contoh: 16.500" oninput="formatInputFormatted(this)" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                     </div>
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-slate-300 mb-1">Penempatan Pokok per Periode</label>
-                                    <input type="text" id="depo-amount" oninput="formatInputFormatted(this); calcDeposito();" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
+                                    <input type="text" id="depo-amount" placeholder="Masukkan nominal setoran" oninput="formatInputFormatted(this)" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                 </div>
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
@@ -1364,13 +1373,13 @@
                                     </div>
                                     <div>
                                         <label id="depo-deposit-label" class="block text-xs font-bold text-slate-300 mb-1">Lama Setoran (1–20 Tahun)</label>
-                                        <input type="number" id="depo-deposit-n" min="1" max="20" onchange="toggleDepoFreq()" oninput="calcDeposito()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
+                                        <input type="number" id="depo-deposit-n" min="1" max="20" placeholder="Contoh: 5" onchange="toggleDepoFreq()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
                                         <label id="depo-tenor-label" class="block text-xs font-bold text-slate-300 mb-1">Total Tenor Compounding (Tahun)</label>
-                                        <select id="depo-tenor-sel" onchange="calcDeposito()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
+                                        <select id="depo-tenor-sel" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                             <option value="" selected disabled>Pilih tenor</option>
                                             <option value="5">5</option>
                                             <option value="10">10</option>
@@ -1386,60 +1395,64 @@
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-slate-300 mb-1">Suku Bunga p.a. (%)</label>
-                                        <input type="number" id="depo-rate" step="0.1" oninput="calcDeposito()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
+                                        <input type="number" id="depo-rate" step="0.1" placeholder="Contoh: 5.5" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
                                         <label class="block text-xs font-bold text-slate-300 mb-1">Usia Awal <span class="text-slate-500 font-normal">(opsional)</span></label>
-                                        <input type="number" id="depo-age" min="0" max="100" oninput="calcDeposito()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
+                                        <input type="number" id="depo-age" min="0" max="100" placeholder="Contoh: 35" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-slate-300 mb-1">Asumsi Inflasi p.a. (%)</label>
-                                        <input type="number" id="depo-infl" step="0.1" oninput="calcDeposito()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
+                                        <input type="number" id="depo-infl" step="0.1" placeholder="Contoh: 3.5" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                     </div>
                                 </div>
                                 <p class="text-[11px] text-slate-500">Bunga dikapitalisasi tiap periode. PPh final bunga 20%. Setoran bulanan: 1–12 bulan. Setoran tahunan: 1–20 tahun.</p>
+                                <div class="grid grid-cols-3 gap-2.5">
+                                    <button type="button" onclick="calcDeposito()" class="col-span-2 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-extrabold text-xs uppercase shadow-lg hover:scale-[1.01] transition-all cursor-pointer">Hitung Proyeksi Deposito</button>
+                                    <button type="button" onclick="resetDeposito()" class="py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs uppercase border border-slate-700 transition-all cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i>Reset</button>
+                                </div>
                             </div>
 
                             <div class="lg:col-span-7 bg-obsidian-950/90 rounded-2xl p-6 border border-slate-800 space-y-4">
                                 <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block border-b border-slate-800 pb-2">Proyeksi Deposito Compounding</span>
                                 <div class="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30">
                                     <span class="text-xs text-emerald-300 font-semibold block">Nilai Akhir (Pokok + Bunga Bersih)</span>
-                                    <span id="depo-o-final" class="text-2xl font-black text-emerald-400">Rp 0</span>
-                                    <span id="depo-idr-wrap" class="hidden block text-xs text-emerald-300/80 mt-1">Setara <span id="depo-o-idr">Rp 0</span></span>
+                                    <span id="depo-o-final" class="text-2xl font-black text-emerald-400">-</span>
+                                    <span id="depo-idr-wrap" class="hidden block text-xs text-emerald-300/80 mt-1">Setara <span id="depo-o-idr">-</span></span>
                                 </div>
                                 <div class="grid grid-cols-2 gap-3 text-xs">
                                     <div class="p-3 rounded-xl bg-obsidian-900 border border-slate-800">
                                         <span class="text-[11px] text-slate-400 block">Total Modal Disetor</span>
-                                        <span id="depo-o-modal" class="font-bold text-white text-base">Rp 0</span>
+                                        <span id="depo-o-modal" class="font-bold text-white text-base">-</span>
                                     </div>
                                     <div class="p-3 rounded-xl bg-obsidian-900 border border-slate-800">
                                         <span class="text-[11px] text-slate-400 block">Total Bunga Kotor</span>
-                                        <span id="depo-o-gross" class="font-bold text-gold-400 text-base">Rp 0</span>
+                                        <span id="depo-o-gross" class="font-bold text-gold-400 text-base">-</span>
                                     </div>
                                     <div class="p-3 rounded-xl bg-obsidian-900 border border-slate-800">
                                         <span class="text-[11px] text-slate-400 block">PPh Final 20%</span>
-                                        <span id="depo-o-tax" class="font-bold text-rose-400 text-base">Rp 0</span>
+                                        <span id="depo-o-tax" class="font-bold text-rose-400 text-base">-</span>
                                     </div>
                                     <div class="p-3 rounded-xl bg-obsidian-900 border border-slate-800">
                                         <span class="text-[11px] text-slate-400 block">Total Bunga Bersih</span>
-                                        <span id="depo-o-net" class="font-bold text-emerald-400 text-base">Rp 0</span>
+                                        <span id="depo-o-net" class="font-bold text-emerald-400 text-base">-</span>
                                     </div>
                                     <div class="p-3 rounded-xl bg-obsidian-900 border border-slate-800">
                                         <span class="text-[11px] text-slate-400 block">Imbal Hasil Bersih Efektif p.a.</span>
-                                        <span id="depo-o-eff" class="font-bold text-white text-base">0%</span>
+                                        <span id="depo-o-eff" class="font-bold text-white text-base">-</span>
                                     </div>
                                     <div class="p-3 rounded-xl bg-obsidian-900 border border-slate-800">
                                         <span class="text-[11px] text-slate-400 block">Imbal Hasil Riil p.a.</span>
-                                        <span id="depo-o-real" class="font-bold text-white text-base">0%</span>
+                                        <span id="depo-o-real" class="font-bold text-white text-base">-</span>
                                     </div>
                                 </div>
                                 <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-xs space-y-2">
                                     <span class="font-bold text-gold-400 flex items-center gap-1.5 text-sm">
                                         <i class="fa-solid fa-chart-line"></i> Rekomendasi Profesional Welly Leo
                                     </span>
-                                    <div id="depo-rec" class="text-slate-300 leading-relaxed space-y-2"></div>
+                                    <div id="depo-rec" class="text-slate-400 leading-relaxed space-y-2">Silakan isi penempatan pokok, tenor, dan suku bunga, lalu klik "Hitung Proyeksi Deposito".</div>
                                     <p id="depo-sum" class="text-slate-400 leading-relaxed"></p>
                                 </div>
                             </div>
@@ -1463,7 +1476,9 @@
                                                 <th class="py-2.5 px-2 text-right">Pokok + Bunga</th>
                                             </tr>
                                         </thead>
-                                        <tbody id="depo-table-body" class="divide-y divide-slate-800/60"></tbody>
+                                        <tbody id="depo-table-body" class="divide-y divide-slate-800/60">
+                                            <tr><td colspan="9" class="p-4 text-center text-slate-500 font-sans">Isi data lalu klik "Hitung Proyeksi Deposito"</td></tr>
+                                        </tbody>
                                     </table>
                                 </div>
                             </div>
@@ -1483,33 +1498,36 @@
                             <div class="lg:col-span-5 space-y-4">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-300 mb-1">Pengeluaran Bulanan Saat Ini (Rp)</label>
-                                    <input type="text" id="pensiun-exp" oninput="formatInputFormatted(this); calcPensiun();" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
+                                    <input type="text" id="pensiun-exp" placeholder="Masukkan pengeluaran bulanan" oninput="formatInputFormatted(this)" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                 </div>
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
                                         <label class="block text-xs font-bold text-slate-300 mb-1">Usia Saat Ini</label>
-                                        <input type="number" id="pensiun-age-curr" oninput="calcPensiun()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
+                                        <input type="number" id="pensiun-age-curr" placeholder="Contoh: 35" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-slate-300 mb-1">Usia Pensiun Target</label>
-                                        <input type="number" id="pensiun-age-ret" oninput="calcPensiun()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
+                                        <input type="number" id="pensiun-age-ret" placeholder="Contoh: 55" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
                                         <label class="block text-xs font-bold text-slate-300 mb-1">Lama Pensiun (Tahun)</label>
-                                        <input type="number" id="pensiun-duration" oninput="calcPensiun()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
+                                        <input type="number" id="pensiun-duration" placeholder="Contoh: 20" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-slate-300 mb-1">Asumsi Inflasi (% / thn)</label>
-                                        <input type="number" id="pensiun-inflation" step="0.1" oninput="calcPensiun()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
+                                        <input type="number" id="pensiun-inflation" step="0.1" placeholder="Contoh: 5" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                     </div>
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-slate-300 mb-1">Asumsi Return Investasi (% / thn)</label>
-                                    <input type="number" id="pensiun-return" step="0.1" oninput="calcPensiun()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
+                                    <input type="number" id="pensiun-return" step="0.1" placeholder="Contoh: 8" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                 </div>
-                                <button onclick="calcPensiun()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-extrabold text-xs uppercase shadow-lg hover:scale-[1.01] transition-all">Hitung Modal Pensiun</button>
+                                <div class="grid grid-cols-3 gap-2.5">
+                                    <button type="button" onclick="calcPensiun()" class="col-span-2 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-extrabold text-xs uppercase shadow-lg hover:scale-[1.01] transition-all cursor-pointer">Hitung Modal Pensiun</button>
+                                    <button type="button" onclick="resetPensiun()" class="py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs uppercase border border-slate-700 transition-all cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i>Reset</button>
+                                </div>
                             </div>
 
                             <div class="lg:col-span-7 bg-obsidian-950/90 rounded-2xl p-6 border border-slate-800 flex flex-col justify-between">
@@ -1518,16 +1536,16 @@
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div class="p-3.5 rounded-xl bg-obsidian-900 border border-slate-800">
                                             <span class="text-[11px] text-slate-400 block">Pengeluaran Bulanan Saat Pensiun:</span>
-                                            <span id="res-pensiun-monthly" class="text-lg font-bold text-gold-400">Rp 0</span>
+                                            <span id="res-pensiun-monthly" class="text-lg font-bold text-gold-400">-</span>
                                         </div>
                                         <div class="p-3.5 rounded-xl bg-obsidian-900 border border-slate-800">
                                             <span class="text-[11px] text-slate-400 block">Target Total Modal Pensiun:</span>
-                                            <span id="res-pensiun-total" class="text-xl font-black text-emerald-400">Rp 0</span>
+                                            <span id="res-pensiun-total" class="text-xl font-black text-emerald-400">-</span>
                                         </div>
                                     </div>
                                     <div class="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30">
                                         <span class="text-[11px] text-emerald-300 font-semibold block">Investasi Bulanan s.d Usia Pensiun:</span>
-                                        <span id="res-pensiun-saving" class="text-2xl font-black text-white">Rp 0 / bulan</span>
+                                        <span id="res-pensiun-saving" class="text-2xl font-black text-white">-</span>
                                     </div>
                                 </div>
 
@@ -1536,7 +1554,9 @@
                                         <div class="w-6 h-6 rounded-md bg-gold-500 text-obsidian-950 font-black flex items-center justify-center text-xs">WL</div>
                                         <h4 class="text-xs font-extrabold text-gold-400 uppercase tracking-wider">Analisis & Rekomendasi Profesional Welly Leo</h4>
                                     </div>
-                                    <div id="res-pensiun-analysis" class="text-xs text-slate-300 space-y-2 leading-relaxed"></div>
+                                    <div id="res-pensiun-analysis" class="text-xs text-slate-400 space-y-2 leading-relaxed">
+                                        Silakan isi pengeluaran bulanan, usia, dan asumsi inflasi/return, lalu klik "Hitung Modal Pensiun".
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1555,29 +1575,32 @@
                             <div class="lg:col-span-5 space-y-4">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-300 mb-1">Biaya Masuk/Sekolah Hari Ini (Rp)</label>
-                                    <input type="text" id="edu-cost" oninput="formatInputFormatted(this); calcPendidikan();" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
+                                    <input type="text" id="edu-cost" placeholder="Masukkan biaya hari ini" oninput="formatInputFormatted(this)" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
                                 </div>
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
                                         <label class="block text-xs font-bold text-slate-300 mb-1">Usia Anak Sekarang</label>
-                                        <input type="number" id="edu-age-curr" oninput="calcPendidikan()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
+                                        <input type="number" id="edu-age-curr" placeholder="Contoh: 5" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-slate-300 mb-1">Usia Target Jenjang</label>
-                                        <input type="number" id="edu-age-target" oninput="calcPendidikan()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
+                                        <input type="number" id="edu-age-target" placeholder="Contoh: 18" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
                                         <label class="block text-xs font-bold text-slate-300 mb-1">Inflasi Pendidikan (%/thn)</label>
-                                        <input type="number" id="edu-inflation" step="0.1" oninput="calcPendidikan()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
+                                        <input type="number" id="edu-inflation" step="0.1" placeholder="Contoh: 12" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-slate-300 mb-1">Return Investasi (%/thn)</label>
-                                        <input type="number" id="edu-return" step="0.1" oninput="calcPendidikan()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
+                                        <input type="number" id="edu-return" step="0.1" placeholder="Contoh: 8" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-gold-500 outline-none">
                                     </div>
                                 </div>
-                                <button onclick="calcPendidikan()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian-950 font-extrabold text-xs uppercase shadow-lg hover:scale-[1.01] transition-all">Hitung Dana Pendidikan</button>
+                                <div class="grid grid-cols-3 gap-2.5">
+                                    <button type="button" onclick="calcPendidikan()" class="col-span-2 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian-950 font-extrabold text-xs uppercase shadow-lg hover:scale-[1.01] transition-all cursor-pointer">Hitung Dana Pendidikan</button>
+                                    <button type="button" onclick="resetPendidikan()" class="py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs uppercase border border-slate-700 transition-all cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i>Reset</button>
+                                </div>
                             </div>
 
                             <div class="lg:col-span-7 bg-obsidian-950/90 rounded-2xl p-6 border border-slate-800 flex flex-col justify-between">
@@ -1586,16 +1609,16 @@
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div class="p-3.5 rounded-xl bg-obsidian-900 border border-slate-800">
                                             <span class="text-[11px] text-slate-400 block">Sisa Horizon Waktu:</span>
-                                            <span id="res-edu-years" class="text-lg font-bold text-white">0 Tahun</span>
+                                            <span id="res-edu-years" class="text-lg font-bold text-white">-</span>
                                         </div>
                                         <div class="p-3.5 rounded-xl bg-obsidian-900 border border-slate-800">
                                             <span class="text-[11px] text-slate-400 block">Estimasi Biaya Masa Depan:</span>
-                                            <span id="res-edu-future" class="text-xl font-black text-gold-400">Rp 0</span>
+                                            <span id="res-edu-future" class="text-xl font-black text-gold-400">-</span>
                                         </div>
                                     </div>
                                     <div class="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30">
                                         <span class="text-[11px] text-emerald-300 font-semibold block">Alokasi Menabung/Investasi Bulanan Required:</span>
-                                        <span id="res-edu-monthly" class="text-2xl font-black text-emerald-400">Rp 0 / bulan</span>
+                                        <span id="res-edu-monthly" class="text-2xl font-black text-emerald-400">-</span>
                                     </div>
                                 </div>
 
@@ -1603,7 +1626,7 @@
                                     <span class="font-bold text-gold-400 flex items-center gap-1.5">
                                         <i class="fa-solid fa-square-poll-vertical"></i> Kesimpulan Perencanaan Dana Pendidikan:
                                     </span>
-                                    <p id="res-edu-summary" class="text-slate-300 leading-relaxed"></p>
+                                    <p id="res-edu-summary" class="text-slate-400 leading-relaxed">Silakan isi biaya hari ini, usia anak, dan usia target, lalu klik "Hitung Dana Pendidikan".</p>
                                 </div>
                             </div>
                         </div>
@@ -1617,7 +1640,7 @@
                                     Biaya pendidikan naik lebih cepat dari inflasi umum, biasanya <strong>10–15% per tahun</strong>. Karena itu, biaya sekolah atau kuliah hari ini tidak bisa dipakai langsung sebagai target akhir.
                                 </p>
                                 <div class="p-3.5 rounded-xl bg-obsidian-950 border border-slate-800 text-xs text-gold-300 font-mono">
-                                    $$\text{Biaya Nanti} = \text{Biaya Hari Ini} \times (1 + \text{Inflasi Pendidikan})^{\text{Tahun}}$$
+                                    Biaya Nanti = Biaya Hari Ini × (1 + Inflasi Pendidikan) ^ Tahun
                                 </div>
                                 <ul class="text-xs text-slate-400 space-y-1.5 list-disc pl-4">
                                     <li><strong>Biaya hari ini dinaikkan dengan inflasi pendidikan.</strong></li>
@@ -1674,15 +1697,15 @@
                             <div class="lg:col-span-5 space-y-4">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-300 mb-1">Gaji Pokok + Tunjangan Tetap (Rp)</label>
-                                    <input type="text" id="pesangon-gaji" oninput="formatInputFormatted(this); calcPesangon();" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
+                                    <input type="text" id="pesangon-gaji" placeholder="Masukkan upah bulanan" oninput="formatInputFormatted(this)" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-slate-300 mb-1">Masa Kerja (Tahun)</label>
-                                    <input type="number" id="pesangon-years" step="0.5" oninput="calcPesangon()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
+                                    <input type="number" id="pesangon-years" step="0.5" placeholder="Contoh: 8" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-slate-300 mb-1">Alasan PHK (Sesuai UU No. 27/2026)</label>
-                                    <select id="pesangon-reason" onchange="calcPesangon()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
+                                    <select id="pesangon-reason" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                         <option value="" selected disabled>Pilih alasan PHK</option>
                                         <option value="pensiun">Memasuki Usia Pensiun (2× UP + 1× UPMK) — Pasal 247</option>
                                         <option value="merger_tolak">Merger/Akuisisi: Pengusaha Menolak (2× UP + 1× UPMK) — Pasal 236</option>
@@ -1696,10 +1719,13 @@
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-slate-300 mb-1">Uang Penggantian Hak (UPH) & Uang Pisah (Rp)</label>
-                                    <input type="text" id="pesangon-uph" oninput="formatInputFormatted(this); calcPesangon();" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
+                                    <input type="text" id="pesangon-uph" placeholder="Masukkan UPH / uang pisah (opsional)" oninput="formatInputFormatted(this)" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                     <p class="text-[10px] text-slate-400 mt-1">Catatan UU 27/2026: Uang pisah resign/mangkir minimal 1 bulan upah jika belum diatur di PK/PP/PKB.</p>
                                 </div>
-                                <button onclick="calcPesangon()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-extrabold text-xs uppercase shadow-lg hover:scale-[1.01] transition-all">Hitung Hak Pesangon (UU 27/2026)</button>
+                                <div class="grid grid-cols-3 gap-2.5">
+                                    <button type="button" onclick="calcPesangon()" class="col-span-2 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-extrabold text-xs uppercase shadow-lg hover:scale-[1.01] transition-all cursor-pointer">Hitung Hak Pesangon (UU 27/2026)</button>
+                                    <button type="button" onclick="resetPesangon()" class="py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs uppercase border border-slate-700 transition-all cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i>Reset</button>
+                                </div>
                             </div>
 
                             <div class="lg:col-span-7 bg-obsidian-950/90 rounded-2xl p-6 border border-slate-800 flex flex-col justify-between">
@@ -1708,24 +1734,24 @@
                                     <div class="grid grid-cols-2 gap-3 text-xs">
                                         <div class="p-3 rounded-xl bg-obsidian-900 border border-slate-800">
                                             <span class="text-[10px] text-slate-400 block">Uang Pesangon (UP):</span>
-                                            <span id="res-pesangon-up" class="font-bold text-white text-sm">Rp 0</span>
+                                            <span id="res-pesangon-up" class="font-bold text-white text-sm">-</span>
                                         </div>
                                         <div class="p-3 rounded-xl bg-obsidian-900 border border-slate-800">
                                             <span class="text-[10px] text-slate-400 block">Uang Penghargaan (UPMK):</span>
-                                            <span id="res-pesangon-upmk" class="font-bold text-white text-sm">Rp 0</span>
+                                            <span id="res-pesangon-upmk" class="font-bold text-white text-sm">-</span>
                                         </div>
                                     </div>
                                     <div class="p-3.5 rounded-xl bg-obsidian-900 border border-slate-800 flex justify-between items-center">
                                         <span class="text-xs text-slate-400">Total Kompensasi Bruto:</span>
-                                        <span id="res-pesangon-bruto" class="text-base font-bold text-gold-400">Rp 0</span>
+                                        <span id="res-pesangon-bruto" class="text-base font-bold text-gold-400">-</span>
                                     </div>
                                     <div class="p-3.5 rounded-xl bg-rose-950/20 border border-rose-500/30 flex justify-between items-center">
                                         <span class="text-xs text-rose-300">Potongan Pajak PPh 21 Final:</span>
-                                        <span id="res-pesangon-tax" class="text-base font-bold text-rose-400">- Rp 0</span>
+                                        <span id="res-pesangon-tax" class="text-base font-bold text-rose-400">-</span>
                                     </div>
                                     <div class="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/40 flex justify-between items-center">
                                         <span class="text-xs font-bold text-emerald-300">Total Pesangon Bersih (Netto):</span>
-                                        <span id="res-pesangon-netto" class="text-2xl font-black text-emerald-400">Rp 0</span>
+                                        <span id="res-pesangon-netto" class="text-2xl font-black text-emerald-400">-</span>
                                     </div>
                                 </div>
 
@@ -1733,7 +1759,7 @@
                                     <span class="font-bold text-emerald-400 flex items-center gap-1.5">
                                         <i class="fa-solid fa-square-poll-vertical"></i> Analisis Regulasi & Rekomendasi Welly Leo:
                                     </span>
-                                    <p id="res-pesangon-summary" class="text-slate-300 leading-relaxed"></p>
+                                    <p id="res-pesangon-summary" class="text-slate-400 leading-relaxed">Silakan isi gaji, masa kerja, dan pilih alasan PHK, lalu klik "Hitung Hak Pesangon (UU 27/2026)".</p>
                                 </div>
                             </div>
                         </div>
@@ -2065,9 +2091,17 @@
 
         function getRawNumber(id) {
             const el = document.getElementById(id);
-            if (!el) return 0;
+            if (!el) return null;
             const val = el.value.replace(/\D/g, '');
-            return val ? parseFloat(val) : 0;
+            if (val === '') return null;
+            return parseFloat(val);
+        }
+
+        function getFloatInput(id) {
+            const el = document.getElementById(id);
+            if (!el || el.value.trim() === '') return null;
+            const parsed = parseFloat(el.value);
+            return Number.isNaN(parsed) ? null : parsed;
         }
 
         function switchCalc(calcId) {
@@ -2078,13 +2112,532 @@
             document.getElementById('tab-' + calcId).classList.add('active');
         }
 
-        // 5. Kalkulator Dana Pendidikan Logic
+        // 1. Kalkulator Rekening Koran (KRK)
+        function getTerbilangRingkas(num) {
+            if (num === null || isNaN(num)) return "-";
+            if (num === 0) return "Rp 0";
+            if (num >= 1e12) return (num / 1e12).toFixed(2).replace('.00', '') + " Triliun";
+            if (num >= 1e9) return (num / 1e9).toFixed(2).replace('.00', '') + " Miliar";
+            if (num >= 1e6) return (num / 1e6).toFixed(2).replace('.00', '') + " Juta";
+            if (num >= 1e3) return (num / 1e3).toFixed(2).replace('.00', '') + " Ribu";
+            return num.toString();
+        }
+
+        function updateKrkTerbilang() {
+            const plafon = getRawNumber('krk-plafon');
+            const os = getRawNumber('krk-os');
+            const hintP = document.getElementById('krk-hint-plafon');
+            const hintO = document.getElementById('krk-hint-os');
+            if (hintP) hintP.textContent = "Terbilang: " + getTerbilangRingkas(plafon);
+            if (hintO) hintO.textContent = "Terbilang: " + getTerbilangRingkas(os);
+        }
+
+        function resetKRK() {
+            ['krk-plafon', 'krk-os', 'krk-rate', 'krk-month', 'krk-year'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            updateKrkTerbilang();
+            document.getElementById('res-krk-harian').textContent = '-';
+            document.getElementById('res-krk-total').textContent = '-';
+            document.getElementById('res-krk-periode').textContent = 'Akumulasi Bunga';
+            document.getElementById('res-krk-penggunaan').textContent = '-';
+            document.getElementById('res-krk-sisa').textContent = '-';
+            document.getElementById('res-krk-kewajiban').textContent = '-';
+            document.getElementById('res-krk-badge').textContent = '-';
+            document.getElementById('res-krk-table').innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-500">Isi data lalu klik "Hitung Bunga KRK"</td></tr>`;
+            const summaryEl = document.getElementById('res-krk-summary');
+            summaryEl.classList.remove('text-slate-300');
+            summaryEl.classList.add('text-slate-400');
+            summaryEl.textContent = 'Silakan isi Baki Debet (O/S) dan Suku Bunga, lalu klik "Hitung Bunga KRK".';
+        }
+
+        function calcKRK() {
+            const plafonRaw = getRawNumber('krk-plafon');
+            const osRaw = getRawNumber('krk-os');
+            const rateRaw = getFloatInput('krk-rate');
+            const monthVal = document.getElementById('krk-month').value;
+            const yearRaw = getFloatInput('krk-year');
+
+            updateKrkTerbilang();
+
+            if (osRaw === null || osRaw <= 0 || rateRaw === null || rateRaw <= 0) {
+                const summaryEl = document.getElementById('res-krk-summary');
+                summaryEl.classList.remove('text-slate-400');
+                summaryEl.classList.add('text-amber-300');
+                summaryEl.textContent = 'Isi Baki Debet (O/S) dan Suku Bunga (% p.a.) lebih dari 0 terlebih dahulu, lalu klik "Hitung Bunga KRK".';
+                return;
+            }
+
+            const plafon = plafonRaw ?? 0;
+            const os = osRaw;
+            const rate = rateRaw;
+            const monthIndex = monthVal === '' ? 0 : parseInt(monthVal, 10);
+            const year = yearRaw !== null ? Math.round(yearRaw) : 2026;
+
+            const namaBulan = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+            const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+
+            const bungaHarian = (os * (rate / 100)) / 360;
+            const totalBungaBulan = bungaHarian * daysInMonth;
+            const penggunaanPlafon = plafon > 0 ? ((os / plafon) * 100).toFixed(1) : '-';
+            const sisaLimit = plafon > 0 ? Math.max(0, plafon - os) : null;
+            const totalKewajiban = os + totalBungaBulan;
+
+            document.getElementById('res-krk-harian').textContent = formatRupiah(bungaHarian) + " / hari";
+            document.getElementById('res-krk-total').textContent = formatRupiah(totalBungaBulan);
+            document.getElementById('res-krk-periode').textContent = `Akumulasi Bunga (${daysInMonth} Hari - ${namaBulan[monthIndex]} ${year})`;
+            document.getElementById('res-krk-penggunaan').textContent = penggunaanPlafon === '-' ? '-' : penggunaanPlafon + "%";
+            document.getElementById('res-krk-sisa').textContent = sisaLimit === null ? '-' : formatRupiah(sisaLimit);
+            document.getElementById('res-krk-kewajiban').textContent = formatRupiah(totalKewajiban);
+            document.getElementById('res-krk-badge').textContent = `${namaBulan[monthIndex]} ${year}`;
+
+            let tableHTML = "";
+            let akumulasi = 0;
+            for (let i = 1; i <= daysInMonth; i++) {
+                akumulasi += bungaHarian;
+                tableHTML += `
+                    <tr class="hover:bg-obsidian-950/50">
+                        <td class="p-2.5 font-semibold">Tgl ${i} ${namaBulan[monthIndex].substring(0,3)}</td>
+                        <td class="p-2.5">${formatRupiah(os)}</td>
+                        <td class="p-2.5 text-emerald-400">+ ${formatRupiah(bungaHarian)}</td>
+                        <td class="p-2.5 font-bold text-white">${formatRupiah(akumulasi)}</td>
+                    </tr>`;
+            }
+            document.getElementById('res-krk-table').innerHTML = tableHTML;
+
+            let penggunaanNote = '';
+            if (penggunaanPlafon === '-') {
+                penggunaanNote = 'Plafon tidak diisi; pastikan limit kredit sesuai kebutuhan.';
+            } else if (parseFloat(penggunaanPlafon) > 80) {
+                penggunaanNote = `<span class="text-rose-400 font-bold">Penggunaan plafon ${penggunaanPlafon}% (tinggi)</span>. Pertimbangkan monitoring ketat arus kas.`;
+            } else if (parseFloat(penggunaanPlafon) > 50) {
+                penggunaanNote = `<span class="text-gold-400 font-bold">Penggunaan plafon ${penggunaanPlafon}%</span>. Masih dalam batas wajar.`;
+            } else {
+                penggunaanNote = `<span class="text-emerald-400 font-bold">Penggunaan plafon ${penggunaanPlafon}%</span>. Limit masih longgar.`;
+            }
+
+            const summaryEl = document.getElementById('res-krk-summary');
+            summaryEl.classList.remove('text-slate-400', 'text-amber-300');
+            summaryEl.classList.add('text-slate-300');
+            summaryEl.innerHTML = `
+                Dengan outstanding <strong>${formatRupiah(os)}</strong> dan bunga <strong>${rate}% p.a.</strong>, beban bunga harian Anda sebesar <strong>${formatRupiah(bungaHarian)}</strong>. 
+                Total akrual bulan ${namaBulan[monthIndex]} ${year} (${daysInMonth} hari) = <strong>${formatRupiah(totalBungaBulan)}</strong>. 
+                ${penggunaanNote}
+                <br><br>
+                <strong>Rekomendasi:</strong> Pastikan ada proteksi Asuransi Jiwa / Credit Protection atas fasilitas KRK agar kewajiban pokok tidak membebani keluarga atau kelangsungan usaha jika terjadi risiko tak terduga pada debitur utama.
+            `;
+        }
+
+        // 2. Cicilan & DBR
+        function loanCalc(P, r, tahun, type) {
+            const n = Math.round(tahun * 12);
+            const i = r / 12;
+            if (P <= 0 || n <= 0) return { monthly: 0, totalInterest: 0, totalPay: 0, n: n };
+            let monthly, totalInterest;
+            if (type === 'flat') {
+                totalInterest = P * r * tahun;
+                monthly = (P + totalInterest) / n;
+            } else if (i > 0) {
+                monthly = P * i * Math.pow(1 + i, n) / (Math.pow(1 + i, n) - 1);
+                totalInterest = monthly * n - P;
+            } else {
+                monthly = P / n;
+                totalInterest = 0;
+            }
+            return { monthly: monthly, totalInterest: totalInterest, totalPay: P + totalInterest, n: n };
+        }
+
+        function plafonForInstallment(A, r, tahun, type) {
+            const n = Math.round(tahun * 12);
+            const i = r / 12;
+            if (A <= 0 || n <= 0) return 0;
+            if (type === 'flat') return A * n / (1 + r * tahun);
+            if (i === 0) return A * n;
+            return A * (1 - Math.pow(1 + i, -n)) / i;
+        }
+
+        function monthsToRepay(P, A, r, type) {
+            if (P <= 0 || A <= 0) return null;
+            const i = r / 12;
+            if (type === 'flat') {
+                const d = A - P * r / 12;
+                return d > 0 ? P / d : null;
+            }
+            if (i === 0) return P / A;
+            const x = 1 - P * i / A;
+            return x > 0 ? -Math.log(x) / Math.log(1 + i) : null;
+        }
+
+        function resetCicilan() {
+            ['cicilan-principal', 'cicilan-rate', 'cicilan-tenure', 'cicilan-type', 'cicilan-income', 'cicilan-existing'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            document.getElementById('res-cicilan-monthly').textContent = '-';
+            document.getElementById('res-cicilan-interest').textContent = '-';
+            document.getElementById('res-cicilan-total').textContent = '-';
+            document.getElementById('res-cicilan-dbr').textContent = '-';
+            document.getElementById('res-cicilan-cap').textContent = '-';
+            const recEl = document.getElementById('cicilan-rec');
+            recEl.classList.remove('text-slate-300');
+            recEl.classList.add('text-slate-400');
+            recEl.textContent = 'Silakan isi jumlah pinjaman, suku bunga, dan tenor, lalu klik "Hitung Angsuran & DBR".';
+            document.getElementById('cicilan-sum').textContent = '';
+            document.getElementById('cicilan-table-body').innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-500 font-sans">Isi data lalu klik "Hitung Angsuran & DBR"</td></tr>`;
+        }
+
+        function calcCicilan() {
+            const pRaw = getRawNumber('cicilan-principal');
+            const rRaw = getFloatInput('cicilan-rate');
+            const tRaw = getFloatInput('cicilan-tenure');
+            const type = document.getElementById('cicilan-type').value || 'anuitas';
+            const income = getRawNumber('cicilan-income') ?? 0;
+            const existing = getRawNumber('cicilan-existing') ?? 0;
+
+            if (pRaw === null || pRaw <= 0 || tRaw === null || tRaw <= 0) {
+                const recEl = document.getElementById('cicilan-rec');
+                recEl.classList.remove('text-slate-400');
+                recEl.classList.add('text-amber-300');
+                recEl.textContent = 'Isi Jumlah Pinjaman (> 0) dan Tenor (1–30 tahun) terlebih dahulu, lalu klik "Hitung Angsuran & DBR".';
+                return;
+            }
+
+            const P = pRaw;
+            const r = (rRaw ?? 0) / 100;
+            const tahun = Math.min(30, Math.max(1, tRaw));
+
+            const cur = loanCalc(P, r, tahun, type);
+            const altType = type === 'flat' ? 'anuitas' : 'flat';
+            const altName = altType === 'flat' ? 'Flat' : 'Anuitas';
+            const curName = type === 'flat' ? 'Flat' : 'Anuitas';
+            const alt = loanCalc(P, r, tahun, altType);
+
+            document.getElementById('res-cicilan-monthly').textContent = formatRupiah(cur.monthly);
+            document.getElementById('res-cicilan-interest').textContent = formatRupiah(cur.totalInterest);
+            document.getElementById('res-cicilan-total').textContent = formatRupiah(cur.totalPay);
+
+            const dbr = income > 0 ? (cur.monthly + existing) / income * 100 : null;
+            const A_ideal = income > 0 ? income * 0.30 - existing : 0;
+            document.getElementById('res-cicilan-dbr').textContent = dbr === null ? '-' : dbr.toFixed(1) + '%';
+            document.getElementById('res-cicilan-cap').textContent = income > 0 ? formatRupiah(Math.max(0, A_ideal)) : '-';
+
+            let rec = '', sum = '';
+            if (income <= 0) {
+                rec = `<p>Isi <strong>pendapatan bulanan</strong> untuk menghitung DBR. Acuan umum perbankan: total angsuran maksimal sekitar 30% dari pendapatan bulanan.</p>
+                       <p>Skema ${curName}: angsuran ${formatRupiah(cur.monthly)}/bulan, total bunga ${formatRupiah(cur.totalInterest)}. Skema ${altName}: angsuran ${formatRupiah(alt.monthly)}/bulan, total bunga ${formatRupiah(alt.totalInterest)}.</p>`;
+            } else if (A_ideal <= 0) {
+                rec = `<p><span class="text-rose-400 font-bold">Kewajiban yang sudah berjalan mencapai atau melampaui 30% pendapatan.</span> Ruang untuk pinjaman baru tidak tersedia.</p>
+                       <p><strong>Rekomendasi:</strong> rapikan kewajiban yang ada (refinancing, konsolidasi, atau pelunasan sebagian) sebelum menambah pinjaman baru.</p>`;
+            } else {
+                const plafonIdeal = plafonForInstallment(A_ideal, r, tahun, type);
+                const moNeed = monthsToRepay(P, A_ideal, r, type);
+                const needTxt = moNeed === null
+                    ? 'tidak tercapai dengan tenor berapa pun pada plafon ini'
+                    : (moNeed > 360
+                        ? 'melebihi tenor maksimal 30 tahun, sehingga plafon perlu diturunkan'
+                        : `sekitar <strong>${Math.ceil(moNeed)} bulan (${(moNeed / 12).toFixed(1)} tahun)</strong>`);
+                const cheaperNote = (type === 'flat' && alt.totalInterest < cur.totalInterest)
+                    ? ` Skema anuitas dengan tenor sama menghasilkan total bunga lebih rendah (sekitar ${formatRupiah(alt.totalInterest)}).`
+                    : '';
+                const protectNote = '<p>Lindungi pinjaman dengan asuransi jiwa / credit protection agar kewajiban tidak membebani keluarga atau usaha jika terjadi risiko pada debitur.</p>';
+
+                if (dbr <= 30) {
+                    rec = `<p><span class="text-emerald-400 font-bold">Aman (DBR ${dbr.toFixed(1)}%).</span> Angsuran berada dalam batas ideal. Sisa kapasitas angsuran sekitar <strong class="text-slate-100">${formatRupiah(A_ideal - cur.monthly)}/bulan</strong>.</p>
+                           <p><strong>Rekomendasi:</strong> plafon ini layak diambil.${cheaperNote} Sisihkan dana darurat minimal 3–6 bulan pengeluaran.</p>` + protectNote;
+                    sum = 'Kredit berada dalam kapasitas pembayaran yang sehat.';
+                } else if (dbr <= 40) {
+                    rec = `<p><span class="text-amber-400 font-bold">Perlu perhatian (DBR ${dbr.toFixed(1)}%).</span> Angsuran sudah di atas 30% pendapatan dan mengurangi ruang cadangan.</p>
+                           <p><strong>Rekomendasi:</strong> pada DBR 30%, plafon maksimal yang disarankan sekitar <strong class="text-slate-100">${formatRupiah(plafonIdeal)}</strong> dengan tenor ${tahun} tahun. Atau, dengan plafon ini, tenor perlu diperpanjang: ${needTxt}.${cheaperNote}</p>` + protectNote;
+                    sum = 'DBR berada di zona perhatian. Pertimbangkan penurunan plafon atau perpanjangan tenor.';
+                } else {
+                    rec = `<p><span class="text-rose-400 font-bold">Berisiko tinggi (DBR ${dbr.toFixed(1)}%).</span> Angsuran melebihi 40% pendapatan dan berpotensi membebani arus kas bulanan.</p>
+                           <p><strong>Rekomendasi:</strong> turunkan plafon ke sekitar <strong class="text-slate-100">${formatRupiah(plafonIdeal)}</strong> (DBR 30%). Atau, dengan plafon ini, tenor perlu ${needTxt}.${cheaperNote}</p>` + protectNote;
+                    sum = 'DBR berada di zona merah. Sebaiknya tidak mengambil plafon ini tanpa penyesuaian.';
+                }
+            }
+
+            const recEl = document.getElementById('cicilan-rec');
+            recEl.classList.remove('text-slate-400', 'text-amber-300');
+            recEl.classList.add('text-slate-300');
+            recEl.innerHTML = rec;
+            document.getElementById('cicilan-sum').textContent = sum;
+
+            let rows = '';
+            let bal = P;
+            const n = cur.n;
+            const i = r / 12;
+            for (let k = 1; k <= n; k++) {
+                let bunga, pokok;
+                if (type === 'flat') {
+                    bunga = cur.totalInterest / n;
+                    pokok = P / n;
+                } else {
+                    bunga = bal * i;
+                    pokok = cur.monthly - bunga;
+                }
+                bal = Math.max(0, bal - pokok);
+                rows += `<tr class="hover:bg-slate-900/80">
+                    <td class="py-2 px-3 text-center">${k}</td>
+                    <td class="py-2 px-3">${formatRupiah(cur.monthly)}</td>
+                    <td class="py-2 px-3">${formatRupiah(pokok)}</td>
+                    <td class="py-2 px-3 text-gold-400">${formatRupiah(bunga)}</td>
+                    <td class="py-2 px-3 text-right">${formatRupiah(bal)}</td>
+                </tr>`;
+            }
+            document.getElementById('cicilan-table-body').innerHTML = rows;
+        }
+
+        // 3. Deposito Compounding
+        function depoFmt(x) {
+            if (document.getElementById('depo-cur').value === 'USD') {
+                return '$ ' + new Intl.NumberFormat('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x || 0);
+            }
+            return formatRupiah(x);
+        }
+
+        function toggleDepoCur() {
+            const usd = document.getElementById('depo-cur').value === 'USD';
+            document.getElementById('depo-kurs-wrap').classList.toggle('hidden', !usd);
+            document.getElementById('depo-idr-wrap').classList.toggle('hidden', !usd);
+        }
+
+        function toggleDepoFreq() {
+            const monthly = document.getElementById('depo-freq').value === 'bulanan';
+            const inp = document.getElementById('depo-deposit-n');
+            const max = monthly ? 12 : 20;
+            inp.max = max;
+            if (inp.value !== '') inp.value = Math.min(max, Math.max(1, parseInt(inp.value, 10) || 1));
+            document.getElementById('depo-deposit-label').textContent = monthly ? 'Lama Setoran (1–12 Bulan)' : 'Lama Setoran (1–20 Tahun)';
+            document.getElementById('depo-tenor-label').textContent = monthly ? 'Total Tenor Compounding (Bulan)' : 'Total Tenor Compounding (Tahun)';
+            document.getElementById('depo-th-period').textContent = monthly ? 'BULAN' : 'TAHUN';
+        }
+
+        function resetDeposito() {
+            ['depo-cur', 'depo-kurs', 'depo-amount', 'depo-freq', 'depo-deposit-n', 'depo-tenor-sel', 'depo-rate', 'depo-age', 'depo-infl'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            document.getElementById('depo-kurs-wrap').classList.add('hidden');
+            document.getElementById('depo-idr-wrap').classList.add('hidden');
+            document.getElementById('depo-deposit-label').textContent = 'Lama Setoran (1–20 Tahun)';
+            document.getElementById('depo-tenor-label').textContent = 'Total Tenor Compounding (Tahun)';
+            document.getElementById('depo-th-period').textContent = 'TAHUN';
+
+            ['depo-o-final', 'depo-o-idr', 'depo-o-modal', 'depo-o-gross', 'depo-o-tax', 'depo-o-net', 'depo-o-eff', 'depo-o-real'].forEach(id => {
+                document.getElementById(id).textContent = '-';
+            });
+            const depoRecEl = document.getElementById('depo-rec');
+            depoRecEl.classList.remove('text-slate-300');
+            depoRecEl.classList.add('text-slate-400');
+            depoRecEl.textContent = 'Silakan isi penempatan pokok, tenor, dan suku bunga, lalu klik "Hitung Proyeksi Deposito".';
+            document.getElementById('depo-sum').textContent = '';
+            document.getElementById('depo-table-body').innerHTML = `<tr><td colspan="9" class="p-4 text-center text-slate-500 font-sans">Isi data lalu klik "Hitung Proyeksi Deposito"</td></tr>`;
+        }
+
+        function calcDeposito() {
+            const cur = document.getElementById('depo-cur').value || 'IDR';
+            const usd = cur === 'USD';
+            const kurs = getRawNumber('depo-kurs') ?? 0;
+            const amtRaw = getRawNumber('depo-amount');
+            const annualRaw = getFloatInput('depo-rate');
+            const freq = document.getElementById('depo-freq').value || 'tahunan';
+            const perYear = freq === 'bulanan' ? 12 : 1;
+            const lamaMax = perYear === 12 ? 12 : 20;
+            const tenorRaw = getFloatInput('depo-tenor-sel');
+            const lamaRaw = getFloatInput('depo-deposit-n');
+            const startAge = getFloatInput('depo-age') ?? 0;
+            const infl = (getFloatInput('depo-infl') ?? 0) / 100;
+
+            if (amtRaw === null || amtRaw <= 0 || annualRaw === null || annualRaw <= 0 || tenorRaw === null || tenorRaw <= 0) {
+                const depoRecEl = document.getElementById('depo-rec');
+                depoRecEl.classList.remove('text-slate-400');
+                depoRecEl.classList.add('text-amber-300');
+                depoRecEl.textContent = 'Isi Penempatan Pokok (> 0), Suku Bunga p.a. (> 0), dan pilih Total Tenor Compounding terlebih dahulu, lalu klik "Hitung Proyeksi Deposito".';
+                return;
+            }
+
+            const amt = amtRaw;
+            const annual = annualRaw;
+            const tenor = Math.round(tenorRaw);
+            let lama = Math.min(lamaMax, Math.max(1, lamaRaw !== null ? Math.round(lamaRaw) : 1));
+            lama = Math.min(lama, tenor);
+            const TAX = 0.20;
+            const ir = annual / 100 / perYear;
+            const unit = perYear === 12 ? 'bulan' : 'tahun';
+            const hlEvery = perYear === 12 ? 12 : 5;
+
+            let prevPB = 0, injected = 0, gross = 0, tax = 0, net = 0;
+            let rows = '';
+            for (let p = 1; p <= tenor; p++) {
+                const dana = p <= lama ? amt : 0;
+                injected += dana;
+                const pokok = p === 1 ? 0 : prevPB;
+                const total = dana + pokok;
+                const bunga = total * ir;
+                const pajak = bunga * TAX;
+                const bersih = bunga - pajak;
+                const pb = total + bersih;
+                prevPB = pb;
+                gross += bunga;
+                tax += pajak;
+                net += bersih;
+
+                const hl = p % hlEvery === 0;
+                const rowCls = hl ? 'bg-amber-400/10 text-amber-200 font-bold' : 'hover:bg-slate-900/80';
+                const age = startAge > 0 ? Math.round(startAge + Math.floor((p - 1) / perYear)) : '-';
+                rows += `<tr class="${rowCls}">
+                    <td class="py-2 px-2 text-center font-bold">${p}</td>
+                    <td class="py-2 px-2 text-center">${age}</td>
+                    <td class="py-2 px-2">${dana > 0 ? depoFmt(dana) : '-'}</td>
+                    <td class="py-2 px-2">${pokok > 0 ? depoFmt(pokok) : '-'}</td>
+                    <td class="py-2 px-2 text-emerald-400">${depoFmt(total)}</td>
+                    <td class="py-2 px-2">${depoFmt(bunga)}</td>
+                    <td class="py-2 px-2 text-rose-400">${depoFmt(pajak)}</td>
+                    <td class="py-2 px-2 text-emerald-400">${depoFmt(bersih)}</td>
+                    <td class="py-2 px-2 text-right font-extrabold text-yellow-300">${depoFmt(pb)}</td>
+                </tr>`;
+            }
+            document.getElementById('depo-table-body').innerHTML = rows;
+
+            document.getElementById('depo-o-final').textContent = depoFmt(prevPB);
+            document.getElementById('depo-o-idr').textContent = kurs > 0 ? formatRupiah(prevPB * kurs) : '-';
+            document.getElementById('depo-o-modal').textContent = depoFmt(injected);
+            document.getElementById('depo-o-gross').textContent = depoFmt(gross);
+            document.getElementById('depo-o-tax').textContent = depoFmt(tax);
+            document.getElementById('depo-o-net').textContent = depoFmt(net);
+
+            const effNet = Math.pow(1 + ir * (1 - TAX), perYear) - 1;
+            const real = (1 + effNet) / (1 + infl) - 1;
+            document.getElementById('depo-o-eff').textContent = (effNet * 100).toFixed(2) + '%';
+            document.getElementById('depo-o-real').textContent = (real * 100).toFixed(2) + '%';
+
+            const multiple = injected > 0 ? prevPB / injected : 0;
+            const finalIDR = usd ? prevPB * kurs : prevPB;
+            const pts = [];
+            pts.push(`<p><strong>Imbal hasil bersih efektif ${(effNet * 100).toFixed(2)}% p.a.</strong> setelah PPh 20%. Setelah asumsi inflasi ${(infl * 100).toFixed(1)}%, imbal hasil riil sekitar <strong>${(real * 100).toFixed(2)}% p.a.</strong></p>`);
+            pts.push(`<p>Nilai akhir setara <strong>${multiple.toFixed(2)}x</strong> dari total modal disetor (${depoFmt(injected)}).</p>`);
+            if (usd && kurs > 0) {
+                pts.push(`<p><span class="text-amber-400 font-bold">Risiko kurs:</span> pada kurs asumsi ${formatRupiah(kurs)}, nilai akhir setara ${formatRupiah(finalIDR)}. Pelemahan rupiah menaikkan nilai rupiah dana ini; penguatan rupiah menurunkannya. Sesuaikan porsi valas dengan kebutuhan mata uang Anda.</p>`);
+            }
+            if (finalIDR > 2000000000) {
+                pts.push(`<p><span class="text-amber-400 font-bold">Perhatian penjaminan:</span> nilai akhir melampaui Rp 2 miliar. Sesuai ketentuan LPS yang berlaku (batas per nasabah per bank), pertimbangkan penyebaran ke beberapa bank. Cek batas terbaru di situs LPS.</p>`);
+            }
+            if (tenor > lama) {
+                pts.push(`<p>Setoran berhenti pada ${unit} ke-${lama}, lalu dana berkembang tanpa setoran tambahan selama ${tenor - lama} ${unit}. Pastikan dana tersebut tidak dibutuhkan pada periode itu.</p>`);
+            }
+            if (startAge > 0 && startAge + tenor / perYear >= 60) {
+                pts.push(`<p>Dana mencapai usia sekitar ${Math.round(startAge + tenor / perYear)} tahun. Pastikan porsi likuid sudah cukup untuk kebutuhan masa pensiun.</p>`);
+            }
+            pts.push(`<p><strong>Rekomendasi:</strong> sisihkan dana darurat 3–6 bulan pengeluaran di instrumen likuid terpisah. Untuk tenor panjang, pertimbangkan laddering (memecah dana ke beberapa tenor) agar likuiditas tetap terjaga. ${real > 0 ? 'Dengan imbal hasil riil positif, dana bertumbuh di atas inflasi.' : 'Imbal hasil riil tidak positif, sehingga daya beli cenderung tergerus; evaluasi instrumen lain sesuai profil risiko Anda.'}</p>`);
+
+            const depoRecEl = document.getElementById('depo-rec');
+            depoRecEl.classList.remove('text-slate-400', 'text-amber-300');
+            depoRecEl.classList.add('text-slate-300');
+            depoRecEl.innerHTML = pts.join('');
+            document.getElementById('depo-sum').textContent = 'Proyeksi bersifat ilustratif dengan asumsi suku bunga konstan dan PPh 20%. Angka aktual dapat berbeda mengikuti kebijakan bank dan kondisi pasar.';
+        }
+
+        // 4. Kalkulator Dana Pensiun
+        function resetPensiun() {
+            ['pensiun-exp', 'pensiun-age-curr', 'pensiun-age-ret', 'pensiun-duration', 'pensiun-inflation', 'pensiun-return'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            document.getElementById('res-pensiun-monthly').textContent = '-';
+            document.getElementById('res-pensiun-total').textContent = '-';
+            document.getElementById('res-pensiun-saving').textContent = '-';
+            const analysisEl = document.getElementById('res-pensiun-analysis');
+            analysisEl.classList.remove('text-slate-300');
+            analysisEl.classList.add('text-slate-400');
+            analysisEl.textContent = 'Silakan isi pengeluaran bulanan, usia, dan asumsi inflasi/return, lalu klik "Hitung Modal Pensiun".';
+        }
+
+        function calcPensiun() {
+            const expRaw = getRawNumber('pensiun-exp');
+            const ageCurrRaw = getFloatInput('pensiun-age-curr');
+            const ageRetRaw = getFloatInput('pensiun-age-ret');
+            const durationRaw = getFloatInput('pensiun-duration');
+            const inflRaw = getFloatInput('pensiun-inflation');
+            const retRaw = getFloatInput('pensiun-return');
+
+            if (expRaw === null || expRaw <= 0 || ageCurrRaw === null || ageRetRaw === null || durationRaw === null || durationRaw <= 0) {
+                const analysisEl = document.getElementById('res-pensiun-analysis');
+                analysisEl.classList.remove('text-slate-400');
+                analysisEl.classList.add('text-amber-300');
+                analysisEl.textContent = 'Isi Pengeluaran Bulanan (> 0), Usia Saat Ini, Usia Pensiun Target, dan Lama Pensiun (> 0) terlebih dahulu, lalu klik "Hitung Modal Pensiun".';
+                return;
+            }
+
+            const exp = expRaw;
+            const ageCurr = ageCurrRaw;
+            const ageRet = ageRetRaw;
+            const duration = durationRaw;
+            const infl = (inflRaw ?? 0) / 100;
+            const ret = (retRaw ?? 0) / 100;
+
+            const yearsToRet = Math.max(0, ageRet - ageCurr);
+            const expMonthlyFuture = exp * Math.pow(1 + infl, yearsToRet);
+            const totalRequired = expMonthlyFuture * 12 * duration;
+
+            const rVal = ret / 12;
+            const nVal = yearsToRet * 12;
+            let monthlyInvest = 0;
+            if (nVal > 0 && rVal > 0) {
+                monthlyInvest = totalRequired * (rVal / (Math.pow(1 + rVal, nVal) - 1));
+            } else if (nVal > 0) {
+                monthlyInvest = totalRequired / nVal;
+            }
+
+            document.getElementById('res-pensiun-monthly').textContent = formatRupiah(expMonthlyFuture);
+            document.getElementById('res-pensiun-total').textContent = formatRupiah(totalRequired);
+            document.getElementById('res-pensiun-saving').textContent = formatRupiah(monthlyInvest) + ' / bulan';
+
+            const analysisEl = document.getElementById('res-pensiun-analysis');
+            analysisEl.classList.remove('text-slate-400', 'text-amber-300');
+            analysisEl.classList.add('text-slate-300');
+            analysisEl.innerHTML = `
+                <p>Anda memiliki waktu <strong>${yearsToRet} tahun</strong> untuk mengumpulkan target dana pensiun sebesar <strong>${formatRupiah(totalRequired)}</strong>.</p>
+                <p>• <strong>Gaya Hidup:</strong> Pengeluaran bulanan Anda saat pensiun diperkirakan melonjak menjadi <strong>${formatRupiah(expMonthlyFuture)}</strong> akibat dampak inflasi kumulatif (${(infl * 100).toFixed(1)}% / thn).</p>
+                <p>• <strong>Strategi Alokasi:</strong> Fokus alokasi pada instrumen pertumbuhan tinggi (seperti Reksa Dana Saham / Obligasi Pemerintah) di masa awal, lalu alihkan secara bertahap (<em>derisking</em>) ke instrumen berpenghasilan tetap saat mendekati usia pensiun.</p>
+            `;
+        }
+
+        // 5. Kalkulator Dana Pendidikan
+        function resetPendidikan() {
+            ['edu-cost', 'edu-age-curr', 'edu-age-target', 'edu-inflation', 'edu-return'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            document.getElementById('res-edu-years').textContent = '-';
+            document.getElementById('res-edu-future').textContent = '-';
+            document.getElementById('res-edu-monthly').textContent = '-';
+            const eduSumEl = document.getElementById('res-edu-summary');
+            eduSumEl.classList.remove('text-slate-300');
+            eduSumEl.classList.add('text-slate-400');
+            eduSumEl.textContent = 'Silakan isi biaya hari ini, usia anak, dan usia target, lalu klik "Hitung Dana Pendidikan".';
+        }
+
         function calcPendidikan() {
-            const cost = getRawNumber('edu-cost');
-            const ageCurr = parseFloat(document.getElementById('edu-age-curr').value) || 0;
-            const ageTarget = parseFloat(document.getElementById('edu-age-target').value) || 18;
-            const infl = (parseFloat(document.getElementById('edu-inflation').value) || 12) / 100;
-            const ret = (parseFloat(document.getElementById('edu-return').value) || 8) / 100;
+            const costRaw = getRawNumber('edu-cost');
+            const ageCurrRaw = getFloatInput('edu-age-curr');
+            const ageTargetRaw = getFloatInput('edu-age-target');
+            const inflRaw = getFloatInput('edu-inflation');
+            const retRaw = getFloatInput('edu-return');
+
+            if (costRaw === null || costRaw <= 0 || ageCurrRaw === null || ageTargetRaw === null) {
+                const eduSumEl = document.getElementById('res-edu-summary');
+                eduSumEl.classList.remove('text-slate-400');
+                eduSumEl.classList.add('text-amber-300');
+                eduSumEl.textContent = 'Isi Biaya Hari Ini (> 0), Usia Anak Sekarang, dan Usia Target Jenjang terlebih dahulu, lalu klik "Hitung Dana Pendidikan".';
+                return;
+            }
+
+            const cost = costRaw;
+            const ageCurr = ageCurrRaw;
+            const ageTarget = ageTargetRaw;
+            const infl = (inflRaw ?? 0) / 100;
+            const ret = (retRaw ?? 0) / 100;
 
             const yearsToTarget = Math.max(0, ageTarget - ageCurr);
             const futureCost = cost * Math.pow(1 + infl, yearsToTarget);
@@ -2092,25 +2645,55 @@
             const rVal = ret / 12;
             const nVal = yearsToTarget * 12;
             let monthlyNeeded = 0;
-            if (nVal > 0) {
+            if (nVal > 0 && rVal > 0) {
                 monthlyNeeded = futureCost * (rVal / (Math.pow(1 + rVal, nVal) - 1));
+            } else if (nVal > 0) {
+                monthlyNeeded = futureCost / nVal;
             }
 
             document.getElementById('res-edu-years').textContent = yearsToTarget + ' Tahun';
             document.getElementById('res-edu-future').textContent = formatRupiah(futureCost);
             document.getElementById('res-edu-monthly').textContent = formatRupiah(monthlyNeeded) + ' / bulan';
 
-            document.getElementById('res-edu-summary').innerHTML = `
+            const eduSumEl = document.getElementById('res-edu-summary');
+            eduSumEl.classList.remove('text-slate-400', 'text-amber-300');
+            eduSumEl.classList.add('text-slate-300');
+            eduSumEl.innerHTML = `
                 Anak Anda saat ini berusia <strong>${ageCurr} tahun</strong> dan memiliki waktu <strong>${yearsToTarget} tahun</strong> sebelum memasuki jenjang pendidikan target pada usia <strong>${ageTarget} tahun</strong>. Akibat asumsi inflasi pendidikan <strong>${(infl*100).toFixed(1)}% per tahun</strong>, perkiraan biaya pendidikan naik dari <strong>${formatRupiah(cost)}</strong> menjadi <strong>${formatRupiah(futureCost)}</strong>. Disarankan menyisihkan <strong>${formatRupiah(monthlyNeeded)}/bulan</strong> pada instrumen berimbal hasil rata-rata <strong>${(ret*100).toFixed(1)}% per tahun</strong>.
             `;
         }
 
         // 6. Kalkulator Dana Pesangon PHK (UU No. 27 Tahun 2026)
+        function resetPesangon() {
+            ['pesangon-gaji', 'pesangon-years', 'pesangon-reason', 'pesangon-uph'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            ['res-pesangon-up', 'res-pesangon-upmk', 'res-pesangon-bruto', 'res-pesangon-tax', 'res-pesangon-netto'].forEach(id => {
+                document.getElementById(id).textContent = '-';
+            });
+            const pesSumEl = document.getElementById('res-pesangon-summary');
+            pesSumEl.classList.remove('text-slate-300');
+            pesSumEl.classList.add('text-slate-400');
+            pesSumEl.textContent = 'Silakan isi gaji, masa kerja, dan pilih alasan PHK, lalu klik "Hitung Hak Pesangon (UU 27/2026)".';
+        }
+
         function calcPesangon() {
-            const gaji = getRawNumber('pesangon-gaji');
-            const years = parseFloat(document.getElementById('pesangon-years').value) || 0;
+            const gajiRaw = getRawNumber('pesangon-gaji');
+            const yearsRaw = getFloatInput('pesangon-years');
             const reason = document.getElementById('pesangon-reason').value;
-            const uph = getRawNumber('pesangon-uph');
+            const uph = getRawNumber('pesangon-uph') ?? 0;
+
+            if (gajiRaw === null || gajiRaw <= 0 || yearsRaw === null || yearsRaw < 0 || !reason) {
+                const pesSumEl = document.getElementById('res-pesangon-summary');
+                pesSumEl.classList.remove('text-slate-400');
+                pesSumEl.classList.add('text-amber-300');
+                pesSumEl.textContent = 'Isi Gaji Pokok + Tunjangan Tetap (> 0), Masa Kerja, dan pilih Alasan PHK terlebih dahulu, lalu klik "Hitung Hak Pesangon (UU 27/2026)".';
+                return;
+            }
+
+            const gaji = gajiRaw;
+            const years = yearsRaw;
 
             let baseUP = 0;
             if (years < 1) baseUP = 1;
@@ -2198,364 +2781,12 @@
             document.getElementById('res-pesangon-tax').textContent = '- ' + formatRupiah(tax);
             document.getElementById('res-pesangon-netto').textContent = formatRupiah(netto);
 
-            document.getElementById('res-pesangon-summary').innerHTML = `
-                Berdasarkan masa kerja <strong>${years} tahun</strong> dengan acuan <strong>UU No. 27 Tahun 2026</strong> (${regNote || 'pilih alasan PHK'}), total kompensasi bruto adalah <strong>${formatRupiah(bruto)}</strong> dan hak bersih (<em>netto</em>) setelah PPh 21 Final sebesar <strong>${formatRupiah(netto)}</strong>.<br><br>
+            const pesSumEl = document.getElementById('res-pesangon-summary');
+            pesSumEl.classList.remove('text-slate-400', 'text-amber-300');
+            pesSumEl.classList.add('text-slate-300');
+            pesSumEl.innerHTML = `
+                Berdasarkan masa kerja <strong>${years} tahun</strong> dengan acuan <strong>UU No. 27 Tahun 2026</strong> (${regNote}), total kompensasi bruto adalah <strong>${formatRupiah(bruto)}</strong> dan hak bersih (<em>netto</em>) setelah PPh 21 Final sebesar <strong>${formatRupiah(netto)}</strong>.<br><br>
                 <strong class="text-gold-400">Catatan Korporat:</strong> Kenaikan pengali di UU 27/2026 meningkatkan liabilitas pesangon perusahaan secara signifikan, dan Pasal 253 mewajibkan penyediaan <strong>Dana Cadangan Pesangon</strong>. Konsultasikan struktur pencadangan dan integrasi program pensiun perusahaan Anda bersama Welly Leo.
-            `;
-        }
-
-        // 2. Cicilan & DBR
-        function loanCalc(P, r, tahun, type) {
-            const n = Math.round(tahun * 12);
-            const i = r / 12;
-            if (P <= 0 || n <= 0) return { monthly: 0, totalInterest: 0, totalPay: 0, n: n };
-            let monthly, totalInterest;
-            if (type === 'flat') {
-                totalInterest = P * r * tahun;
-                monthly = (P + totalInterest) / n;
-            } else if (i > 0) {
-                monthly = P * i * Math.pow(1 + i, n) / (Math.pow(1 + i, n) - 1);
-                totalInterest = monthly * n - P;
-            } else {
-                monthly = P / n;
-                totalInterest = 0;
-            }
-            return { monthly: monthly, totalInterest: totalInterest, totalPay: P + totalInterest, n: n };
-        }
-
-        function plafonForInstallment(A, r, tahun, type) {
-            const n = Math.round(tahun * 12);
-            const i = r / 12;
-            if (A <= 0 || n <= 0) return 0;
-            if (type === 'flat') return A * n / (1 + r * tahun);
-            if (i === 0) return A * n;
-            return A * (1 - Math.pow(1 + i, -n)) / i;
-        }
-
-        function monthsToRepay(P, A, r, type) {
-            if (P <= 0 || A <= 0) return null;
-            const i = r / 12;
-            if (type === 'flat') {
-                const d = A - P * r / 12;
-                return d > 0 ? P / d : null;
-            }
-            if (i === 0) return P / A;
-            const x = 1 - P * i / A;
-            return x > 0 ? -Math.log(x) / Math.log(1 + i) : null;
-        }
-
-        function calcCicilan() {
-            const P = getRawNumber('cicilan-principal');
-            const r = (parseFloat(document.getElementById('cicilan-rate').value) || 0) / 100;
-            let tahun = parseFloat(document.getElementById('cicilan-tenure').value) || 1;
-            tahun = Math.min(30, Math.max(1, tahun));
-            const type = document.getElementById('cicilan-type').value || 'anuitas';
-            const income = getRawNumber('cicilan-income');
-            const existing = getRawNumber('cicilan-existing');
-
-            const cur = loanCalc(P, r, tahun, type);
-            const altType = type === 'flat' ? 'anuitas' : 'flat';
-            const altName = altType === 'flat' ? 'Flat' : 'Anuitas';
-            const curName = type === 'flat' ? 'Flat' : 'Anuitas';
-            const alt = loanCalc(P, r, tahun, altType);
-
-            document.getElementById('res-cicilan-monthly').textContent = formatRupiah(cur.monthly);
-            document.getElementById('res-cicilan-interest').textContent = formatRupiah(cur.totalInterest);
-            document.getElementById('res-cicilan-total').textContent = formatRupiah(cur.totalPay);
-
-            const dbr = income > 0 ? (cur.monthly + existing) / income * 100 : null;
-            const A_ideal = income > 0 ? income * 0.30 - existing : 0;
-            document.getElementById('res-cicilan-dbr').textContent = dbr === null ? '-' : dbr.toFixed(1) + '%';
-            document.getElementById('res-cicilan-cap').textContent = income > 0 ? formatRupiah(Math.max(0, A_ideal)) : '-';
-
-            let rec = '', sum = '';
-            if (P <= 0) {
-                rec = 'Masukkan jumlah pinjaman untuk memulai analisis.';
-            } else if (income <= 0) {
-                rec = `<p>Isi <strong>pendapatan bulanan</strong> untuk menghitung DBR. Acuan umum perbankan: total angsuran maksimal sekitar 30% dari pendapatan bulanan.</p>
-                       <p>Skema ${curName}: angsuran ${formatRupiah(cur.monthly)}/bulan, total bunga ${formatRupiah(cur.totalInterest)}. Skema ${altName}: angsuran ${formatRupiah(alt.monthly)}/bulan, total bunga ${formatRupiah(alt.totalInterest)}.</p>`;
-            } else if (A_ideal <= 0) {
-                rec = `<p><span class="text-rose-400 font-bold">Kewajiban yang sudah berjalan mencapai atau melampaui 30% pendapatan.</span> Ruang untuk pinjaman baru tidak tersedia.</p>
-                       <p><strong>Rekomendasi:</strong> rapikan kewajiban yang ada (refinancing, konsolidasi, atau pelunasan sebagian) sebelum menambah pinjaman baru.</p>`;
-            } else {
-                const plafonIdeal = plafonForInstallment(A_ideal, r, tahun, type);
-                const moNeed = monthsToRepay(P, A_ideal, r, type);
-                const needTxt = moNeed === null
-                    ? 'tidak tercapai dengan tenor berapa pun pada plafon ini'
-                    : (moNeed > 360
-                        ? 'melebihi tenor maksimal 30 tahun, sehingga plafon perlu diturunkan'
-                        : `sekitar <strong>${Math.ceil(moNeed)} bulan (${(moNeed / 12).toFixed(1)} tahun)</strong>`);
-                const cheaperNote = (type === 'flat' && alt.totalInterest < cur.totalInterest)
-                    ? ` Skema anuitas dengan tenor sama menghasilkan total bunga lebih rendah (sekitar ${formatRupiah(alt.totalInterest)}).`
-                    : '';
-                const protectNote = '<p>Lindungi pinjaman dengan asuransi jiwa / credit protection agar kewajiban tidak membebani keluarga atau usaha jika terjadi risiko pada debitur.</p>';
-
-                if (dbr <= 30) {
-                    rec = `<p><span class="text-emerald-400 font-bold">Aman (DBR ${dbr.toFixed(1)}%).</span> Angsuran berada dalam batas ideal. Sisa kapasitas angsuran sekitar <strong class="text-slate-100">${formatRupiah(A_ideal - cur.monthly)}/bulan</strong>.</p>
-                           <p><strong>Rekomendasi:</strong> plafon ini layak diambil.${cheaperNote} Sisihkan dana darurat minimal 3–6 bulan pengeluaran.</p>` + protectNote;
-                    sum = 'Kredit berada dalam kapasitas pembayaran yang sehat.';
-                } else if (dbr <= 40) {
-                    rec = `<p><span class="text-amber-400 font-bold">Perlu perhatian (DBR ${dbr.toFixed(1)}%).</span> Angsuran sudah di atas 30% pendapatan dan mengurangi ruang cadangan.</p>
-                           <p><strong>Rekomendasi:</strong> pada DBR 30%, plafon maksimal yang disarankan sekitar <strong class="text-slate-100">${formatRupiah(plafonIdeal)}</strong> dengan tenor ${tahun} tahun. Atau, dengan plafon ini, tenor perlu diperpanjang: ${needTxt}.${cheaperNote}</p>` + protectNote;
-                    sum = 'DBR berada di zona perhatian. Pertimbangkan penurunan plafon atau perpanjangan tenor.';
-                } else {
-                    rec = `<p><span class="text-rose-400 font-bold">Berisiko tinggi (DBR ${dbr.toFixed(1)}%).</span> Angsuran melebihi 40% pendapatan dan berpotensi membebani arus kas bulanan.</p>
-                           <p><strong>Rekomendasi:</strong> turunkan plafon ke sekitar <strong class="text-slate-100">${formatRupiah(plafonIdeal)}</strong> (DBR 30%). Atau, dengan plafon ini, tenor perlu ${needTxt}.${cheaperNote}</p>` + protectNote;
-                    sum = 'DBR berada di zona merah. Sebaiknya tidak mengambil plafon ini tanpa penyesuaian.';
-                }
-            }
-
-            document.getElementById('cicilan-rec').innerHTML = rec;
-            document.getElementById('cicilan-sum').textContent = sum;
-
-            let rows = '';
-            let bal = P;
-            const n = cur.n;
-            const i = r / 12;
-            for (let k = 1; k <= n; k++) {
-                let bunga, pokok;
-                if (type === 'flat') {
-                    bunga = cur.totalInterest / n;
-                    pokok = P / n;
-                } else {
-                    bunga = bal * i;
-                    pokok = cur.monthly - bunga;
-                }
-                bal = Math.max(0, bal - pokok);
-                rows += `<tr class="hover:bg-slate-900/80">
-                    <td class="py-2 px-3 text-center">${k}</td>
-                    <td class="py-2 px-3">${formatRupiah(cur.monthly)}</td>
-                    <td class="py-2 px-3">${formatRupiah(pokok)}</td>
-                    <td class="py-2 px-3 text-gold-400">${formatRupiah(bunga)}</td>
-                    <td class="py-2 px-3 text-right">${formatRupiah(bal)}</td>
-                </tr>`;
-            }
-            document.getElementById('cicilan-table-body').innerHTML = rows;
-        }
-
-        // 3. Deposito Compounding
-        function depoFmt(x) {
-            if (document.getElementById('depo-cur').value === 'USD') {
-                return '$ ' + new Intl.NumberFormat('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x || 0);
-            }
-            return formatRupiah(x);
-        }
-
-        function toggleDepoCur() {
-            const usd = document.getElementById('depo-cur').value === 'USD';
-            document.getElementById('depo-kurs-wrap').classList.toggle('hidden', !usd);
-            document.getElementById('depo-idr-wrap').classList.toggle('hidden', !usd);
-            calcDeposito();
-        }
-
-        function toggleDepoFreq() {
-            const monthly = document.getElementById('depo-freq').value === 'bulanan';
-            const inp = document.getElementById('depo-deposit-n');
-            const max = monthly ? 12 : 20;
-            inp.max = max;
-            if (inp.value !== '') inp.value = Math.min(max, Math.max(1, parseInt(inp.value) || 1));
-            document.getElementById('depo-deposit-label').textContent = monthly ? 'Lama Setoran (1–12 Bulan)' : 'Lama Setoran (1–20 Tahun)';
-            document.getElementById('depo-tenor-label').textContent = monthly ? 'Total Tenor Compounding (Bulan)' : 'Total Tenor Compounding (Tahun)';
-            document.getElementById('depo-th-period').textContent = monthly ? 'BULAN' : 'TAHUN';
-            calcDeposito();
-        }
-
-        function calcDeposito() {
-            const cur = document.getElementById('depo-cur').value;
-            const usd = cur === 'USD';
-            const kurs = getRawNumber('depo-kurs');
-            const amt = getRawNumber('depo-amount');
-            const annual = parseFloat(document.getElementById('depo-rate').value) || 0;
-            const freq = document.getElementById('depo-freq').value;
-            const perYear = freq === 'bulanan' ? 12 : 1;
-            const lamaMax = perYear === 12 ? 12 : 20;
-            const tenor = parseInt(document.getElementById('depo-tenor-sel').value) || 0;
-            let lama = Math.min(lamaMax, Math.max(1, parseInt(document.getElementById('depo-deposit-n').value) || 1));
-            lama = Math.min(lama, tenor);
-            const startAge = parseInt(document.getElementById('depo-age').value) || 0;
-            const infl = (parseFloat(document.getElementById('depo-infl').value) || 0) / 100;
-            const TAX = 0.20;
-            const ir = annual / 100 / perYear;
-            const unit = perYear === 12 ? 'bulan' : 'tahun';
-            const hlEvery = perYear === 12 ? 12 : 5;
-
-            let prevPB = 0, injected = 0, gross = 0, tax = 0, net = 0;
-            let rows = '';
-            for (let p = 1; p <= tenor; p++) {
-                const dana = p <= lama ? amt : 0;
-                injected += dana;
-                const pokok = p === 1 ? 0 : prevPB;
-                const total = dana + pokok;
-                const bunga = total * ir;
-                const pajak = bunga * TAX;
-                const bersih = bunga - pajak;
-                const pb = total + bersih;
-                prevPB = pb;
-                gross += bunga;
-                tax += pajak;
-                net += bersih;
-
-                const hl = p % hlEvery === 0;
-                const rowCls = hl ? 'bg-amber-400/10 text-amber-200 font-bold' : 'hover:bg-slate-900/80';
-                const age = startAge > 0 ? (startAge + Math.floor((p - 1) / perYear)) : '-';
-                rows += `<tr class="${rowCls}">
-                    <td class="py-2 px-2 text-center font-bold">${p}</td>
-                    <td class="py-2 px-2 text-center">${age}</td>
-                    <td class="py-2 px-2">${dana > 0 ? depoFmt(dana) : '-'}</td>
-                    <td class="py-2 px-2">${pokok > 0 ? depoFmt(pokok) : '-'}</td>
-                    <td class="py-2 px-2 text-emerald-400">${depoFmt(total)}</td>
-                    <td class="py-2 px-2">${depoFmt(bunga)}</td>
-                    <td class="py-2 px-2 text-rose-400">${depoFmt(pajak)}</td>
-                    <td class="py-2 px-2 text-emerald-400">${depoFmt(bersih)}</td>
-                    <td class="py-2 px-2 text-right font-extrabold text-yellow-300">${depoFmt(pb)}</td>
-                </tr>`;
-            }
-            document.getElementById('depo-table-body').innerHTML = rows;
-
-            document.getElementById('depo-o-final').textContent = depoFmt(prevPB);
-            document.getElementById('depo-o-idr').textContent = formatRupiah(prevPB * kurs);
-            document.getElementById('depo-o-modal').textContent = depoFmt(injected);
-            document.getElementById('depo-o-gross').textContent = depoFmt(gross);
-            document.getElementById('depo-o-tax').textContent = depoFmt(tax);
-            document.getElementById('depo-o-net').textContent = depoFmt(net);
-
-            const effNet = Math.pow(1 + ir * (1 - TAX), perYear) - 1;
-            const real = (1 + effNet) / (1 + infl) - 1;
-            document.getElementById('depo-o-eff').textContent = (effNet * 100).toFixed(2) + '%';
-            document.getElementById('depo-o-real').textContent = (real * 100).toFixed(2) + '%';
-
-            let rec = '', sum = '';
-            if (amt <= 0 || annual <= 0) {
-                rec = 'Masukkan penempatan pokok dan suku bunga untuk memulai analisis.';
-            } else {
-                const multiple = injected > 0 ? prevPB / injected : 0;
-                const finalIDR = usd ? prevPB * kurs : prevPB;
-                const pts = [];
-                pts.push(`<p><strong>Imbal hasil bersih efektif ${(effNet * 100).toFixed(2)}% p.a.</strong> setelah PPh 20%. Setelah asumsi inflasi ${(infl * 100).toFixed(1)}%, imbal hasil riil sekitar <strong>${(real * 100).toFixed(2)}% p.a.</strong></p>`);
-                pts.push(`<p>Nilai akhir setara <strong>${multiple.toFixed(2)}x</strong> dari total modal disetor (${depoFmt(injected)}).</p>`);
-                if (usd) {
-                    pts.push(`<p><span class="text-amber-400 font-bold">Risiko kurs:</span> pada kurs asumsi ${formatRupiah(kurs)}, nilai akhir setara ${formatRupiah(finalIDR)}. Pelemahan rupiah menaikkan nilai rupiah dana ini; penguatan rupiah menurunkannya. Sesuaikan porsi valas dengan kebutuhan mata uang Anda.</p>`);
-                }
-                if (finalIDR > 2000000000) {
-                    pts.push(`<p><span class="text-amber-400 font-bold">Perhatian penjaminan:</span> nilai akhir melampaui Rp 2 miliar. Sesuai ketentuan LPS yang berlaku (batas per nasabah per bank), pertimbangkan penyebaran ke beberapa bank. Cek batas terbaru di situs LPS.</p>`);
-                }
-                if (tenor > lama) {
-                    pts.push(`<p>Setoran berhenti pada ${unit} ke-${lama}, lalu dana berkembang tanpa setoran tambahan selama ${tenor - lama} ${unit}. Pastikan dana tersebut tidak dibutuhkan pada periode itu.</p>`);
-                }
-                if (startAge > 0 && startAge + tenor / perYear >= 60) {
-                    pts.push(`<p>Dana mencapai usia sekitar ${Math.round(startAge + tenor / perYear)} tahun. Pastikan porsi likuid sudah cukup untuk kebutuhan masa pensiun.</p>`);
-                }
-                pts.push(`<p><strong>Rekomendasi:</strong> sisihkan dana darurat 3–6 bulan pengeluaran di instrumen likuid terpisah. Untuk tenor panjang, pertimbangkan laddering (memecah dana ke beberapa tenor) agar likuiditas tetap terjaga. ${real > 0 ? 'Dengan imbal hasil riil positif, dana bertumbuh di atas inflasi.' : 'Imbal hasil riil tidak positif, sehingga daya beli cenderung tergerus; evaluasi instrumen lain sesuai profil risiko Anda.'}</p>`);
-                rec = pts.join('');
-                sum = 'Proyeksi bersifat ilustratif dengan asumsi suku bunga konstan dan PPh 20%. Angka aktual dapat berbeda mengikuti kebijakan bank dan kondisi pasar.';
-            }
-            document.getElementById('depo-rec').innerHTML = rec;
-            document.getElementById('depo-sum').textContent = sum;
-        }
-
-        toggleDepoFreq();
-        calcCicilan();
-
-        // 4. Kalkulator Dana Pensiun Logic
-        function calcPensiun() {
-            const exp = getRawNumber('pensiun-exp');
-            const ageCurr = parseFloat(document.getElementById('pensiun-age-curr').value) || 30;
-            const ageRet = parseFloat(document.getElementById('pensiun-age-ret').value) || 55;
-            const duration = parseFloat(document.getElementById('pensiun-duration').value) || 20;
-            const infl = (parseFloat(document.getElementById('pensiun-inflation').value) || 5) / 100;
-            const ret = (parseFloat(document.getElementById('pensiun-return').value) || 8) / 100;
-
-            const yearsToRet = Math.max(0, ageRet - ageCurr);
-            const expMonthlyFuture = exp * Math.pow(1 + infl, yearsToRet);
-            const totalRequired = expMonthlyFuture * 12 * duration;
-
-            const rVal = ret / 12;
-            const nVal = yearsToRet * 12;
-            let monthlyInvest = 0;
-            if (nVal > 0) {
-                monthlyInvest = totalRequired * (rVal / (Math.pow(1 + rVal, nVal) - 1));
-            }
-
-            document.getElementById('res-pensiun-monthly').textContent = formatRupiah(expMonthlyFuture);
-            document.getElementById('res-pensiun-total').textContent = formatRupiah(totalRequired);
-            document.getElementById('res-pensiun-saving').textContent = formatRupiah(monthlyInvest) + ' / bulan';
-
-            document.getElementById('res-pensiun-analysis').innerHTML = `
-                <p>Anda memiliki waktu <strong>${yearsToRet} tahun</strong> untuk mengumpulkan target dana pensiun sebesar <strong>${formatRupiah(totalRequired)}</strong>.</p>
-                <p>• <strong>Gaya Hidup:</strong> Pengeluaran bulanan Anda saat pensiun diperkirakan melonjak menjadi <strong>${formatRupiah(expMonthlyFuture)}</strong> akibat dampak inflasi kumulatif.</p>
-                <p>• <strong>Strategi Alokasi:</strong> Fokus alokasi pada instrumen pertumbuhan tinggi (seperti Reksa Dana Saham / Obligasi Pemerintah) di masa awal, lalu alihkan secara bertahap (<em>derisking</em>) ke instrumen berpenghasilan tetap saat mendekati usia pensiun.</p>
-            `;
-        }
-
-        // 1. Kalkulator Rekening Koran (KRK) Logic
-        function getTerbilangRingkas(num) {
-            if (isNaN(num) || num === 0) return "Rp 0";
-            if (num >= 1e12) return (num / 1e12).toFixed(2).replace('.00', '') + " Triliun";
-            if (num >= 1e9) return (num / 1e9).toFixed(2).replace('.00', '') + " Miliar";
-            if (num >= 1e6) return (num / 1e6).toFixed(2).replace('.00', '') + " Juta";
-            if (num >= 1e3) return (num / 1e3).toFixed(2).replace('.00', '') + " Ribu";
-            return num.toString();
-        }
-
-        function calcKRK() {
-            const plafon = getRawNumber('krk-plafon');
-            const os = getRawNumber('krk-os');
-            const rate = parseFloat(document.getElementById('krk-rate').value) || 0;
-            const monthIndex = parseInt(document.getElementById('krk-month').value) || 0;
-            const year = parseInt(document.getElementById('krk-year').value) || 2026;
-
-            const namaBulan = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-            const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
-
-            const bungaHarian = (os * (rate / 100)) / 360;
-            const totalBungaBulan = bungaHarian * daysInMonth;
-            const penggunaanPlafon = plafon > 0 ? ((os / plafon) * 100).toFixed(1) : 0;
-            const sisaLimit = Math.max(0, plafon - os);
-            const totalKewajiban = os + totalBungaBulan;
-
-            const hintP = document.getElementById('krk-hint-plafon');
-            const hintO = document.getElementById('krk-hint-os');
-            if (hintP) hintP.textContent = "Terbilang: " + getTerbilangRingkas(plafon);
-            if (hintO) hintO.textContent = "Terbilang: " + getTerbilangRingkas(os);
-
-            document.getElementById('res-krk-harian').textContent = formatRupiah(bungaHarian) + " / hari";
-            document.getElementById('res-krk-total').textContent = formatRupiah(totalBungaBulan);
-            document.getElementById('res-krk-periode').textContent = `Akumulasi Bunga (${daysInMonth} Hari - ${namaBulan[monthIndex]} ${year})`;
-            document.getElementById('res-krk-penggunaan').textContent = penggunaanPlafon + "%";
-            document.getElementById('res-krk-sisa').textContent = formatRupiah(sisaLimit);
-            document.getElementById('res-krk-kewajiban').textContent = formatRupiah(totalKewajiban);
-            document.getElementById('res-krk-badge').textContent = `${namaBulan[monthIndex]} ${year}`;
-
-            let tableHTML = "";
-            let akumulasi = 0;
-            const krkRows = os > 0 ? daysInMonth : 0;
-            for (let i = 1; i <= krkRows; i++) {
-                akumulasi += bungaHarian;
-                tableHTML += `
-                    <tr class="hover:bg-obsidian-950/50">
-                        <td class="p-2.5 font-semibold">Tgl ${i} ${namaBulan[monthIndex].substring(0,3)}</td>
-                        <td class="p-2.5">${formatRupiah(os)}</td>
-                        <td class="p-2.5 text-emerald-400">+ ${formatRupiah(bungaHarian)}</td>
-                        <td class="p-2.5 font-bold text-white">${formatRupiah(akumulasi)}</td>
-                    </tr>`;
-            }
-            document.getElementById('res-krk-table').innerHTML = tableHTML;
-
-            let penggunaanNote = '';
-            if (penggunaanPlafon > 80) {
-                penggunaanNote = `<span class="text-rose-400 font-bold">Penggunaan plafon ${penggunaanPlafon}% (tinggi)</span>. Pertimbangkan monitoring ketat arus kas.`;
-            } else if (penggunaanPlafon > 50) {
-                penggunaanNote = `<span class="text-gold-400 font-bold">Penggunaan plafon ${penggunaanPlafon}%</span>. Masih dalam batas wajar.`;
-            } else {
-                penggunaanNote = `<span class="text-emerald-400 font-bold">Penggunaan plafon ${penggunaanPlafon}%</span>. Limit masih longgar.`;
-            }
-
-            document.getElementById('res-krk-summary').innerHTML = `
-                Dengan outstanding <strong>${formatRupiah(os)}</strong> dan bunga <strong>${rate}% p.a.</strong>, beban bunga harian Anda sebesar <strong>${formatRupiah(bungaHarian)}</strong>. 
-                Total akrual bulan ${namaBulan[monthIndex]} ${year} (${daysInMonth} hari) = <strong>${formatRupiah(totalBungaBulan)}</strong>. 
-                ${penggunaanNote}
-                <br><br>
-                <strong>Rekomendasi:</strong> Pastikan ada proteksi Asuransi Jiwa / Credit Protection atas fasilitas KRK agar kewajiban pokok tidak membebani keluarga atau kelangsungan usaha jika terjadi risiko tak terduga pada debitur utama.
             `;
         }
 
