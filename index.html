@@ -247,7 +247,7 @@ nav ul a.act::before{background:#0A0E14;animation:bbDot 1.6s ease-out infinite}
 .hero-tubes-layer{position:absolute;inset:0;z-index:0;overflow:hidden}
 .hero-tubes-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,7,10,.7) 0%,rgba(5,7,10,.38) 50%,rgba(5,7,10,.6) 100%),linear-gradient(180deg,rgba(5,7,10,.25) 0%,transparent 35%,rgba(5,7,10,.7) 100%)}
 #heroTubesCanvas{display:block;width:100%;height:100%;min-height:700px;touch-action:pan-y;opacity:.8}
-@media (max-width:767px){#heroTubesCanvas{display:block;min-height:520px}}
+@media (max-width:767px){#heroTubesCanvas{display:none}.hero-tubes-layer{background:radial-gradient(70% 55% at 75% 25%,rgba(212,175,55,.26),transparent 70%),radial-gradient(60% 50% at 15% 85%,rgba(16,185,129,.18),transparent 70%),radial-gradient(55% 45% at 50% 50%,rgba(131,56,236,.12),transparent 75%),#07090E}}
 
 @media (max-width:767px){*,*::before,*::after{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}}
 
@@ -890,7 +890,7 @@ html[data-theme="light"] .hero{color:#F5F0E1}
         /* Optimasi khusus HP: efek berat dimatikan agar scroll &amp; pembukaan halus */
         @media (max-width: 767px) {
             body::before { display: none; }
-            #heroTubesCanvas { display: block; min-height: 520px; }
+            #heroTubesCanvas { display: none; }
             .morph-card {
                 backdrop-filter: none;
                 -webkit-backdrop-filter: none;
@@ -902,7 +902,7 @@ html[data-theme="light"] .hero{color:#F5F0E1}
                 background: rgba(5, 7, 10, 0.97);
             }
             .photo-blob-a { filter: none; }
-            .photo-blob-b { filter: blur(8px); }
+            .photo-blob-b { filter: none; }
             .ambient-glow-gold,
             .ambient-glow-emerald { animation: none; }
             .particle:nth-child(n+5) { display: none; }
@@ -1166,7 +1166,7 @@ if(window.ResizeObserver) new ResizeObserver(reportH).observe(document.body);
 <a class="wf" href="#" data-wa="Halo Pak Welly, saya ingin konsultasi.">💬 Chat Welly</a>
 
 <script>
-(function(){const paras=['“Kontrak likuiditas adalah membeli sejumlah angka di mana kita tidak bisa mencapai angka tersebut dalam waktu singkat,','itulah esensi sejati dari memiliki Paper Asset.”'];let wi=0;const el=document.getElementById('opq');el.innerHTML=paras.map(p=>'<span class="op-p">'+p.split(' ').map(w=>{const g=/Paper|Asset/.test(w);return '<span class="w'+(g?' g':'')+'" style="animation-delay:'+(0.2+(wi++)*.06)+'s">'+w+'&nbsp;</span>'}).join('')+'</span>').join('');const words=new Array(wi).fill(0);const t=.2+words.length*.06;document.getElementById('opby').style.animationDelay=(t+.3)+'s';document.getElementById('opgo').style.animationDelay=(t+1)+'s';let tm;if(location.hash){document.getElementById('op').style.display='none';}else{document.body.style.overflow='hidden';}const close=()=>{document.getElementById('op').classList.add('out');document.body.style.overflow='';clearTimeout(tm)};tm=setTimeout(close,(.35+words.length*.13+8)*1000);document.getElementById('opgo').onclick=close;document.getElementById('opSkip').onclick=close})();
+(function(){const paras=['“Kontrak likuiditas adalah membeli sejumlah angka di mana kita tidak bisa mencapai angka tersebut dalam waktu singkat,','itulah esensi sejati dari memiliki Paper Asset.”'];let wi=0;const el=document.getElementById('opq');el.innerHTML=paras.map(p=>'<span class="op-p">'+p.split(' ').map(w=>{const g=/Paper|Asset/.test(w);return '<span class="w'+(g?' g':'')+'" style="animation-delay:'+(0.2+(wi++)*.06)+'s">'+w+'&nbsp;</span>'}).join('')+'</span>').join('');const words=new Array(wi).fill(0);const t=.2+words.length*.06;document.getElementById('opby').style.animationDelay=(t+.3)+'s';document.getElementById('opgo').style.animationDelay=(t+1)+'s';let tm;if(location.hash){document.getElementById('op').style.display='none';}else{document.body.style.overflow='hidden';}const close=()=>{const o=document.getElementById('op');o.classList.add('out');document.body.style.overflow='';clearTimeout(tm);setTimeout(()=>{o.style.display='none'},950)};tm=setTimeout(close,(.35+words.length*.13+8)*1000);document.getElementById('opgo').onclick=close;document.getElementById('opSkip').onclick=close})();
 const WA='6282227772038',MAIL='wellyleo@gmail.com';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>Math.round(n||0).toLocaleString('id-ID'),rp=n=>'Rp '+fmt(n);
@@ -1261,7 +1261,7 @@ window.addEventListener('message',function(e){
   });
 })();
 </script>
-<script>(function(){var cs=document.querySelectorAll("#mt .card.st");if(!("IntersectionObserver" in window)){cs.forEach(function(c){c.classList.add("show")});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target);}});},{threshold:.3});cs.forEach(function(c){io.observe(c)});})();</script><script>(function(){var app=null;function startTubes(){if(app)return;var c=document.getElementById("heroTubesCanvas");if(!c)return;if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches))return;if(window.innerWidth<768){try{Object.defineProperty(window,"devicePixelRatio",{value:1,configurable:true})}catch(e){}}import("https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js").then(function(m){if(app)return;var T=m.default;app=T(c,{tubes:{colors:["#FF006E","#FFBE0B","#8338EC","#10B981","#3A86FF","#D4AF37"],lights:{intensity:200,colors:["#FF006E","#FB5607","#FFBE0B","#3A86FF","#10B981","#8338EC","#F5E6A3"]}}});if(app&&app.tubes){c.addEventListener("click",function(){var mk=function(n){return Array.from({length:n},function(){return "#"+Math.floor(Math.random()*16777216).toString(16).padStart(6,"0")})};app.tubes.setColors(mk(6));app.tubes.setLightsColors(mk(7));});}}).catch(function(e){console.warn("Tubes tidak bisa dimuat",e)});}window.addEventListener("load",function(){if("requestIdleCallback" in window)requestIdleCallback(startTubes,{timeout:1500});else setTimeout(startTubes,600);});})();
+<script>(function(){var cs=document.querySelectorAll("#mt .card.st");if(!("IntersectionObserver" in window)){cs.forEach(function(c){c.classList.add("show")});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target);}});},{threshold:.3});cs.forEach(function(c){io.observe(c)});})();</script><script>(function(){var app=null;function startTubes(){if(app)return;var c=document.getElementById("heroTubesCanvas");if(!c)return;if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches))return;if(window.innerWidth<768)return;import("https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js").then(function(m){if(app)return;var T=m.default;app=T(c,{tubes:{colors:["#FF006E","#FFBE0B","#8338EC","#10B981","#3A86FF","#D4AF37"],lights:{intensity:200,colors:["#FF006E","#FB5607","#FFBE0B","#3A86FF","#10B981","#8338EC","#F5E6A3"]}}});if(app&&app.tubes){c.addEventListener("click",function(){var mk=function(n){return Array.from({length:n},function(){return "#"+Math.floor(Math.random()*16777216).toString(16).padStart(6,"0")})};app.tubes.setColors(mk(6));app.tubes.setLightsColors(mk(7));});}}).catch(function(e){console.warn("Tubes tidak bisa dimuat",e)});}window.addEventListener("load",function(){if("requestIdleCallback" in window)requestIdleCallback(startTubes,{timeout:1500});else setTimeout(startTubes,600);});})();
 </script><script>(function(){if(!window.matchMedia||!matchMedia('(hover:hover)').matches)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('.kc').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(800px) rotateX('+(-y*8)+'deg) rotateY('+(x*8)+'deg) translateY(-6px)';});c.addEventListener('pointerleave',function(){c.style.transform='';});});})();</script>
 </body>
 </html>
