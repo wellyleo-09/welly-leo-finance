@@ -867,7 +867,7 @@
                                 </div>
                                 <p class="text-[11px] text-slate-500">Bunga dikapitalisasi tiap periode. PPh final bunga 20%. Setoran bulanan: 1–12 bulan. Setoran tahunan: 1–20 tahun.</p>
                                 <div class="grid grid-cols-3 gap-2.5">
-                                    <button type="button" onclick="calcDeposito()" class="col-span-2 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-extrabold text-xs uppercase shadow-lg hover:scale-[1.01] transition-all cursor-pointer">Hitung Proyeksi Deposito</button>
+                                    <button type="button" onclick="calcDeposito()" class="col-span-2 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian-950 font-extrabold text-xs uppercase shadow-lg hover:scale-[1.01] transition-all cursor-pointer">Hitung Proyeksi Deposito</button>
                                     <button type="button" onclick="resetDeposito()" class="py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs uppercase border border-slate-700 transition-all cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i>Reset</button>
                                 </div>
                             </div>
@@ -982,7 +982,7 @@
                                     <input type="number" id="pensiun-return" step="0.1" placeholder="Contoh: 8" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-white text-xs focus:border-emerald-500 outline-none">
                                 </div>
                                 <div class="grid grid-cols-3 gap-2.5">
-                                    <button type="button" onclick="calcPensiun()" class="col-span-2 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-extrabold text-xs uppercase shadow-lg hover:scale-[1.01] transition-all cursor-pointer">Hitung Modal Pensiun</button>
+                                    <button type="button" onclick="calcPensiun()" class="col-span-2 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian-950 font-extrabold text-xs uppercase shadow-lg hover:scale-[1.01] transition-all cursor-pointer">Hitung Modal Pensiun</button>
                                     <button type="button" onclick="resetPensiun()" class="py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs uppercase border border-slate-700 transition-all cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i>Reset</button>
                                 </div>
                             </div>
@@ -1180,7 +1180,7 @@
                                     <p class="text-[10px] text-slate-400 mt-1">Catatan UU 27/2026: Uang pisah resign/mangkir minimal 1 bulan upah jika belum diatur di PK/PP/PKB.</p>
                                 </div>
                                 <div class="grid grid-cols-3 gap-2.5">
-                                    <button type="button" onclick="calcPesangon()" class="col-span-2 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-extrabold text-xs uppercase shadow-lg hover:scale-[1.01] transition-all cursor-pointer">Hitung Hak Pesangon (UU 27/2026)</button>
+                                    <button type="button" onclick="calcPesangon()" class="col-span-2 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian-950 font-extrabold text-xs uppercase shadow-lg hover:scale-[1.01] transition-all cursor-pointer">Hitung Hak Pesangon (UU 27/2026)</button>
                                     <button type="button" onclick="resetPesangon()" class="py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs uppercase border border-slate-700 transition-all cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i>Reset</button>
                                 </div>
                             </div>
@@ -2134,7 +2134,7 @@ html.lt [class*="bg-gradient-to"]{background-image:linear-gradient(135deg,#FFFBF
 html.lt [class*="from-gold"]{background-image:linear-gradient(135deg,#C9A227 0%,#B8860B 100%) !important;color:#2A2112 !important}
 html.lt [class*="from-emerald"]{background-image:linear-gradient(135deg,#0B8A62 0%,#0B6E4F 100%) !important;color:#FFF8E6 !important}
 /* lapisan dalam (input, baris tabel, kotak sekunder) sedikit lebih terang dari kartu */
-html.lt input[class*="bg-"],html.lt select[class*="bg-"],html.lt textarea[class*="bg-"]{background-color:#FFFDF8 !important;color:#2A2112 !important}
+html.lt input[class*="bg-"],html.lt select[class*="bg-"],html.lt textarea[class*="bg-"]{background-color:#F3E8CF !important;color:#2A2112 !important;border-color:#CDB883 !important}
 html.lt tbody tr{background-color:transparent !important}
 html.lt thead,html.lt thead tr,html.lt thead th{background-color:#F1E6CB !important}
 /* aksen tipis */
@@ -2178,6 +2178,9 @@ html.lt .morph-card{background:#FFFBF2 !important;backdrop-filter:none !importan
 html.lt .morph-card::before{display:none}
 html.lt .morph-card:hover{background:#FFFBF2 !important;box-shadow:0 14px 34px -12px rgba(92,66,18,.28) !important}
 html.lt .calc-tab-btn.active{color:#2A2112 !important}
+/* Autofill browser: jangan berubah jadi putih/biru */
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,select:-webkit-autofill,textarea:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #0B1018 inset !important;-webkit-text-fill-color:#F1F5F9 !important;caret-color:#F1F5F9;transition:background-color 9999s ease-in-out 0s}
+html.lt input:-webkit-autofill,html.lt input:-webkit-autofill:hover,html.lt input:-webkit-autofill:focus,html.lt select:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #F3E8CF inset !important;-webkit-text-fill-color:#2A2112 !important}
 html.lt ::selection{background:#E9D59A;color:#2A2112}
         </style>
 <script>
