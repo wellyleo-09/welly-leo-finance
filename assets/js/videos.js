@@ -260,7 +260,7 @@
           html: `
             <div class="vid-card-1 max-w-3xl mx-auto w-full rounded-2xl bg-gradient-to-r from-surface/95 to-card/95 border border-gold-500/30 p-5 sm:p-6">
               <div class="flex flex-col sm:flex-row items-center gap-5">
-                <img src="./assets/img/welly-leo.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='welly-leo.jpg';}" alt="Welly Leo" class="w-20 h-20 rounded-2xl object-cover object-top border-2 border-gold-400/60 shrink-0" />
+                <img src="assets/img/welly-leo.jpg" alt="Welly Leo" class="w-20 h-20 rounded-2xl object-cover object-top border-2 border-gold-400/60 shrink-0" />
                 <div class="text-center sm:text-left">
                   <p class="vid-title text-xs sm:text-sm italic text-ivory leading-relaxed">
                     &ldquo;Ketika seorang banker atau top sales menggabungkan pemahaman analisa keuangan dengan kendaraan bisnis yang tepat, hasilnya bukan hanya kenaikan penghasilan—tetapi kemerdekaan karier jangka panjang.&rdquo;
@@ -285,30 +285,22 @@
     },
   };
 
-  // Real MP3 Audio Controller — ONLY plays when a Video is actively playing, with smooth Fade-In & Fade-Out!
-  const TARGET_VOLUME = 0.45;
-  const FADE_IN_MS = 1400;
-  const FADE_OUT_MS = 950;
-  const END_FADE_OUT_MS = 1500;
-
-  const videoAudio = new Audio("./assets/audio/bgm.mp3");
+  // Real MP3 Audio Controller — ONLY plays when a Video is actively playing!
+  const videoAudio = new Audio("assets/audio/bgm.mp3");
   videoAudio.loop = true;
-  videoAudio.volume = 0;
+  videoAudio.volume = 0.45;
   videoAudio.preload = "auto";
   videoAudio.addEventListener("error", () => {
     if (!videoAudio.dataset.fallbackTried) {
       videoAudio.dataset.fallbackTried = "1";
-      videoAudio.src = encodeURI("./assets/audio/\u0130brahimDeep-Coincidence_011_128k.mp3");
+      videoAudio.src = encodeURI("assets/audio/\u0130brahimDeep-Coincidence_011_128k.mp3");
     }
   });
 
   let audioMuted = false;
-  let audioFadeRaf = null;
-  let endFadeTimerId = null;
   let currentVideoId = "krk";
   let currentSceneIdx = 0;
   let isPlaying = false;
-  let hasEnded = false;
   let timerId = null;
   let progressInterval = null;
   let sceneStartTime = 0;
@@ -341,82 +333,28 @@
     if (voiceText) voiceText.textContent = active ? "Audio: On" : "Audio: Mute";
   }
 
-  function cancelAudioFade() {
-    if (audioFadeRaf) {
-      cancelAnimationFrame(audioFadeRaf);
-      audioFadeRaf = null;
-    }
-  }
-
-  function startVideoAudio(durationMs) {
+  function startVideoAudio() {
     if (audioMuted) return;
-    cancelAudioFade();
-    const startVol = videoAudio.paused ? 0 : videoAudio.volume;
-    videoAudio.volume = startVol;
     const p = videoAudio.play();
     if (p && typeof p.catch === "function") {
       p.catch(() => {});
     }
-    const dur = typeof durationMs === "number" ? durationMs : FADE_IN_MS;
-    const startTime = performance.now();
-    function step(now) {
-      const t = Math.min(1, (now - startTime) / dur);
-      // Cubic ease-out for warm, natural fade-in
-      const eased = 1 - Math.pow(1 - t, 3);
-      videoAudio.volume = Math.min(TARGET_VOLUME, startVol + (TARGET_VOLUME - startVol) * eased);
-      if (t < 1 && isPlaying && !audioMuted) {
-        audioFadeRaf = requestAnimationFrame(step);
-      } else {
-        if (isPlaying && !audioMuted) videoAudio.volume = TARGET_VOLUME;
-        audioFadeRaf = null;
-      }
-    }
-    audioFadeRaf = requestAnimationFrame(step);
   }
 
-  function stopVideoAudio(durationMs) {
-    cancelAudioFade();
-    if (videoAudio.paused) {
-      videoAudio.volume = 0;
-      return;
-    }
-    const startVol = videoAudio.volume;
-    if (startVol <= 0.005) {
-      videoAudio.volume = 0;
-      videoAudio.pause();
-      return;
-    }
-    const dur = typeof durationMs === "number" ? durationMs : FADE_OUT_MS;
-    const startTime = performance.now();
-    function step(now) {
-      const t = Math.min(1, (now - startTime) / dur);
-      // Smooth quadratic ease-out fade to silence
-      const eased = 1 - Math.pow(1 - t, 2);
-      videoAudio.volume = Math.max(0, startVol * (1 - eased));
-      if (t < 1) {
-        audioFadeRaf = requestAnimationFrame(step);
-      } else {
-        videoAudio.volume = 0;
-        videoAudio.pause();
-        audioFadeRaf = null;
-      }
-    }
-    audioFadeRaf = requestAnimationFrame(step);
+  function stopVideoAudio() {
+    videoAudio.pause();
   }
 
   function clearTimers() {
     if (timerId) clearTimeout(timerId);
-    if (endFadeTimerId) clearTimeout(endFadeTimerId);
     if (progressInterval) clearInterval(progressInterval);
     timerId = null;
-    endFadeTimerId = null;
     progressInterval = null;
   }
 
   function renderVideo(videoId) {
     clearTimers();
     stopVideoAudio();
-    hasEnded = false;
     currentVideoId = videoId;
     currentSceneIdx = 0;
     const vid = VIDEO_DATA[videoId];
@@ -532,40 +470,22 @@
       if (progressBar) progressBar.style.width = `${pct}%`;
     }, 80);
 
-    // Jika berada di scene terakhir, mulai fade-out musik perlahan sebelum video selesai agar tidak terpotong kaku
-    if (currentSceneIdx === total - 1 && duration > END_FADE_OUT_MS + 300) {
-      endFadeTimerId = setTimeout(() => {
-        if (isPlaying && !audioMuted) {
-          stopVideoAudio(END_FADE_OUT_MS);
-        }
-      }, duration - END_FADE_OUT_MS);
-    }
-
     timerId = setTimeout(() => {
       if (currentSceneIdx < total - 1) {
         showScene(currentSceneIdx + 1, true);
       } else {
-        finishVideo();
+        // Finished video — stop audio cleanly
+        pause();
+        if (progressBar) progressBar.style.width = "100%";
+        if (playText) playText.textContent = "Putar Ulang";
+        if (overlayLabel) overlayLabel.textContent = "Putar Ulang " + vid.overlayTitle.replace("Putar ", "");
       }
     }, duration);
   }
 
-  // Video selesai: scene terakhir TETAP tampil jelas (tanpa overlay buram), audio fade-out halus, tombol jadi "Putar Ulang"
-  function finishVideo() {
-    isPlaying = false;
-    hasEnded = true;
-    clearTimers();
-    stopVideoAudio(700);
-    if (playOverlay) playOverlay.classList.add("is-hidden");
-    if (progressBar) progressBar.style.width = "100%";
-    if (playIcon) playIcon.innerHTML = "&#8635;";
-    if (playText) playText.textContent = "Putar Ulang";
-    if (liveDot) liveDot.classList.remove("animate-ping");
-  }
-
   function play() {
-    if (hasEnded) {
-      hasEnded = false;
+    const vid = VIDEO_DATA[currentVideoId];
+    if (currentSceneIdx === vid.scenes.length - 1 && progressBar.style.width === "100%") {
       currentSceneIdx = 0;
     }
     isPlaying = true;
@@ -589,11 +509,6 @@
 
   function goToScene(idx) {
     clearTimers();
-    hasEnded = false;
-    if (!isPlaying) {
-      if (playIcon) playIcon.innerHTML = "&#9654;";
-      if (playText) playText.textContent = "Putar";
-    }
     showScene(idx, true);
   }
 
@@ -632,9 +547,9 @@
       audioMuted = !audioMuted;
       syncAudioUI();
       if (audioMuted) {
-        stopVideoAudio(550);
+        stopVideoAudio();
       } else if (isPlaying) {
-        startVideoAudio(900);
+        startVideoAudio();
       }
     });
   }
