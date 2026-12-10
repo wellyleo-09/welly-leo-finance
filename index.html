@@ -17,374 +17,7 @@
   <!-- Local Self-Contained Tailwind CSS (100% offline & Opera-safe, tanpa ketergantungan CDN) -->
   <link rel="stylesheet" href="assets/css/tailwind.local.css" />
   <link rel="stylesheet" href="assets/css/styles.css" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1612'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23D4AF6A' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='26' fill='%23E5C884'%3EWL%3C/text%3E%3C/svg%3E" />
-
-  <!-- Override & Patch Video Stage: Hapus Blur saat Pause & Lancarkan Transisi Video 03 -->
-  <style>
-    :root {
-      --bg-obsidian: #060D0B;
-      --bg-surface: #0B1915;
-      --bg-card: #10241E;
-      --gold-300: #F0DCAA;
-      --gold-400: #E5C884;
-      --gold-500: #D4AF6A;
-      --em-400: #34D399;
-      --em-500: #10B981;
-      --ivory: #F7F5EE;
-      --sage: #9FB2A9;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-obsidian);
-      color: var(--ivory);
-    }
-
-    .bg-obsidian { background-color: #060D0B; }
-    .bg-surface { background-color: #0B1915; }
-    .bg-card { background-color: #10241E; }
-    .text-ivory { color: #F7F5EE; }
-    .text-sage { color: #9FB2A9; }
-    .text-gold-300 { color: #F0DCAA; }
-    .text-gold-400 { color: #E5C884; }
-    .text-gold-500 { color: #D4AF6A; }
-    .text-em-400 { color: #34D399; }
-    .bg-gold-500 { background-color: #D4AF6A; }
-    .bg-em-400 { background-color: #34D399; }
-    .bg-em-500 { background-color: #10B981; }
-    .border-gold-500\/35 { border-color: rgba(212, 175, 106, 0.35); }
-    .border-gold-500\/30 { border-color: rgba(212, 175, 106, 0.30); }
-    .border-gold-500\/25 { border-color: rgba(212, 175, 106, 0.25); }
-    .border-gold-500\/20 { border-color: rgba(212, 175, 106, 0.20); }
-    .border-em-400\/35 { border-color: rgba(52, 211, 153, 0.35); }
-    .border-em-400\/30 { border-color: rgba(52, 211, 153, 0.30); }
-    .font-serif-display { font-family: 'Playfair Display', Georgia, serif; }
-    .font-mono-num { font-family: 'JetBrains Mono', monospace; }
-
-    .pb-card {
-      background: linear-gradient(155deg, rgba(16, 36, 30, 0.92), rgba(9, 20, 17, 0.96));
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-
-    .eyebrow-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 0.9rem;
-      border-radius: 9999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #E5C884;
-      background: rgba(212, 175, 106, 0.1);
-      border: 1px solid rgba(212, 175, 106, 0.28);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #E5C884 0%, #D4AF6A 55%, #B99149 100%);
-      color: #060D0B;
-      font-weight: 800;
-      box-shadow: 0 10px 28px rgba(212, 175, 106, 0.26);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .btn-gold:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 34px rgba(212, 175, 106, 0.36);
-    }
-
-    .btn-outline-emerald {
-      background: rgba(16, 185, 129, 0.08);
-      color: #34D399;
-      font-weight: 700;
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      transition: all 0.2s ease;
-    }
-    .btn-outline-emerald:hover {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(52, 211, 153, 0.6);
-    }
-
-    /* Welcome Splash fallback styling */
-    #welcomeSplash {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      min-height: 100dvh;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow-y: auto;
-      background: radial-gradient(circle at 50% 35%, #112921 0%, #060D0B 78%);
-      padding: 1.5rem;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-    }
-    #welcomeSplash.is-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .welcome-orb {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(80px);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .welcome-monogram {
-      width: 4.5rem;
-      height: 4.5rem;
-      margin-left: auto;
-      margin-right: auto;
-      border-radius: 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(145deg, rgba(212, 175, 106, 0.18), rgba(16, 185, 129, 0.12));
-      border: 1px solid rgba(212, 175, 106, 0.45);
-    }
-    .welcome-divider {
-      width: 5rem;
-      height: 2px;
-      margin: 1.5rem auto;
-      background: linear-gradient(90deg, transparent, #D4AF6A, #34D399, transparent);
-    }
-    .btn-welcome-enter {
-      background: linear-gradient(135deg, #133528, #0D231B);
-      border: 1px solid rgba(212, 175, 106, 0.45);
-      color: #F7F5EE;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Video Tabs & Stage */
-    .video-tab-btn {
-      background: rgba(13, 28, 23, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: all 0.25s ease;
-      cursor: pointer;
-    }
-    .video-tab-btn.is-active {
-      background: linear-gradient(155deg, rgba(22, 48, 39, 0.95), rgba(11, 25, 21, 0.98));
-      border-color: rgba(212, 175, 106, 0.55);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-
-    .video-stage {
-      position: relative;
-      width: 100%;
-      min-height: 460px;
-      border-radius: 1.5rem;
-      overflow: hidden;
-      background: radial-gradient(circle at 20% 20%, #122D24 0%, #07110E 65%, #050B09 100%);
-      border: 1px solid rgba(212, 175, 106, 0.28);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
-    }
-
-    #videoSceneContainer {
-      position: relative;
-      width: 100%;
-      max-width: 100%;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4.5rem 1.5rem 8.5rem;
-      min-height: 460px;
-      box-sizing: border-box;
-    }
-
-    /* Paksa semua elemen di dalam scene agar muat di layar, tidak terpotong, & font diperbesar */
-    #videoSceneContainer > *,
-    #videoSceneContainer .motion-scene {
-      width: 100% !important;
-      max-width: 100% !important;
-      box-sizing: border-box !important;
-      margin-left: auto !important;
-      margin-right: auto !important;
-    }
-
-    #videoSceneContainer h1,
-    #videoSceneContainer h2,
-    #videoSceneContainer h3,
-    #videoSceneContainer h4,
-    #videoSceneContainer p,
-    #videoSceneContainer blockquote,
-    #videoSceneContainer span,
-    #videoSceneContainer div {
-      max-width: 100% !important;
-      overflow-wrap: break-word !important;
-      word-wrap: break-word !important;
-      white-space: normal !important;
-      box-sizing: border-box !important;
-    }
-
-    /* Perbesar font judul & teks di dalam video agar nyaman dibaca */
-    #videoSceneContainer h2,
-    #videoSceneContainer h3 {
-      font-size: clamp(1.55rem, 3.4vw, 2.55rem) !important;
-      line-height: 1.28 !important;
-      padding-left: 0.75rem !important;
-      padding-right: 0.75rem !important;
-    }
-
-    #videoSceneContainer p,
-    #videoSceneContainer blockquote {
-      font-size: clamp(1.05rem, 2vw, 1.38rem) !important;
-      line-height: 1.55 !important;
-    }
-
-    #videoCaption {
-      font-size: clamp(0.95rem, 1.6vw, 1.125rem) !important;
-      line-height: 1.55 !important;
-    }
-
-    /* Kembalikan posisi tombol navigasi & kontrol video tetap di BAWAH layar video */
-    .video-controls-bar {
-      position: absolute !important;
-      bottom: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      z-index: 25;
-      padding: 1rem 1.25rem 1.15rem;
-      background: linear-gradient(180deg, rgba(6, 13, 11, 0) 0%, rgba(6, 13, 11, 0.92) 38%, rgba(6, 13, 11, 0.98) 100%);
-    }
-
-    /* Pastikan layar video TIDAK PERNAH di-blur saat pause maupun saat overlay tampil */
-    #videoStage,
-    #videoStage.is-paused,
-    #videoStage.is-paused #videoSceneContainer,
-    #videoStage #videoSceneContainer,
-    #videoStage #videoSceneContainer *,
-    .video-play-overlay {
-      filter: none !important;
-      -webkit-filter: none !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-    }
-
-    /* Overlay tombol play tetap jernih */
-    .video-play-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 22;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      background: rgba(6, 13, 11, 0.14) !important;
-      cursor: pointer;
-      transition: opacity 0.25s ease !important;
-    }
-    .video-play-overlay.is-hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .video-play-circle {
-      width: 4.25rem;
-      height: 4.25rem;
-      border-radius: 9999px;
-      background: linear-gradient(135deg, #E5C884, #D4AF6A);
-      color: #060D0B;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-      font-weight: 900;
-      box-shadow: 0 12px 32px rgba(212, 175, 106, 0.45);
-      transition: transform 0.2s ease;
-    }
-    .video-play-overlay:hover .video-play-circle {
-      transform: scale(1.06);
-    }
-
-    /* Saat video di-pause, hentikan animasi di posisi saat itu juga tanpa reset/kedip */
-    #videoStage.is-paused #videoSceneContainer *,
-    #videoStage.is-paused .motion-scene * {
-      animation-play-state: paused !important;
-    }
-
-    .motion-scene {
-      width: 100%;
-      max-width: 56rem;
-      margin: 0 auto;
-      will-change: transform, opacity;
-      transform: translate3d(0, 0, 0);
-      backface-visibility: hidden;
-    }
-
-    /* Perlambat gerakan masuk teks agar tenang dan nyaman dibaca */
-    @keyframes wlSceneSmoothIn {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, 14px, 0);
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
-    }
-
-    .scene-enter-smooth {
-      animation: wlSceneSmoothIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
-    }
-
-    /* FAQ & Form helpers */
-    .faq-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.3s ease;
-    }
-    .faq-item[data-open="true"] .faq-content {
-      grid-template-rows: 1fr;
-    }
-    .faq-item[data-open="true"] .faq-chevron {
-      transform: rotate(180deg);
-    }
-
-    .pb-input {
-      width: 100%;
-      padding: 0.72rem 0.95rem;
-      border-radius: 0.75rem;
-      background: rgba(16, 36, 30, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #F7F5EE;
-      outline: none;
-    }
-    .pb-input:focus {
-      border-color: #D4AF6A;
-    }
-    .job-pill {
-      background: rgba(16, 36, 30, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #9FB2A9;
-      cursor: pointer;
-    }
-    .job-pill.is-selected {
-      background: rgba(212, 175, 106, 0.15);
-      border-color: #D4AF6A;
-      color: #F7F5EE;
-    }
-    .field-expand {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.28s ease;
-      margin-top: 0;
-    }
-    .field-expand.is-open {
-      grid-template-rows: 1fr;
-      margin-top: 0.85rem;
-    }
-    .field-expand-inner {
-      overflow: hidden;
-    }
-  </style>
 </head>
 <body class="bg-obsidian text-ivory selection:bg-gold-500/30 selection:text-gold-300">
 
@@ -394,7 +27,7 @@
     <div class="welcome-orb" style="width:360px;height:360px;top:6%;left:12%;background:rgba(39,179,118,0.22);"></div>
     <div class="welcome-orb" style="width:320px;height:320px;bottom:8%;right:12%;background:rgba(212,175,106,0.18);animation-delay:-4s;"></div>
 
-    <div class="relative z-10 w-full max-w-3xl mx-auto text-center px-3 sm:px-4 py-6 flex flex-col items-center justify-center">
+    <div class="relative z-10 max-w-3xl mx-auto text-center px-4">
       <!-- Animated WL Monogram -->
       <div class="welcome-fade-1 flex justify-center mb-7">
         <div class="welcome-monogram">
@@ -403,7 +36,7 @@
       </div>
 
       <!-- Executive Subtitle -->
-      <div class="welcome-fade-2 space-y-2 text-center">
+      <div class="welcome-fade-2 space-y-2">
         <p class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.26em] text-gold-400">
           FINANCIAL CHECK-UP R5.0 &bull; EXECUTIVE ADVISORY
         </p>
@@ -416,17 +49,17 @@
       <div class="welcome-divider"></div>
 
       <!-- Exact Welcome Quote -->
-      <blockquote class="welcome-fade-3 font-serif-display italic text-xl sm:text-3xl lg:text-[2.15rem] text-ivory leading-relaxed font-semibold text-center mx-auto">
+      <blockquote class="welcome-fade-3 font-serif-display italic text-xl sm:text-3xl lg:text-[2.15rem] text-ivory leading-relaxed font-semibold">
         &ldquo;Perencanaan keuangan bukan tentang membatasi langkah Anda hari ini, melainkan memastikan setiap hasil kerja keras Anda memiliki arah, perlindungan, dan kepastian di masa depan&rdquo;
       </blockquote>
 
       <!-- Author Signature -->
-      <p class="welcome-fade-4 mt-6 text-sm sm:text-base font-bold text-gold-400 tracking-wide text-center">
+      <p class="welcome-fade-4 mt-6 text-sm sm:text-base font-bold text-gold-400 tracking-wide">
         &mdash; Welly Leo
       </p>
 
       <!-- Animated Enter Button -->
-      <div class="welcome-fade-5 mt-9 flex justify-center">
+      <div class="welcome-fade-5 mt-9">
         <button id="enterLandingBtn" type="button" class="btn-welcome-enter px-8 sm:px-10 py-4 rounded-2xl text-sm sm:text-base inline-flex items-center justify-center gap-2.5">
           <span>Mulai Financial Check-Up</span>
           <span class="text-gold-300 text-lg leading-none">&rarr;</span>
@@ -557,6 +190,17 @@
           <!-- Right Executive Portrait Column -->
           <div class="lg:col-span-5">
             <div class="relative max-w-md mx-auto">
+              <!-- Floating top-left badge -->
+              <div class="hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-surface/95 backdrop-blur-md border border-gold-500/35 shadow-2xl absolute -left-6 top-8 z-20">
+                <div class="w-9 h-9 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 font-bold text-sm font-mono-num">
+                  25+
+                </div>
+                <div class="leading-tight">
+                  <span class="block text-xs font-bold text-ivory">Tahun Pengalaman</span>
+                  <span class="block text-[11px] text-sage">Banking &amp; Wealth Advisory</span>
+                </div>
+              </div>
+
               <!-- Portrait Card -->
               <div class="portrait-stage">
                 <div class="portrait-inner aspect-[4/5]">
@@ -580,12 +224,21 @@
                   </div>
                 </div>
               </div>
+
+              <!-- Floating bottom-right specialty tag -->
+              <div class="mt-4 sm:mt-0 sm:absolute sm:-right-4 sm:-bottom-5 z-20 px-4 py-2.5 rounded-2xl bg-surface/95 backdrop-blur-md border border-em-400/30 shadow-2xl flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-em-400 animate-pulse"></span>
+                <div class="text-xs leading-snug">
+                  <span class="block font-semibold text-ivory">Analisa Kredit &bull; KRK &bull; Tax Planning</span>
+                  <span class="block text-[11px] text-sage">Fokus Korporasi, Business Owner &amp; Profesional</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- Executive Credibility Strip -->
-        <div class="mt-14 lg:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <div class="mt-16 lg:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="pb-card rounded-2xl p-5">
             <div class="text-2xl sm:text-3xl font-extrabold text-gold-400 font-mono-num">25+ Thn</div>
             <div class="text-xs sm:text-sm font-semibold text-ivory mt-1">Rekam Jejak Finansial</div>
@@ -850,7 +503,7 @@
               <span class="text-[11px] font-bold uppercase tracking-[0.15em] text-gold-400 font-mono-num">VIDEO 03</span>
               <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-em-500/20 text-em-400 font-medium">Banker &amp; Top Sales</span>
             </div>
-            <h3 class="text-base font-bold text-ivory">Saatnya Naik Kelas Menjadi Pemilik Bisnis Keuangan</h3>
+            <h3 class="text-base font-bold text-ivory">Membangun Bisnis Keuangan</h3>
             <p class="text-xs text-sage mt-1">Ajakan bagi profesional banker &amp; penjual hebat untuk naik kelas bersama saya.</p>
           </button>
         </div>
@@ -858,32 +511,32 @@
         <!-- Cinema Motion Stage -->
         <div class="reveal">
           <div id="videoStage" class="video-stage">
-            <!-- Top Overlay Brand & Scene Counter -->
-            <div class="absolute top-3 inset-x-3 sm:inset-x-6 flex items-center justify-between gap-2 z-20 pointer-events-none">
-              <div class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-obsidian/80 border border-white/10 text-[10px] sm:text-[11px] text-gold-300 font-medium max-w-[70%] truncate">
-                <span id="videoLiveDot" class="w-2 h-2 rounded-full bg-em-400 shrink-0"></span>
-                <span id="videoBadgeLabel" class="truncate">VIDEO 01 &bull; PROTEKSI KREDIT REKENING KORAN</span>
-              </div>
-              <div id="videoSceneCounter" class="shrink-0 px-2.5 py-1 rounded-full bg-obsidian/80 border border-white/10 text-[10px] sm:text-[11px] font-mono-num text-sage">
-                Scene 1 / 4
-              </div>
-            </div>
-
             <!-- Dynamic Motion Scenes rendered by assets/js/videos.js -->
-            <div id="videoSceneContainer"></div>
+            <div id="videoSceneContainer" class="absolute inset-0"></div>
 
-            <!-- Central Play Overlay (Audio & Animasi jalan saat klik Play, tanpa efek blur) -->
-            <div id="videoPlayOverlay" class="video-play-overlay px-4 text-center" role="button" tabindex="0" aria-label="Putar Video dan Audio">
+            <!-- Central Play Overlay (Audio & Animasi jalan saat klik Play) -->
+            <div id="videoPlayOverlay" class="video-play-overlay" role="button" tabindex="0" aria-label="Putar Video dan Audio">
               <div class="video-play-circle">&#9654;</div>
-              <span id="videoOverlayLabel" class="px-4 py-1.5 rounded-full bg-obsidian/90 border border-gold-500/35 text-xs sm:text-sm font-bold text-gold-300 tracking-wide">
+              <span id="videoOverlayLabel" class="px-4 py-1.5 rounded-full bg-obsidian/80 border border-gold-500/35 text-xs sm:text-sm font-bold text-gold-300 tracking-wide">
                 Putar Video 01 &bull; Dengan Audio
               </span>
             </div>
 
+            <!-- Top Overlay Brand & Scene Counter -->
+            <div class="absolute top-3.5 inset-x-4 sm:inset-x-6 flex items-center justify-between z-20 pointer-events-none">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian/70 backdrop-blur-md border border-white/10 text-[11px] text-gold-300 font-medium">
+                <span id="videoLiveDot" class="w-2 h-2 rounded-full bg-em-400"></span>
+                <span id="videoBadgeLabel">VIDEO 01 &bull; PROTEKSI KREDIT REKENING KORAN</span>
+              </div>
+              <div id="videoSceneCounter" class="px-2.5 py-1 rounded-full bg-obsidian/70 backdrop-blur-md border border-white/10 text-[11px] font-mono-num text-sage">
+                Scene 1 / 4
+              </div>
+            </div>
+
             <!-- Bottom Cinema Control Bar -->
-            <div class="video-controls-bar">
+            <div class="absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-obsidian via-obsidian/95 to-transparent pt-8 pb-3.5 px-4 sm:px-6">
               <!-- Subtitle / Narration Caption -->
-              <p id="videoCaption" class="text-xs sm:text-sm text-ivory/95 text-center max-w-3xl mx-auto mb-3 leading-relaxed bg-obsidian/80 px-3 sm:px-3.5 py-1.5 rounded-lg border border-white/[0.06]"></p>
+              <p id="videoCaption" class="text-xs sm:text-sm text-ivory/95 text-center max-w-3xl mx-auto mb-3 leading-relaxed bg-obsidian/70 px-3.5 py-1.5 rounded-lg border border-white/[0.06]"></p>
 
               <!-- Progress Bar -->
               <div id="videoProgressTrack" class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden cursor-pointer mb-3">
@@ -1286,372 +939,18 @@
     </div>
   </footer>
 
+  <!-- Video BGM: real <audio> element in the DOM.
+       Mobile browsers (iOS/Android) reliably load & unlock this; a JS-created
+       `new Audio()` that is never in the DOM often stays silent on phones. -->
+  <audio id="videoAudio" preload="auto" loop playsinline>
+    <source src="assets/audio/bgm.mp3" type="audio/mpeg" />
+  </audio>
+
   <!-- Scripts -->
-  <script>
-    // Inisialisasi awal sebelum script eksternal dijalankan agar tidak pernah undefined
-    window.WELLY_CONFIG = window.WELLY_CONFIG || {
-      waNumber: "62816602318",
-      messages: {
-        clientConsultation: "Halo Pak Welly, saya ingin konsultasi mengenai proteksi kredit & perencanaan aset bisnis.",
-        partnerRecruitment: "Halo Pak Welly, saya tertarik berdiskusi mengenai peluang membangun bisnis keuangan bersama Anda.",
-        generalInquiry: "Halo Pak Welly, saya ingin berdiskusi lebih lanjut setelah melihat profil Anda."
-      }
-    };
-    if (typeof window.buildWaUrl !== "function") {
-      window.buildWaUrl = function (msg) {
-        const phone = (window.WELLY_CONFIG && window.WELLY_CONFIG.waNumber) || "62816602318";
-        return `https://wa.me/${phone}?text=${encodeURIComponent(msg || window.WELLY_CONFIG.messages.generalInquiry)}`;
-      };
-    }
-  </script>
-  <script src="assets/js/config.js" onerror="this.remove()"></script>
-  <script src="assets/js/videos.js" onerror="this.remove()"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/videos.js"></script>
   <script>
     (function () {
-      // Pastikan ulang config & buildWaUrl tetap utuh setelah script eksternal dimuat
-      const DEFAULT_MESSAGES = {
-        clientConsultation: "Halo Pak Welly, saya ingin konsultasi mengenai proteksi kredit & perencanaan aset bisnis.",
-        partnerRecruitment: "Halo Pak Welly, saya tertarik berdiskusi mengenai peluang membangun bisnis keuangan bersama Anda.",
-        generalInquiry: "Halo Pak Welly, saya ingin berdiskusi lebih lanjut setelah melihat profil Anda."
-      };
-      window.WELLY_CONFIG = window.WELLY_CONFIG || { waNumber: "62816602318", messages: DEFAULT_MESSAGES };
-      window.WELLY_CONFIG.messages = Object.assign({}, DEFAULT_MESSAGES, window.WELLY_CONFIG.messages || {});
-      if (typeof window.buildWaUrl !== "function") {
-        window.buildWaUrl = function (msg) {
-          const phone = (window.WELLY_CONFIG && window.WELLY_CONFIG.waNumber) || "62816602318";
-          return `https://wa.me/${phone}?text=${encodeURIComponent(msg || DEFAULT_MESSAGES.generalInquiry)}`;
-        };
-      }
-
-      // Fallback built-in Video Motion Player (aktif jika assets/js/videos.js tidak tersedia atau error)
-      if (!window.WellyVideoPlayer) {
-        (function initFallbackVideoPlayer() {
-          const VIDEOS = {
-            krk: {
-              badge: "VIDEO 01 • PROTEKSI KREDIT REKENING KORAN",
-              overlay: "Putar Video 01 • Dengan Audio",
-              waTopic: "Halo Pak Welly, saya sudah menonton Video 01 tentang Proteksi Kredit Rekening Koran dan ingin berdiskusi.",
-              scenes: [
-                {
-                  title: "Fasilitas KRK Menopang Modal Kerja Bisnis",
-                  tag: "ANALISA RISIKO KREDIT",
-                  caption: "Kredit Rekening Koran (KRK) sangat membantu arus kas, namun umumnya dijamin dengan aset utama bisnis maupun pribadi.",
-                  cards: [
-                    { label: "Plafon KRK Aktif", value: "Rp 5 – 25 Miliar", accent: "text-gold-400" },
-                    { label: "Agunan Utama", value: "Ruko / Pabrik / Rumah", accent: "text-ivory" }
-                  ]
-                },
-                {
-                  title: "Risiko Tak Terduga pada Key Person",
-                  tag: "SUDUT PANDANG BANKER",
-                  caption: "Saat pemilik usaha mengalami sakit kritis atau tutup usia, bank berhak meminta pelunasan fasilitas kredit seketika.",
-                  cards: [
-                    { label: "Status Fasilitas", value: "Wajib Dilunasi", accent: "text-red-400" },
-                    { label: "Risiko Agunan", value: "Terancam Likuidasi", accent: "text-gold-300" }
-                  ]
-                },
-                {
-                  title: "Solusi Proteksi KRK Terstruktur",
-                  tag: "STRATEGI PROTEKSI",
-                  caption: "Dengan proteksi KRK yang tepat, dana likuid cair otomatis untuk melunasi utang bank tanpa mengganggu operasional.",
-                  cards: [
-                    { label: "Dana Pelunasan", value: "100% Terjamin", accent: "text-em-400" },
-                    { label: "Aset Keluarga", value: "Tetap Utuh & Aman", accent: "text-gold-400" }
-                  ]
-                },
-                {
-                  title: "Konsultasi Struktur Kredit Bersama Ex-BM",
-                  tag: "LANGKAH SELANJUTNYA",
-                  caption: "Evaluasi eksposur kredit perusahaan Anda bersama Welly Leo untuk memastikan bisnis tetap tangguh di segala situasi.",
-                  cards: [
-                    { label: "Sesi Konsultasi", value: "1-on-1 Rahasia", accent: "text-em-400" },
-                    { label: "Kontak Bisnis", value: "0816-602-318", accent: "text-gold-300" }
-                  ]
-                }
-              ]
-            },
-            paperAsset: {
-              badge: "VIDEO 02 • MENCIPTAKAN PAPER ASSET",
-              overlay: "Putar Video 02 • Dengan Audio",
-              waTopic: "Halo Pak Welly, saya tertarik berdiskusi mengenai strategi Paper Asset & Tax Planning.",
-              scenes: [
-                {
-                  title: "Aset Properti vs Paper Asset Likuid",
-                  tag: "WEALTH ARCHITECTURE",
-                  caption: "Aset fisik sering kali membutuhkan waktu lama untuk dijual saat keluarga atau perusahaan membutuhkan dana tunai cepat.",
-                  cards: [
-                    { label: "Aset Fisik", value: "Likuiditas Lambat", accent: "text-sage" },
-                    { label: "Paper Asset", value: "Tunai Instan & Presisi", accent: "text-em-400" }
-                  ]
-                },
-                {
-                  title: "Efisiensi Arus Kas & Perencanaan Pajak",
-                  tag: "TAX & CASHFLOW",
-                  caption: "Alokasi sebagian kecil profit bisnis membentuk nilai aset kontrak bernilai puluhan kali lipat secara terukur.",
-                  cards: [
-                    { label: "Alokasi Profit", value: "Terukur & Ringan", accent: "text-gold-400" },
-                    { label: "Nilai Aset Terbentuk", value: "Langsung Aktif", accent: "text-em-400" }
-                  ]
-                },
-                {
-                  title: "Kepastian Waris Antar Generasi",
-                  tag: "LEGACY PLANNING",
-                  caption: "Menghindari sengketa pembagian aset fisik dan memastikan penerus bisnis memiliki modal kerja yang kuat.",
-                  cards: [
-                    { label: "Pembagian Waris", value: "Adil & Jelas", accent: "text-gold-300" },
-                    { label: "Kelangsungan Usaha", value: "Terjaga Lintas Generasi", accent: "text-em-400" }
-                  ]
-                },
-                {
-                  title: "Rancang Portofolio Paper Asset Anda",
-                  tag: "EXECUTIVE ADVISORY",
-                  caption: "Diskusikan kebutuhan likuiditas dan waris keluarga Anda bersama Welly Leo sekarang.",
-                  cards: [
-                    { label: "Analisa Kebutuhan", value: "Disesuaikan Profil", accent: "text-gold-400" },
-                    { label: "WhatsApp Langsung", value: "0816-602-318", accent: "text-em-400" }
-                  ]
-                }
-              ]
-            },
-            businessCareer: {
-              badge: "VIDEO 03 • SAATNYA NAIK KELAS MENJADI PEMILIK BISNIS KEUANGAN",
-              overlay: "Putar Video 03 • Dengan Audio",
-              waTopic: "Halo Pak Welly, saya sudah menonton Video 03 tentang Naik Kelas Menjadi Pemilik Bisnis Keuangan dan ingin diskusi 1-on-1.",
-              scenes: [
-                {
-                  title: "Saatnya Naik Kelas Menjadi Pemilik Bisnis Keuangan",
-                  tag: "KHUSUS BANKER, RM & TOP SALES",
-                  caption: "Anda sudah memiliki kemampuan analisa kredit, integritas, dan kepercayaan nasabah korporat yang bernilai tinggi.",
-                  cards: [
-                    { label: "Modal Utama Anda", value: "Keahlian & Relasi", accent: "text-gold-400" },
-                    { label: "Peluang Baru", value: "Business Ownership", accent: "text-em-400" }
-                  ]
-                },
-                {
-                  title: "Lepaskan Batas Plafon Bonus Tahunan",
-                  tag: "TRANSFORMASI KARIER",
-                  caption: "Saat bekerja sebagai karyawan, portofolio nasabah tetap milik institusi. Sebagai pemilik bisnis keuangan, aset klien menjadi milik Anda.",
-                  cards: [
-                    { label: "Penghasilan", value: "Proporsional & Berulang", accent: "text-em-400" },
-                    { label: "Portofolio Klien", value: "Aset Jangka Panjang", accent: "text-gold-300" }
-                  ]
-                },
-                {
-                  title: "Pendekatan Advisory Korporat, Bukan Hard Selling",
-                  tag: "SISTEM & MENTORING",
-                  caption: "Anda masuk mendampingi pemilik bisnis lewat solusi proteksi KRK, tax planning, dan paper asset dengan posisi setara konsultan.",
-                  cards: [
-                    { label: "Mentoring Langsung", value: "Ex-Branch Manager 25+ Thn", accent: "text-gold-400" },
-                    { label: "Tools & Kalkulator", value: "Siap Pakai & Profesional", accent: "text-em-400" }
-                  ]
-                },
-                {
-                  title: "Mulai Langkah Transisi Terukur Hari Ini",
-                  tag: "DISKUSI TERTUTUP 1-ON-1",
-                  caption: "Isi biodata singkat atau hubungi Pak Welly via WhatsApp untuk memetakan peta jalan karier bisnis keuangan Anda.",
-                  cards: [
-                    { label: "Kerahasiaan", value: "100% Terjaga", accent: "text-em-400" },
-                    { label: "Jadwal Sesi 1-on-1", value: "WA 0816-602-318", accent: "text-gold-300" }
-                  ]
-                }
-              ]
-            }
-          };
-
-          const stage = document.getElementById("videoStage");
-          const container = document.getElementById("videoSceneContainer");
-          const badgeEl = document.getElementById("videoBadgeLabel");
-          const counterEl = document.getElementById("videoSceneCounter");
-          const overlayEl = document.getElementById("videoPlayOverlay");
-          const overlayLabelEl = document.getElementById("videoOverlayLabel");
-          const captionEl = document.getElementById("videoCaption");
-          const progressBar = document.getElementById("videoProgressBar");
-          const progressTrack = document.getElementById("videoProgressTrack");
-          const playBtn = document.getElementById("videoPlayBtn");
-          const playIcon = document.getElementById("videoPlayIcon");
-          const playText = document.getElementById("videoPlayText");
-          const prevBtn = document.getElementById("videoPrevBtn");
-          const nextBtn = document.getElementById("videoNextBtn");
-          const voiceBtn = document.getElementById("videoVoiceBtn");
-          const voiceIcon = document.getElementById("videoVoiceIcon");
-          const voiceText = document.getElementById("videoVoiceText");
-          const dotsEl = document.getElementById("videoDots");
-          const ctaEl = document.getElementById("videoContextCta");
-
-          let currentId = "krk";
-          let sceneIndex = 0;
-          let isPlaying = false;
-          let audioOn = true;
-          let elapsed = 0;
-          const SCENE_DURATION = 9500;
-          let lastTick = null;
-          let rafId = null;
-
-          function renderScene() {
-            const vid = VIDEOS[currentId] || VIDEOS.krk;
-            const total = vid.scenes.length;
-            if (sceneIndex >= total) sceneIndex = 0;
-            if (sceneIndex < 0) sceneIndex = total - 1;
-            const sc = vid.scenes[sceneIndex];
-
-            if (badgeEl) badgeEl.textContent = vid.badge;
-            if (overlayLabelEl) overlayLabelEl.textContent = vid.overlay;
-            if (counterEl) counterEl.textContent = `Scene ${sceneIndex + 1} / ${total}`;
-            if (captionEl) captionEl.textContent = sc.caption;
-            if (ctaEl) ctaEl.href = window.buildWaUrl(vid.waTopic);
-
-            if (container) {
-              container.innerHTML = `
-                <div class="motion-scene scene-enter-smooth text-center px-2 sm:px-6">
-                  <span class="inline-block px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-[0.16em] uppercase bg-gold-500/15 border border-gold-500/35 text-gold-300 mb-3.5">
-                    ${sc.tag}
-                  </span>
-                  <h3 class="text-2xl sm:text-4xl font-extrabold text-ivory leading-snug max-w-3xl mx-auto">
-                    ${sc.title}
-                  </h3>
-                  <div class="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto mt-6">
-                    ${sc.cards.map((c) => `
-                      <div class="rounded-2xl bg-card/90 border border-white/10 p-4 sm:p-5 text-left">
-                        <div class="text-xs sm:text-sm uppercase tracking-wider text-sage">${c.label}</div>
-                        <div class="text-lg sm:text-2xl font-extrabold ${c.accent} mt-1.5">${c.value}</div>
-                      </div>
-                    `).join("")}
-                  </div>
-                </div>
-              `;
-            }
-
-            if (dotsEl) {
-              dotsEl.innerHTML = vid.scenes.map((_, idx) => `
-                <button type="button" data-dot="${idx}" aria-label="Scene ${idx + 1}"
-                  class="h-2 rounded-full transition-all ${idx === sceneIndex ? "w-6 bg-gold-400" : "w-2 bg-white/25 hover:bg-white/45"}"></button>
-              `).join("");
-              dotsEl.querySelectorAll("[data-dot]").forEach((btn) => {
-                btn.addEventListener("click", () => {
-                  sceneIndex = Number(btn.getAttribute("data-dot")) || 0;
-                  elapsed = 0;
-                  renderScene();
-                  updateProgress();
-                });
-              });
-            }
-          }
-
-          function updateProgress() {
-            const vid = VIDEOS[currentId] || VIDEOS.krk;
-            const total = vid.scenes.length;
-            const pct = Math.min(100, ((sceneIndex + elapsed / SCENE_DURATION) / total) * 100);
-            if (progressBar) progressBar.style.width = `${pct.toFixed(1)}%`;
-          }
-
-          function syncPlayState() {
-            if (stage) stage.classList.toggle("is-paused", !isPlaying);
-            if (overlayEl) overlayEl.classList.toggle("is-hidden", isPlaying);
-            if (playIcon) playIcon.innerHTML = isPlaying ? "&#10074;&#10074;" : "&#9654;";
-            if (playText) playText.textContent = isPlaying ? "Jeda" : "Putar";
-          }
-
-          function tick(now) {
-            if (!isPlaying) {
-              lastTick = null;
-              return;
-            }
-            if (!lastTick) lastTick = now;
-            const dt = Math.min(250, now - lastTick);
-            lastTick = now;
-            elapsed += dt;
-            if (elapsed >= SCENE_DURATION) {
-              elapsed = 0;
-              sceneIndex += 1;
-              renderScene();
-            }
-            updateProgress();
-            rafId = requestAnimationFrame(tick);
-          }
-
-          function play() {
-            if (isPlaying) return;
-            isPlaying = true;
-            lastTick = null;
-            syncPlayState();
-            rafId = requestAnimationFrame(tick);
-          }
-
-          function pause() {
-            isPlaying = false;
-            if (rafId) cancelAnimationFrame(rafId);
-            rafId = null;
-            syncPlayState();
-          }
-
-          function selectVideo(id, autoPlay) {
-            if (!VIDEOS[id]) return;
-            currentId = id;
-            sceneIndex = 0;
-            elapsed = 0;
-            document.querySelectorAll(".video-tab-btn").forEach((tab) => {
-              tab.classList.toggle("is-active", tab.getAttribute("data-video-id") === id);
-            });
-            renderScene();
-            updateProgress();
-            if (autoPlay) play();
-            else pause();
-          }
-
-          document.querySelectorAll(".video-tab-btn").forEach((tab) => {
-            tab.addEventListener("click", () => {
-              selectVideo(tab.getAttribute("data-video-id"), true);
-            });
-          });
-
-          if (overlayEl) overlayEl.addEventListener("click", play);
-          if (playBtn) playBtn.addEventListener("click", () => (isPlaying ? pause() : play()));
-          if (prevBtn) prevBtn.addEventListener("click", () => { sceneIndex -= 1; elapsed = 0; renderScene(); updateProgress(); });
-          if (nextBtn) nextBtn.addEventListener("click", () => { sceneIndex += 1; elapsed = 0; renderScene(); updateProgress(); });
-          if (voiceBtn) {
-            voiceBtn.addEventListener("click", () => {
-              audioOn = !audioOn;
-              if (voiceIcon) voiceIcon.innerHTML = audioOn ? "&#128266;" : "&#128263;";
-              if (voiceText) voiceText.textContent = audioOn ? "Audio: On" : "Audio: Off";
-            });
-          }
-          if (progressTrack) {
-            progressTrack.addEventListener("click", (e) => {
-              const rect = progressTrack.getBoundingClientRect();
-              const ratio = Math.max(0, Math.min(0.999, (e.clientX - rect.left) / rect.width));
-              const total = (VIDEOS[currentId] || VIDEOS.krk).scenes.length;
-              const exact = ratio * total;
-              sceneIndex = Math.floor(exact);
-              elapsed = (exact - sceneIndex) * SCENE_DURATION;
-              renderScene();
-              updateProgress();
-            });
-          }
-
-          window.WellyVideoPlayer = {
-            selectAndPlay: (id) => selectVideo(id, true),
-            play,
-            pause
-          };
-
-          selectVideo("krk", false);
-        })();
-      }
-
-      // ==================== VIDEO 03 RESPONSIVE & NO-BLUR SAFE GUARD ====================
-      (function guardVideoStage() {
-        const stage = document.getElementById("videoStage");
-        const playOverlay = document.getElementById("videoPlayOverlay");
-        if (!stage) return;
-
-        // Pastikan overlay tidak pernah menerapkan blur saat video dijeda (pause)
-        if (playOverlay) {
-          playOverlay.style.backdropFilter = "none";
-          playOverlay.style.webkitBackdropFilter = "none";
-          playOverlay.style.filter = "none";
-        }
-      })();
-
       // Set current year
       const y = document.getElementById("yearNow");
       if (y) y.textContent = new Date().getFullYear();
@@ -1659,8 +958,9 @@
       // Wire all dynamic WhatsApp links
       document.querySelectorAll("[data-wa]").forEach((el) => {
         const key = el.getAttribute("data-wa");
-        const messages = (window.WELLY_CONFIG && window.WELLY_CONFIG.messages) || DEFAULT_MESSAGES;
-        const msg = messages[key] || messages.generalInquiry;
+        const msg =
+          (window.WELLY_CONFIG && window.WELLY_CONFIG.messages[key]) ||
+          window.WELLY_CONFIG.messages.generalInquiry;
         el.setAttribute("href", window.buildWaUrl(msg));
       });
 
@@ -1704,6 +1004,9 @@
         } else {
           document.body.style.overflow = "hidden";
           const dismissSplash = () => {
+            // First real tap on mobile: prime/unlock the video BGM element now,
+            // so it is allowed to play later when the user taps Play on a video.
+            if (window.WellyAudio) window.WellyAudio.unlock();
             welcomeSplash.classList.add("is-hidden");
             document.body.style.overflow = "";
           };
@@ -1803,71 +1106,13 @@
       const watchPartnerBtn = document.getElementById("watchPartnerVideoBtn");
       if (watchPartnerBtn) {
         watchPartnerBtn.addEventListener("click", () => {
+          // Play FIRST, inside this same click handler. The old setTimeout(450)
+          // broke the user-gesture chain, so phones rejected audio.play() silently.
+          if (window.WellyVideoPlayer) window.WellyVideoPlayer.selectAndPlay("businessCareer");
           const sec = document.getElementById("video");
           if (sec) sec.scrollIntoView({ behavior: "smooth" });
-          if (window.WellyVideoPlayer) {
-            setTimeout(() => window.WellyVideoPlayer.selectAndPlay("businessCareer"), 450);
-          }
         });
       }
-
-      // ==================== VIDEO 03 ANTI-JAM & NO-BLUR PATCH ====================
-      (function patchVideoPlayer() {
-        const stage = document.getElementById("videoStage");
-        const sceneContainer = document.getElementById("videoSceneContainer");
-        const badgeLabel = document.getElementById("videoBadgeLabel");
-        const overlayLabel = document.getElementById("videoOverlayLabel");
-        const captionEl = document.getElementById("videoCaption");
-        const playOverlay = document.getElementById("videoPlayOverlay");
-        if (!stage || !sceneContainer) return;
-
-        // Bersihkan typo "Binis" -> "Bisnis" & pastikan scene transisi mulus tanpa stuck/jam
-        const sanitizeSceneContent = () => {
-          [sceneContainer, badgeLabel, overlayLabel, captionEl].forEach((node) => {
-            if (!node) return;
-            if (node.innerHTML && node.innerHTML.includes("Binis")) {
-              node.innerHTML = node.innerHTML.replace(/Binis/g, "Bisnis");
-            }
-          });
-
-          // Reset & trigger animasi GPU halus setiap pergantian scene agar tidak nge-jam
-          const activeScene = sceneContainer.firstElementChild;
-          if (activeScene && !activeScene.dataset.patched) {
-            activeScene.dataset.patched = "1";
-            activeScene.classList.remove("scene-enter-smooth");
-            void activeScene.offsetWidth;
-            activeScene.classList.add("scene-enter-smooth");
-          }
-        };
-
-        sanitizeSceneContent();
-
-        // Pantau perubahan DOM pada scene container agar selalu mulus & bebas typo
-        const sceneObserver = new MutationObserver(() => {
-          sanitizeSceneContent();
-        });
-        sceneObserver.observe(sceneContainer, { childList: true, subtree: true });
-
-        // Pastikan saat video di-pause, layar tetap jernih 100% tanpa blur
-        const stageObserver = new MutationObserver(() => {
-          if (playOverlay) {
-            playOverlay.style.backdropFilter = "none";
-            playOverlay.style.webkitBackdropFilter = "none";
-            playOverlay.style.filter = "none";
-          }
-        });
-        stageObserver.observe(stage, { attributes: true, attributeFilter: ["class"] });
-
-        // Recovery otomatis jika timer/animation frame Video 03 sempat tertahan saat pindah tab
-        document.addEventListener("visibilitychange", () => {
-          if (!document.hidden && window.WellyVideoPlayer) {
-            const activeTab = document.querySelector(".video-tab-btn.is-active");
-            if (activeTab && activeTab.getAttribute("data-video-id") === "businessCareer") {
-              sanitizeSceneContent();
-            }
-          }
-        });
-      })();
 
       // Scroll Reveal Observer (Safe Progressive Enhancement for Opera / file://)
       const revealEls = document.querySelectorAll(".reveal");
