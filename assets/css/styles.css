@@ -1,0 +1,1141 @@
+/* ==========================================================================
+   Welly Leo — Private Banking & Executive Wealth Aesthetic
+   ========================================================================== */
+
+:root {
+  --bg-obsidian: #060d0b;
+  --bg-surface: #0c1713;
+  --bg-card: #101e19;
+  --bg-card-hover: #142620;
+  --gold-400: #e5c884;
+  --gold-500: #d4af6a;
+  --gold-600: #b89149;
+  --emerald-400: #34d399;
+  --emerald-500: #27b376;
+  --emerald-600: #1b8c5c;
+  --text-primary: #f5f2eb;
+  --text-secondary: #9fb2a9;
+  --text-muted: #6e837a;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-gold: rgba(212, 175, 106, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+main,
+section {
+  max-width: 100%;
+}
+
+/* Prevent CSS Grid children (selects, tables, long text) from blowing out mobile viewport width */
+.grid > * {
+  min-width: 0;
+}
+
+select.pb-input {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+
+.font-serif-display {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ambient Backgrounds */
+.bg-hero-glow {
+  background:
+    radial-gradient(ellipse 65% 50% at 78% 18%, rgba(39, 179, 118, 0.13), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 15% 25%, rgba(212, 175, 106, 0.11), transparent 65%),
+    linear-gradient(180deg, #060d0b 0%, #091310 55%, #060d0b 100%);
+}
+
+.bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 106, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 106, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Premium Badges & Pills */
+.eyebrow-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  padding: 0.375rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(212, 175, 106, 0.28);
+  background: rgba(212, 175, 106, 0.07);
+  color: var(--gold-400);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.35;
+}
+
+@media (min-width: 640px) {
+  .eyebrow-pill {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    padding: 0.375rem 0.9rem;
+  }
+}
+
+/* Luxury Gold Button with Shimmer */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e5c884 0%, #c9a156 100%);
+  color: #08110e;
+  font-weight: 700;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  box-shadow: 0 10px 28px -8px rgba(212, 175, 106, 0.42);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px -6px rgba(212, 175, 106, 0.55);
+  filter: brightness(1.04);
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.65s ease;
+}
+
+.btn-gold:hover::after {
+  left: 140%;
+}
+
+.btn-outline-emerald {
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  background: rgba(39, 179, 118, 0.08);
+  color: #e6f7ef;
+  font-weight: 600;
+  transition: all 0.22s ease;
+}
+
+.btn-outline-emerald:hover {
+  border-color: rgba(52, 211, 153, 0.75);
+  background: rgba(39, 179, 118, 0.16);
+  transform: translateY(-2px);
+}
+
+/* Glass / Elevated Private Banking Cards */
+.pb-card {
+  background: linear-gradient(180deg, rgba(18, 33, 28, 0.92) 0%, rgba(12, 23, 19, 0.96) 100%);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.pb-card:hover {
+  border-color: var(--border-gold);
+  box-shadow: 0 18px 45px -18px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(212, 175, 106, 0.12);
+}
+
+/* Portrait Frame */
+.portrait-stage {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 0.65rem;
+  background: linear-gradient(155deg, rgba(212, 175, 106, 0.45), rgba(39, 179, 118, 0.15) 45%, rgba(255, 255, 255, 0.06) 100%);
+  box-shadow: 0 32px 70px -24px rgba(0, 0, 0, 0.85);
+}
+
+.portrait-inner {
+  position: relative;
+  border-radius: 1.15rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 25%, #eceae4 0%, #d4d1c9 100%);
+}
+
+.portrait-inner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  filter: contrast(1.04) saturate(0.96);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-stage:hover .portrait-inner img {
+  transform: scale(1.03);
+}
+
+.portrait-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(6, 13, 11, 0.04) 0%, rgba(6, 13, 11, 0.06) 52%, rgba(6, 13, 11, 0.9) 100%),
+    radial-gradient(circle at 50% 40%, transparent 55%, rgba(6, 13, 11, 0.32) 100%);
+  pointer-events: none;
+}
+
+/* Calculator Showcase Cards (Animated Icons & Progress Bars) */
+.calc-card {
+  position: relative;
+  background: linear-gradient(180deg, #101f1a 0%, #0b1612 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 1.25rem;
+  padding: 1.75rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+}
+
+.calc-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(212, 175, 106, 0.14), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.calc-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(212, 175, 106, 0.48);
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.85), 0 0 28px -12px rgba(212, 175, 106, 0.25);
+}
+
+.calc-card:hover::before {
+  opacity: 1;
+}
+
+.calc-icon-wrap {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.calc-card:hover .calc-icon-wrap {
+  transform: scale(1.1) translateY(-3px);
+}
+
+/* Animated Progress Track matching reference image 2 */
+.calc-progress-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(212, 175, 106, 0.14);
+  overflow: hidden;
+  margin: 1.15rem 0 0.9rem;
+}
+
+.calc-progress-fill {
+  height: 100%;
+  width: 24%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #27b376 0%, #d4af6a 100%);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.calc-card:hover .calc-progress-fill,
+.calc-card.is-active .calc-progress-fill {
+  width: 100%;
+}
+
+.calc-card.is-active {
+  border-color: rgba(212, 175, 106, 0.68);
+  background: linear-gradient(180deg, #142821 0%, #0d1b16 100%);
+  box-shadow: 0 22px 46px -20px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(212, 175, 106, 0.25);
+}
+
+.calc-card.is-active::before {
+  opacity: 1;
+}
+
+.calc-cta-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.calc-card:hover .calc-cta-arrow {
+  transform: translateX(5px);
+}
+
+/* Continuous Subtle SVG Animations inside Calculator Cards */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes drawLine {
+  0% { stroke-dashoffset: 60; }
+  50% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes pulseRay {
+  0%, 100% { opacity: 0.4; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes coinPop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.06); }
+}
+
+@keyframes barStack {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.anim-float {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+.anim-line {
+  stroke-dasharray: 60;
+  animation: drawLine 3.2s ease-in-out infinite;
+}
+
+.anim-ray {
+  transform-origin: center;
+  animation: pulseRay 2.8s ease-in-out infinite;
+}
+
+.anim-coin {
+  animation: coinPop 2.6s ease-in-out infinite;
+}
+
+.anim-stack {
+  animation: barStack 2.4s ease-in-out infinite;
+}
+
+/* Timeline Line, Light Beam & Staggered Career Steps */
+@keyframes dotPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(212, 175, 106, 0.16), 0 0 14px rgba(212, 175, 106, 0.45);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(212, 175, 106, 0.08), 0 0 24px rgba(52, 211, 153, 0.55);
+    transform: scale(1.12);
+  }
+}
+
+@keyframes beamTravel {
+  0% { top: 0%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 96%; opacity: 0; }
+}
+
+@keyframes progressShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.calc-progress-fill {
+  background: linear-gradient(90deg, #27b376 0%, #e5c884 50%, #27b376 100%);
+  background-size: 200% 100%;
+  animation: progressShimmer 3.2s linear infinite;
+}
+
+.calc-card-enter {
+  opacity: 0;
+  transform: translateY(20px) scale(0.98);
+  animation: calcCardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes calcCardIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.timeline-track {
+  position: relative;
+}
+
+.timeline-beam {
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  bottom: 12px;
+  width: 2px;
+  background: linear-gradient(180deg, #e5c884 0%, rgba(52, 211, 153, 0.75) 55%, rgba(212, 175, 106, 0.18) 100%);
+  transform-origin: top;
+  transform: scaleY(1);
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: visible;
+}
+
+html.js-reveal-ready .timeline-track:not(.is-visible) .timeline-beam {
+  transform: scaleY(0);
+}
+
+.timeline-beam::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  width: 6px;
+  height: 22px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, transparent, #f0daa2, #34d399);
+  filter: blur(1px);
+  animation: beamTravel 3.6s ease-in-out infinite;
+}
+
+.timeline-step {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  padding: 0.9rem 1rem;
+  margin-left: -0.5rem;
+}
+
+html.js-reveal-ready .timeline-track:not(.is-visible) .timeline-step {
+  opacity: 0;
+  transform: translateX(24px);
+}
+
+.timeline-step:hover {
+  background: rgba(212, 175, 106, 0.06);
+  border-color: rgba(212, 175, 106, 0.22);
+}
+
+.timeline-track.is-visible .timeline-step {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.timeline-track.is-visible .timeline-step:nth-of-type(1) { transition-delay: 0.12s; }
+.timeline-track.is-visible .timeline-step:nth-of-type(2) { transition-delay: 0.34s; }
+.timeline-track.is-visible .timeline-step:nth-of-type(3) { transition-delay: 0.56s; }
+
+.timeline-dot {
+  animation: dotPulse 3s ease-in-out infinite;
+}
+
+.timeline-step:nth-of-type(2) .timeline-dot { animation-delay: 0.8s; }
+.timeline-step:nth-of-type(3) .timeline-dot { animation-delay: 1.6s; }
+
+/* Scroll Reveal (Progressive Enhancement: Always Visible Unless JS Activates) */
+.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-reveal-ready .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Cinema Motion-Explainer Video Stage (Responsive: Auto-Flow on Mobile/Tablet, 16:9 on Desktop) */
+.video-stage {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 25% 20%, #122821 0%, #07110e 65%, #040907 100%);
+  border: 1px solid rgba(212, 175, 106, 0.25);
+  box-shadow: 0 28px 65px -24px rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+}
+
+.video-stage #videoSceneContainer {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 300px;
+}
+
+.video-scene {
+  display: none;
+  padding: 3.75rem 1.15rem 1.25rem;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.video-scene.is-active {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.video-controls-bar {
+  position: relative;
+  z-index: 30;
+  background: linear-gradient(180deg, rgba(6, 13, 11, 0.4) 0%, rgba(6, 13, 11, 0.96) 28%, #060d0b 100%);
+  padding: 0.85rem 1rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@media (min-width: 1024px) {
+  .video-stage {
+    aspect-ratio: 16 / 9;
+    min-height: 490px;
+    display: block;
+  }
+
+  .video-stage #videoSceneContainer {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+  }
+
+  .video-scene {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    padding: 3.25rem 2.25rem 7.5rem;
+  }
+
+  .video-controls-bar {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    border-top: 0;
+    background: linear-gradient(to top, #060d0b 45%, rgba(6, 13, 11, 0.92) 78%, transparent 100%);
+    padding: 2rem 1.5rem 1rem;
+  }
+}
+
+.video-tab-btn {
+  transition: all 0.25s ease;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 29, 24, 0.72);
+}
+
+.video-tab-btn.is-active {
+  border-color: rgba(212, 175, 106, 0.55);
+  background: linear-gradient(135deg, rgba(212, 175, 106, 0.16), rgba(39, 179, 118, 0.1));
+  box-shadow: 0 10px 26px -14px rgba(212, 175, 106, 0.45);
+}
+
+/* Custom Form Range Sliders & Inputs (kalkulator.html) */
+input[type="range"].pb-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+
+input[type="range"].pb-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e8cc8a, #c2984e);
+  border: 2px solid #060d0b;
+  box-shadow: 0 0 12px rgba(212, 175, 106, 0.55);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].pb-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.pb-input {
+  width: 100%;
+  background: rgba(7, 15, 12, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.75rem;
+  padding: 0.72rem 0.95rem;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pb-input:focus {
+  outline: none;
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.16);
+}
+
+/* FAQ Accordion */
+.faq-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s ease;
+}
+
+.faq-item[data-open="true"] .faq-content {
+  grid-template-rows: 1fr;
+}
+
+.faq-item[data-open="true"] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   Welcome Quotes Splash Overlay (Cinematic Private Banking Intro)
+   ========================================================================== */
+#welcomeSplash {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 25%, rgba(27, 140, 92, 0.22), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 50% 80%, rgba(212, 175, 106, 0.14), transparent 65%),
+    #060d0b;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.timeline-track {
+  position: relative;
+  overflow-x: hidden;
+}
+
+.fin-table-wrap {
+  -webkit-overflow-scrolling: touch;
+}
+
+#welcomeSplash.is-hidden {
+  opacity: 0;
+  transform: scale(1.03);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(75px);
+  pointer-events: none;
+  animation: orbDrift 9s ease-in-out infinite alternate;
+}
+
+@keyframes orbDrift {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+  100% { transform: translate(28px, -22px) scale(1.12); opacity: 0.75; }
+}
+
+.welcome-monogram {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, #102a20 0%, #081510 100%);
+  border: 1.5px solid rgba(212, 175, 106, 0.55);
+  box-shadow: 0 0 40px -6px rgba(39, 179, 118, 0.45), 0 0 22px -6px rgba(212, 175, 106, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: monogramGlow 3.6s ease-in-out infinite;
+}
+
+@keyframes monogramGlow {
+  0%, 100% { box-shadow: 0 0 36px -6px rgba(39, 179, 118, 0.4), 0 0 18px -6px rgba(212, 175, 106, 0.35); transform: translateY(0); }
+  50% { box-shadow: 0 0 52px -4px rgba(52, 211, 153, 0.55), 0 0 28px -4px rgba(229, 200, 132, 0.55); transform: translateY(-4px); }
+}
+
+.welcome-divider {
+  width: 120px;
+  height: 1.5px;
+  margin: 1.75rem auto;
+  background: linear-gradient(90deg, transparent, #e5c884, #34d399, transparent);
+  animation: lineExpand 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+@keyframes lineExpand {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+.welcome-fade-1 { animation: welcomeRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+.welcome-fade-2 { animation: welcomeRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both; }
+.welcome-fade-3 { animation: welcomeRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both; }
+.welcome-fade-4 { animation: welcomeRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.78s both; }
+.welcome-fade-5 { animation: welcomeRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.0s both; }
+
+@keyframes welcomeRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.btn-welcome-enter {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #124833 0%, #0d3626 55%, #16593f 100%);
+  border: 1.5px solid rgba(52, 211, 153, 0.65);
+  color: #f5f2eb;
+  font-weight: 700;
+  box-shadow: 0 12px 38px -10px rgba(39, 179, 118, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-welcome-enter:hover {
+  transform: translateY(-2px);
+  border-color: #e5c884;
+  box-shadow: 0 18px 44px -8px rgba(39, 179, 118, 0.7), 0 0 24px -6px rgba(212, 175, 106, 0.45);
+}
+
+.btn-welcome-enter::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(229, 200, 132, 0.35), transparent);
+  transform: skewX(-22deg);
+  animation: btnAutoSheen 3.8s ease-in-out infinite;
+}
+
+@keyframes btnAutoSheen {
+  0%, 60% { left: -120%; }
+  100% { left: 150%; }
+}
+
+/* ==========================================================================
+   Animated Competency Cards (like Calculator Icons)
+   ========================================================================== */
+.comp-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+}
+
+.comp-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 175, 106, 0.5);
+  box-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.85), 0 0 26px -12px rgba(212, 175, 106, 0.25);
+}
+
+.comp-icon-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 1rem;
+  background: rgba(8, 18, 14, 0.85);
+  border: 1px solid rgba(212, 175, 106, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.comp-card:hover .comp-icon-wrap {
+  transform: scale(1.1) translateY(-2px);
+  border-color: rgba(212, 175, 106, 0.55);
+}
+
+.comp-progress-track {
+  width: 100%;
+  height: 3.5px;
+  border-radius: 9999px;
+  background: rgba(212, 175, 106, 0.14);
+  overflow: hidden;
+  margin-top: 1.25rem;
+}
+
+.comp-progress-fill {
+  height: 100%;
+  width: 28%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #27b376 0%, #e5c884 50%, #27b376 100%);
+  background-size: 200% 100%;
+  animation: progressShimmer 3.2s linear infinite;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.comp-card:hover .comp-progress-fill {
+  width: 100%;
+}
+
+@keyframes shieldPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
+  50% { transform: scale(1.07); filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.5)); }
+}
+
+.anim-shield {
+  transform-origin: center;
+  animation: shieldPulse 2.8s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Candidate Bio Form Animations (Banker & Top Sales Section)
+   ========================================================================== */
+.job-pill {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(7, 15, 12, 0.85);
+  color: var(--text-secondary);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.job-pill:hover {
+  border-color: rgba(212, 175, 106, 0.45);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.job-pill.is-selected {
+  border-color: rgba(52, 211, 153, 0.75);
+  background: linear-gradient(135deg, rgba(39, 179, 118, 0.22), rgba(212, 175, 106, 0.14));
+  color: #f5f2eb;
+  box-shadow: 0 8px 22px -10px rgba(39, 179, 118, 0.55);
+}
+
+.field-expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, margin 0.32s ease;
+  margin-top: 0;
+}
+
+.field-expand.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 0.9rem;
+}
+
+.field-expand-inner {
+  overflow: hidden;
+}
+
+/* Currency Input with Rp Prefix */
+.rp-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.rp-prefix {
+  position: absolute;
+  left: 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold-400);
+  pointer-events: none;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.pb-input.has-rp {
+  padding-left: 2.85rem;
+}
+
+/* ==========================================================================
+   Kinetic Motion-Graphics Video Animations (Video 1, 2, 3)
+   ========================================================================== */
+.video-scene .vid-kicker,
+.video-scene .vid-title,
+.video-scene .vid-sub,
+.video-scene .vid-card-1,
+.video-scene .vid-card-2,
+.video-scene .vid-card-3 {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.video-scene.is-active .vid-kicker {
+  animation: vidSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+.video-scene.is-active .vid-title {
+  animation: vidTitleIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+}
+
+.video-scene.is-active .vid-sub {
+  animation: vidSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.44s forwards;
+}
+
+.video-scene.is-active .vid-card-1 {
+  animation: vidPopIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.58s forwards;
+}
+
+.video-scene.is-active .vid-card-2 {
+  animation: vidPopIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards;
+}
+
+.video-scene.is-active .vid-card-3 {
+  animation: vidPopIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) 1.02s forwards;
+}
+
+@keyframes vidSlideUp {
+  0% { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes vidTitleIn {
+  0% { opacity: 0; transform: translateY(26px) scale(0.97); letter-spacing: 0.04em; filter: blur(5px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); letter-spacing: normal; filter: blur(0); }
+}
+
+@keyframes vidPopIn {
+  0% { opacity: 0; transform: translateY(22px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.vid-highlight-shimmer {
+  background: linear-gradient(90deg, #e5c884 0%, #34d399 45%, #f0daa2 80%, #e5c884 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: progressShimmer 4s linear infinite;
+}
+
+.vid-bar-fill {
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.video-scene.is-active .vid-bar-fill {
+  animation: vidBarGrow 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+}
+
+@keyframes vidBarGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.vid-caption-animate {
+  animation: vidCaptionFade 0.45s ease both;
+}
+
+@keyframes vidCaptionFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Central Cinema Play Overlay before Video Starts */
+.video-play-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: rgba(6, 13, 11, 0.58);
+  backdrop-filter: blur(4px);
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+  cursor: pointer;
+}
+
+.video-play-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.video-play-circle {
+  width: 74px;
+  height: 74px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #e5c884 0%, #c9a156 100%);
+  color: #060d0b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+  padding-left: 4px;
+  box-shadow: 0 0 0 10px rgba(212, 175, 106, 0.18), 0 18px 40px -8px rgba(212, 175, 106, 0.55);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.video-play-overlay:hover .video-play-circle {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 14px rgba(52, 211, 153, 0.22), 0 22px 46px -8px rgba(212, 175, 106, 0.7);
+}
+
+/* Floating Background Audio Control Pill */
+.floating-music-btn {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1rem;
+  border-radius: 9999px;
+  background: rgba(11, 22, 18, 0.9);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 106, 0.35);
+  color: #f5f2eb;
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.8);
+  transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.floating-music-btn:hover {
+  transform: translateY(-2px);
+  border-color: #e5c884;
+}
+
+.floating-music-btn.is-playing {
+  border-color: rgba(52, 211, 153, 0.65);
+  box-shadow: 0 12px 30px -8px rgba(39, 179, 118, 0.45);
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 13px;
+}
+
+.eq-bars span {
+  width: 2.5px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #d4af6a;
+  transition: height 0.2s ease;
+}
+
+.floating-music-btn.is-playing .eq-bars span {
+  background: #34d399;
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
+
+.floating-music-btn.is-playing .eq-bars span:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.floating-music-btn.is-playing .eq-bars span:nth-child(3) {
+  animation-delay: 0.44s;
+}
+
+@keyframes eqBounce {
+  0%, 100% { height: 4px; }
+  50% { height: 13px; }
+}
+
+/* Executive Scrollable Financial Tables (KRK, Angsuran, Deposito, Pensiun, PPh 21) */
+.fin-table-wrap {
+  width: 100%;
+  max-height: 360px;
+  overflow: auto;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(6, 13, 11, 0.88);
+}
+
+.fin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  min-width: 540px;
+}
+
+.fin-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #0d2119;
+  color: #e5c884;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.78rem 0.9rem;
+  border-bottom: 1px solid rgba(212, 175, 106, 0.28);
+  white-space: nowrap;
+}
+
+.fin-table tbody td {
+  padding: 0.68rem 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #d6e2dc;
+  white-space: nowrap;
+}
+
+.fin-table tbody tr:hover {
+  background: rgba(212, 175, 106, 0.07);
+}
+
+.fin-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.pb-input.has-rp {
+  padding-left: 3.15rem;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .anim-float, .anim-line, .anim-ray, .anim-coin, .anim-stack, .anim-shield, .welcome-orb, .welcome-monogram {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
