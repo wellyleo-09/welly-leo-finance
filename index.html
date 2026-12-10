@@ -12,7 +12,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Local Self-Contained Tailwind CSS (100% offline & Opera-safe, tanpa ketergantungan CDN) -->
   <link rel="stylesheet" href="assets/css/tailwind.local.css" />
@@ -61,41 +61,6 @@
     .border-em-400\/30 { border-color: rgba(52, 211, 153, 0.30); }
     .font-serif-display { font-family: 'Playfair Display', Georgia, serif; }
     .font-mono-num { font-family: 'JetBrains Mono', monospace; }
-
-    /* Portrait Frame Fallback (aman walau CSS eksternal belum termuat) */
-    .portrait-stage {
-      position: relative;
-      border-radius: 1.5rem;
-      padding: 0.65rem;
-      background: linear-gradient(155deg, rgba(212, 175, 106, 0.45), rgba(39, 179, 118, 0.15) 45%, rgba(255, 255, 255, 0.06) 100%);
-      box-shadow: 0 32px 70px -24px rgba(0, 0, 0, 0.85);
-    }
-    .portrait-inner {
-      position: relative;
-      border-radius: 1.15rem;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 25%, #eceae4 0%, #d4d1c9 100%);
-    }
-    .portrait-inner img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 15%;
-      filter: contrast(1.04) saturate(0.96);
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .portrait-stage:hover .portrait-inner img {
-      transform: scale(1.03);
-    }
-    .portrait-vignette {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(6, 13, 11, 0.04) 0%, rgba(6, 13, 11, 0.06) 52%, rgba(6, 13, 11, 0.9) 100%),
-        radial-gradient(circle at 50% 40%, transparent 55%, rgba(6, 13, 11, 0.32) 100%);
-      pointer-events: none;
-    }
 
     .pb-card {
       background: linear-gradient(155deg, rgba(16, 36, 30, 0.92), rgba(9, 20, 17, 0.96));
@@ -463,7 +428,7 @@
       <!-- Animated Enter Button -->
       <div class="welcome-fade-5 mt-9 flex justify-center">
         <button id="enterLandingBtn" type="button" class="btn-welcome-enter px-8 sm:px-10 py-4 rounded-2xl text-sm sm:text-base inline-flex items-center justify-center gap-2.5">
-          <span>Masuk Landing Page</span>
+          <span>Mulai Financial Check-Up</span>
           <span class="text-gold-300 text-lg leading-none">&rarr;</span>
         </button>
       </div>
@@ -552,7 +517,7 @@
             <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.12] text-ivory">
               Amankan Struktur Kredit &amp; Aset Bisnis Anda—Dengan Perspektif
               <span class="font-serif-display italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-em-400">
-                Langsung Mantan <strong class="font-extrabold" style="font-weight: 800; -webkit-text-stroke: 0.55px rgba(229, 200, 132, 0.5);">Banker.</strong>
+                Langsung Mantan Banker.
               </span>
             </h1>
 
@@ -595,7 +560,7 @@
               <!-- Portrait Card -->
               <div class="portrait-stage">
                 <div class="portrait-inner aspect-[4/5]">
-                  <img src="./assets/img/welly-leo.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='welly-leo.jpg';}" alt="Welly Leo — Senior Financial Consultant &amp; Risk Specialist" class="w-full h-full object-cover object-top" />
+                  <img src="assets/img/welly-leo.jpg" alt="Welly Leo — Senior Financial Consultant &amp; Risk Specialist" />
                   <div class="portrait-vignette"></div>
 
                   <!-- Bottom Credential Overlay -->
@@ -751,7 +716,7 @@
 
             <!-- Mini Executive Profile Card with Real Photo -->
             <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-card/85 border border-gold-500/25 max-w-md">
-              <img src="./assets/img/welly-leo.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='welly-leo.jpg';}" alt="Foto Profil Welly Leo" class="w-16 h-16 rounded-2xl object-cover object-top border-2 border-gold-400/60 shrink-0" />
+              <img src="assets/img/welly-leo.jpg" alt="Foto Profil Welly Leo" class="w-16 h-16 rounded-2xl object-cover object-top border-2 border-gold-400/60 shrink-0" />
               <div class="leading-snug">
                 <div class="text-sm sm:text-base font-bold text-ivory">Welly Leo</div>
                 <div class="text-xs text-gold-400 font-medium">Senior Financial Consultant &amp; Risk Specialist</div>
@@ -1513,69 +1478,6 @@
           const dotsEl = document.getElementById("videoDots");
           const ctaEl = document.getElementById("videoContextCta");
 
-          // Fallback BGM Audio dengan Fade-In & Fade-Out halus
-          const bgmAudio = new Audio("./assets/audio/bgm.mp3");
-          bgmAudio.loop = true;
-          bgmAudio.volume = 0;
-          bgmAudio.preload = "auto";
-          const TARGET_VOL = 0.45;
-          let fadeRafId = null;
-
-          function cancelFade() {
-            if (fadeRafId) {
-              cancelAnimationFrame(fadeRafId);
-              fadeRafId = null;
-            }
-          }
-
-          function fadeAudioIn(durationMs) {
-            if (!audioOn) return;
-            cancelFade();
-            const startVol = bgmAudio.paused ? 0 : bgmAudio.volume;
-            bgmAudio.volume = startVol;
-            const p = bgmAudio.play();
-            if (p && typeof p.catch === "function") p.catch(() => {});
-            const t0 = performance.now();
-            const dur = durationMs || 1400;
-            function step(now) {
-              const t = Math.min(1, (now - t0) / dur);
-              const eased = 1 - Math.pow(1 - t, 3);
-              bgmAudio.volume = Math.min(TARGET_VOL, startVol + (TARGET_VOL - startVol) * eased);
-              if (t < 1 && isPlaying && audioOn) {
-                fadeRafId = requestAnimationFrame(step);
-              } else {
-                fadeRafId = null;
-              }
-            }
-            fadeRafId = requestAnimationFrame(step);
-          }
-
-          function fadeAudioOut(durationMs) {
-            cancelFade();
-            if (bgmAudio.paused) return;
-            const startVol = bgmAudio.volume;
-            if (startVol <= 0.005) {
-              bgmAudio.volume = 0;
-              bgmAudio.pause();
-              return;
-            }
-            const t0 = performance.now();
-            const dur = durationMs || 900;
-            function step(now) {
-              const t = Math.min(1, (now - t0) / dur);
-              const eased = 1 - Math.pow(1 - t, 2);
-              bgmAudio.volume = Math.max(0, startVol * (1 - eased));
-              if (t < 1) {
-                fadeRafId = requestAnimationFrame(step);
-              } else {
-                bgmAudio.volume = 0;
-                bgmAudio.pause();
-                fadeRafId = null;
-              }
-            }
-            fadeRafId = requestAnimationFrame(step);
-          }
-
           let currentId = "krk";
           let sceneIndex = 0;
           let isPlaying = false;
@@ -1672,7 +1574,6 @@
             isPlaying = true;
             lastTick = null;
             syncPlayState();
-            fadeAudioIn(1400);
             rafId = requestAnimationFrame(tick);
           }
 
@@ -1681,7 +1582,6 @@
             if (rafId) cancelAnimationFrame(rafId);
             rafId = null;
             syncPlayState();
-            fadeAudioOut(900);
           }
 
           function selectVideo(id, autoPlay) {
@@ -1713,8 +1613,6 @@
               audioOn = !audioOn;
               if (voiceIcon) voiceIcon.innerHTML = audioOn ? "&#128266;" : "&#128263;";
               if (voiceText) voiceText.textContent = audioOn ? "Audio: On" : "Audio: Off";
-              if (!audioOn) fadeAudioOut(600);
-              else if (isPlaying) fadeAudioIn(900);
             });
           }
           if (progressTrack) {
