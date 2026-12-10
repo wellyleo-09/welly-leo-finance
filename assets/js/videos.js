@@ -286,15 +286,19 @@
   };
 
   // Real MP3 Audio Controller — ONLY plays when a Video is actively playing!
-  const videoAudio = new Audio("assets/audio/bgm.mp3");
+  // Mobile fix (iOS Safari / Android Chrome): use the real <audio> element in the
+  // DOM (#videoAudio in index.html), prime it on the first tap, and never swap
+  // `src` after the fact — the old fallback pointed to a non-existent file with a
+  // Unicode name, and swapping src loses the user gesture so play() is rejected.
+  const videoAudio =
+    document.getElementById("videoAudio") || new Audio("assets/audio/bgm.mp3");
   videoAudio.loop = true;
   videoAudio.volume = 0.45;
   videoAudio.preload = "auto";
   videoAudio.addEventListener("error", () => {
-    if (!videoAudio.dataset.fallbackTried) {
-      videoAudio.dataset.fallbackTried = "1";
-      videoAudio.src = encodeURI("assets/audio/\u0130brahimDeep-Coincidence_011_128k.mp3");
-    }
+    console.error("Audio gagal dimuat:", videoAudio.currentSrc || videoAudio.src);
+    const vt = document.getElementById("videoVoiceText");
+    if (vt) vt.textContent = "Audio: Gagal";
   });
 
   let audioMuted = false;
@@ -333,11 +337,59 @@
     if (voiceText) voiceText.textContent = active ? "Audio: On" : "Audio: Mute";
   }
 
+  let audioUnlocked = false;
+  let retryOnCanPlay = false;
+
+  // Prime/unlock the media element inside a real user tap (welcome button or any
+  // first pointerdown). iOS/Android otherwise refuse play() on an element that was
+  // created/loaded without ever touching a gesture. Safe no-op while video plays.
+  function unlockVideoAudio() {
+    if (!videoAudio || audioUnlocked || isPlaying) return;
+    try {
+      if (videoAudio.readyState < 1) videoAudio.load();
+    } catch (e) {}
+    const wasMuted = videoAudio.muted;
+    videoAudio.muted = true;
+    const p = videoAudio.play();
+    const done = () => {
+      audioUnlocked = true;
+      if (!isPlaying) videoAudio.pause(); // don't kill a real playback just started by the same tap
+      videoAudio.muted = wasMuted;
+    };
+    if (p && typeof p.then === "function") {
+      p.then(done).catch(() => {
+        videoAudio.muted = wasMuted;
+      });
+    } else {
+      done();
+    }
+  }
+
   function startVideoAudio() {
-    if (audioMuted) return;
+    if (audioMuted || !videoAudio) return;
+    if (videoAudio.readyState < 2) {
+      try {
+        videoAudio.load();
+      } catch (e) {}
+    }
     const p = videoAudio.play();
     if (p && typeof p.catch === "function") {
-      p.catch(() => {});
+      p.catch((err) => {
+        // Was silently swallowed before: on slow mobile networks play() rejects
+        // until enough data is buffered — retry once when `canplay` fires.
+        console.warn("Audio play() belum bisa jalan, retry saat buffering selesai:", err && err.name);
+        if (!retryOnCanPlay) {
+          retryOnCanPlay = true;
+          videoAudio.addEventListener("canplay", function retry() {
+            retryOnCanPlay = false;
+            videoAudio.removeEventListener("canplay", retry);
+            if (isPlaying && !audioMuted) {
+              const p2 = videoAudio.play();
+              if (p2 && p2.catch) p2.catch(() => {});
+            }
+          });
+        }
+      });
     }
   }
 
@@ -488,12 +540,14 @@
     if (currentSceneIdx === vid.scenes.length - 1 && progressBar.style.width === "100%") {
       currentSceneIdx = 0;
     }
+    // Audio FIRST, while the tap gesture is still fresh — mobile browsers (esp.
+    // iOS Safari) reject audio.play() if it is not called promptly in the handler.
+    startVideoAudio();
     isPlaying = true;
     if (playOverlay) playOverlay.classList.add("is-hidden");
     if (playIcon) playIcon.innerHTML = "&#10074;&#10074;";
     if (playText) playText.textContent = "Jeda";
     if (liveDot) liveDot.classList.add("animate-ping");
-    startVideoAudio();
     showScene(currentSceneIdx, true);
   }
 
@@ -572,6 +626,11 @@
       play();
     },
   };
+
+  // Prime audio on the very first tap anywhere (e.g. the welcome button), and
+  // expose it so index.html can unlock explicitly from its own tap handlers.
+  document.addEventListener("pointerdown", unlockVideoAudio, { once: true, passive: true });
+  window.WellyAudio = { unlock: unlockVideoAudio, element: videoAudio };
 
   // Initialize Video 01 cleanly on load (Audio OFF until user clicks Play!)
   syncAudioUI();
