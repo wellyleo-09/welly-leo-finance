@@ -28,34 +28,14 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg-obsidian);
   color: var(--text-primary);
-  max-width: 100%;
-  overflow-x: hidden;
-  overflow-x: clip;
 }
 
 body {
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg-obsidian);
   color: var(--text-primary);
-  max-width: 100%;
   overflow-x: hidden;
-  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
-}
-
-main,
-section {
-  max-width: 100%;
-}
-
-/* Prevent CSS Grid children (selects, tables, long text) from blowing out mobile viewport width */
-.grid > * {
-  min-width: 0;
-}
-
-select.pb-input {
-  max-width: 100%;
-  text-overflow: ellipsis;
 }
 
 .font-serif-display {
@@ -85,30 +65,17 @@ select.pb-input {
 /* Premium Badges & Pills */
 .eyebrow-pill {
   display: inline-flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  max-width: 100%;
-  padding: 0.375rem 0.85rem;
+  gap: 0.5rem;
+  padding: 0.375rem 0.9rem;
   border-radius: 9999px;
   border: 1px solid rgba(212, 175, 106, 0.28);
   background: rgba(212, 175, 106, 0.07);
   color: var(--gold-400);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  text-align: center;
-  line-height: 1.35;
-}
-
-@media (min-width: 640px) {
-  .eyebrow-pill {
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    padding: 0.375rem 0.9rem;
-  }
 }
 
 /* Luxury Gold Button with Shimmer */
@@ -474,27 +441,22 @@ html.js-reveal-ready .reveal:not(.is-visible) {
   transform: translateY(20px);
 }
 
-/* Cinema Motion-Explainer Video Stage (Responsive: Auto-Flow on Mobile/Tablet, 16:9 on Desktop) */
+/* Cinema Motion-Explainer Video Stage */
 .video-stage {
   position: relative;
+  aspect-ratio: 16 / 9;
   border-radius: 1.25rem;
   overflow: hidden;
   background: radial-gradient(circle at 25% 20%, #122821 0%, #07110e 65%, #040907 100%);
   border: 1px solid rgba(212, 175, 106, 0.25);
   box-shadow: 0 28px 65px -24px rgba(0, 0, 0, 0.9);
-  display: flex;
-  flex-direction: column;
-}
-
-.video-stage #videoSceneContainer {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 300px;
 }
 
 .video-scene {
-  display: none;
-  padding: 3.75rem 1.15rem 1.25rem;
+  position: absolute;
+  inset: 0;
+  padding: 1.5rem 2rem 4.25rem;
+  display: flex;
   flex-direction: column;
   justify-content: center;
   opacity: 0;
@@ -504,48 +466,9 @@ html.js-reveal-ready .reveal:not(.is-visible) {
 }
 
 .video-scene.is-active {
-  display: flex;
   opacity: 1;
   transform: translateY(0) scale(1);
   pointer-events: auto;
-}
-
-.video-controls-bar {
-  position: relative;
-  z-index: 30;
-  background: linear-gradient(180deg, rgba(6, 13, 11, 0.4) 0%, rgba(6, 13, 11, 0.96) 28%, #060d0b 100%);
-  padding: 0.85rem 1rem 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-@media (min-width: 1024px) {
-  .video-stage {
-    aspect-ratio: 16 / 9;
-    min-height: 490px;
-    display: block;
-  }
-
-  .video-stage #videoSceneContainer {
-    position: absolute;
-    inset: 0;
-    min-height: 0;
-  }
-
-  .video-scene {
-    display: flex;
-    position: absolute;
-    inset: 0;
-    padding: 3.25rem 2.25rem 7.5rem;
-  }
-
-  .video-controls-bar {
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    border-top: 0;
-    background: linear-gradient(to top, #060d0b 45%, rgba(6, 13, 11, 0.92) 78%, transparent 100%);
-    padding: 2rem 1.5rem 1rem;
-  }
 }
 
 .video-tab-btn {
@@ -625,36 +548,18 @@ input[type="range"].pb-slider::-webkit-slider-thumb:hover {
    ========================================================================== */
 #welcomeSplash {
   position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  min-height: 100vh;
+  inset: 0;
   z-index: 9999;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1.25rem;
+  padding: 1.5rem;
   background:
     radial-gradient(ellipse 65% 55% at 50% 25%, rgba(27, 140, 92, 0.22), transparent 65%),
     radial-gradient(ellipse 55% 45% at 50% 80%, rgba(212, 175, 106, 0.14), transparent 65%),
     #060d0b;
   transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
   overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-}
-
-.timeline-track {
-  position: relative;
-  overflow-x: hidden;
-}
-
-.fin-table-wrap {
-  -webkit-overflow-scrolling: touch;
 }
 
 #welcomeSplash.is-hidden {
@@ -969,10 +874,7 @@ input[type="range"].pb-slider::-webkit-slider-thumb:hover {
 /* Central Cinema Play Overlay before Video Starts */
 .video-play-overlay {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  inset: 0;
   z-index: 25;
   display: flex;
   flex-direction: column;
@@ -1009,6 +911,71 @@ input[type="range"].pb-slider::-webkit-slider-thumb:hover {
 .video-play-overlay:hover .video-play-circle {
   transform: scale(1.08);
   box-shadow: 0 0 0 14px rgba(52, 211, 153, 0.22), 0 22px 46px -8px rgba(212, 175, 106, 0.7);
+}
+
+/* Mobile portrait (<768px): the 16/9 stage is only ~210px tall on a phone, far
+   too short for title + stacked cards, so they collided with the caption and
+   controls overlaid at the bottom. Fix: vertical poster layout — the scene
+   gets its own tall area, and caption/progress/buttons flow BELOW it in normal
+   document flow (no overlap, nothing clipped). Desktop layout is untouched. */
+@media (max-width: 767px) {
+  .video-stage {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    --scene-h: clamp(500px, 66dvh, 580px);
+  }
+
+  #videoSceneContainer {
+    position: relative;
+    inset: auto;
+    height: var(--scene-h);
+    flex: 0 0 auto;
+  }
+
+  .video-scene {
+    padding: 3.75rem 1rem 1rem; /* top room clears the VIDEO badge + Scene counter */
+    justify-content: flex-start;
+    overflow-y: auto; /* safety net on very short screens: scroll scene, never overlap */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .video-play-overlay {
+    height: var(--scene-h);
+    bottom: auto;
+  }
+
+  #videoControls {
+    position: relative;
+    inset: auto;
+    flex: 0 0 auto;
+    background: linear-gradient(180deg, #0a1512 0%, #060d0b 100%);
+    border-top: 1px solid rgba(212, 175, 106, 0.18);
+    padding-top: 0.75rem;
+  }
+
+  #videoCaption {
+    /* stable height so the control bar does not jump between scenes */
+    min-height: 4.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Compact scene typography/cards so a full scene fits the area without inner scroll */
+  .video-scene .vid-card-1,
+  .video-scene .vid-card-2,
+  .video-scene .vid-card-3 {
+    padding: 0.8rem 0.9rem;
+  }
+
+  .video-scene .grid {
+    gap: 0.6rem;
+  }
+
+  .video-scene .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.6rem;
+  }
 }
 
 /* Floating Background Audio Control Pill */
