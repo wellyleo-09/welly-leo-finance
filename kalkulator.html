@@ -212,6 +212,26 @@
 
       <!-- Calculator Active Workspace (2-Column: Inputs | Live Results & Visuals) -->
       <section id="calculatorWorkspace" class="scroll-mt-24 pt-2">
+
+      <!-- Sub-Tab Switcher khusus Kalkulator 01 (KRK): Modul 1A & Modul 1B -->
+      <div id="krkSubTabs" class="krk-subtabs">
+        <button type="button" data-krk-subtab="1a" class="krk-subtab-btn active">
+          <span class="krk-subtab-badge">1A</span>
+          <div>
+            <div class="krk-subtab-title">Simulasi Bunga Harian &amp; Proteksi KRK</div>
+            <div class="krk-subtab-desc">Hitung beban bunga harian (basis 360 hari), efektif utilisasi plafon, dan nilai proteksi aset agunan.</div>
+          </div>
+        </button>
+        <button type="button" data-krk-subtab="1b" class="krk-subtab-btn">
+          <span class="krk-subtab-badge">1B</span>
+          <div>
+            <div class="krk-subtab-title">Kalkulator Kebutuhan Modal Kerja &amp; Financing</div>
+            <div class="krk-subtab-desc">Hitung plafon KRK ideal dari siklus A/R, Inventory, A/P serta komposisi Bank vs Self Financing.</div>
+          </div>
+        </button>
+      </div>
+
+      <div id="standardCalcGrid">
       <div class="grid lg:grid-cols-12 gap-6 items-start">
 
         <!-- Left: Input Form Panel -->
@@ -298,6 +318,282 @@
 
       <!-- Full Animated Financial Schedule Table Container (KRK / Angsuran / Deposito / Pensiun / Pendidikan / PPh 21) -->
       <div id="calcTableContainer" class="mt-6"></div>
+      </div><!-- /#standardCalcGrid -->
+
+      <!-- ==================== MODUL 1B: KALKULATOR WORKING CAPITAL NEED & FINANCING ==================== -->
+      <div id="wcNeedWorkspace" class="hidden">
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+
+          <!-- LEFT COLUMN: Inputs + Formula Equation -->
+          <div class="lg:col-span-5 space-y-5">
+
+            <!-- Input Form Card -->
+            <div class="pb-card rounded-3xl p-6 sm:p-7">
+              <div class="pb-4 mb-5 border-b border-white/[0.07]">
+                <span class="text-[11px] font-mono-num font-bold uppercase tracking-[0.16em] text-em-400">MODUL 1B &bull; WORKING CAPITAL &amp; FINANCING</span>
+                <h2 class="text-xl font-extrabold text-ivory mt-1">Data Operasional &amp; Struktur Pembiayaan</h2>
+              </div>
+
+              <div class="space-y-4">
+                <!-- Net Sales -->
+                <div>
+                  <label for="wcNetSales" class="block text-sm font-semibold text-ivory/95 mb-1.5">Net Sales Tahunan (Rp)</label>
+                  <div class="rp-input-wrap">
+                    <span class="rp-prefix">Rp</span>
+                    <input id="wcNetSales" type="text" inputmode="numeric" autocomplete="off" class="pb-input has-rp font-mono-num text-sm sm:text-base" value="0" />
+                  </div>
+                  <p class="text-xs text-sage mt-1">Total penjualan bersih dalam 1 tahun</p>
+                </div>
+
+                <!-- COGS & SGA -->
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="wcCogs" class="block text-sm font-semibold text-ivory/95 mb-1.5">COGS / HPP (%)</label>
+                    <div class="wc-suffix-wrap">
+                      <input id="wcCogs" type="number" step="0.5" min="0" max="100" class="pb-input font-mono-num text-sm sm:text-base" value="0" />
+                      <span class="wc-suffix">%</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="wcSga" class="block text-sm font-semibold text-ivory/95 mb-1.5">SGA Expense (%)</label>
+                    <div class="wc-suffix-wrap">
+                      <input id="wcSga" type="number" step="0.5" min="0" max="100" class="pb-input font-mono-num text-sm sm:text-base" value="0" />
+                      <span class="wc-suffix">%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Siklus Perputaran Modal Kerja -->
+                <div>
+                  <div class="text-sm font-semibold text-ivory/95 mb-2">Siklus Perputaran Modal Kerja (Hari)</div>
+                  <div class="grid grid-cols-3 gap-2.5">
+                    <div>
+                      <label for="wcDaysAr" class="block text-xs text-sage mb-1">Days A/R</label>
+                      <div class="wc-suffix-wrap">
+                        <input id="wcDaysAr" type="number" min="0" max="360" class="pb-input font-mono-num text-sm sm:text-base" value="0" />
+                        <span class="wc-suffix">hr</span>
+                      </div>
+                    </div>
+                    <div>
+                      <label for="wcDaysInv" class="block text-xs text-sage mb-1">Days Inv</label>
+                      <div class="wc-suffix-wrap">
+                        <input id="wcDaysInv" type="number" min="0" max="360" class="pb-input font-mono-num text-sm sm:text-base" value="0" />
+                        <span class="wc-suffix">hr</span>
+                      </div>
+                    </div>
+                    <div>
+                      <label for="wcDaysAp" class="block text-xs text-sage mb-1">Days A/P</label>
+                      <div class="wc-suffix-wrap">
+                        <input id="wcDaysAp" type="number" min="0" max="360" class="pb-input font-mono-num text-sm sm:text-base" value="0" />
+                        <span class="wc-suffix">hr</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Komposisi Pembiayaan & Plafon -->
+                <div class="pt-3 border-t border-white/[0.07]">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-xs font-bold uppercase tracking-[0.14em] text-gold-400">KOMPOSISI PEMBIAYAAN &amp; PLAFON</span>
+                    <span class="text-xs font-semibold text-em-400">Rekomendasi Bank &le; 80%</span>
+                  </div>
+
+                  <div class="space-y-4">
+                    <div>
+                      <label for="wcPlafon" class="block text-sm font-semibold text-ivory/95 mb-1.5">Pengajuan Plafon Pinjaman (Rp)</label>
+                      <div class="rp-input-wrap">
+                        <span class="rp-prefix">Rp</span>
+                        <input id="wcPlafon" type="text" inputmode="numeric" autocomplete="off" class="pb-input has-rp font-mono-num text-sm sm:text-base" value="0" />
+                      </div>
+                      <p class="text-xs text-sage mt-1">Nilai fasilitas kredit yang sedang diajukan ke bank utama</p>
+                    </div>
+
+                    <div>
+                      <label for="wcBankPortion" class="block text-sm font-semibold text-ivory/95 mb-1.5">Porsi Bank Financing Ideal (%)</label>
+                      <div class="wc-suffix-wrap">
+                        <input id="wcBankPortion" type="number" step="1" min="0" max="100" class="pb-input font-mono-num text-sm sm:text-base" value="0" />
+                        <span class="wc-suffix">%</span>
+                      </div>
+                      <p class="text-xs text-sage mt-1">Standar komite kredit perbankan umumnya 70% &ndash; 80%</p>
+                    </div>
+
+                    <!-- Other Bank Financing -->
+                    <div class="rounded-2xl bg-obsidian/65 border border-white/[0.08] p-4 space-y-3">
+                      <div class="flex items-center justify-between gap-2">
+                        <div>
+                          <div class="text-sm font-bold text-ivory">Other Bank Financing</div>
+                          <div class="text-xs text-sage">Fasilitas modal kerja berjalan di bank lain</div>
+                        </div>
+                        <button type="button" id="wcAddBankBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-em-400 border border-em-400/35 bg-em-500/10 hover:bg-em-500/20 transition cursor-pointer">
+                          + Tambah Bank
+                        </button>
+                      </div>
+
+                      <div id="wcOtherBanksList" class="space-y-2"></div>
+
+                      <div class="flex items-center justify-between pt-2.5 border-t border-white/[0.07] text-xs sm:text-sm">
+                        <span class="text-sage">Total Other Bank Financing:</span>
+                        <div class="flex items-center gap-2">
+                          <span id="wcOtherBankTotal" class="font-mono-num font-bold wc-text-blue">Rp 0</span>
+                          <span id="wcOtherBankPctPill" class="px-2 py-0.5 rounded-md text-xs font-mono-num font-bold bg-white/[0.06] wc-text-blue">0,0%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dirty Notice + Action Buttons -->
+                <div id="wcDirtyNotice" class="hidden px-3.5 py-2.5 rounded-xl bg-gold-500/12 border border-gold-500/35 text-xs font-semibold text-gold-300">
+                  Data telah diubah &mdash; klik tombol <strong>Hitung Kebutuhan Modal Kerja</strong> untuk memperbarui hasil.
+                </div>
+                <div class="flex gap-3 pt-1">
+                  <button type="button" id="wcResetBtn" class="px-5 py-3.5 rounded-xl text-xs sm:text-sm font-bold text-ivory/90 bg-white/[0.06] border border-white/15 hover:border-gold-500/45 hover:text-gold-300 transition cursor-pointer">
+                    &#8634; Reset
+                  </button>
+                  <button type="button" id="wcCalcBtn" class="btn-gold flex-1 py-3.5 px-5 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Hitung Kebutuhan Modal Kerja &rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formula Equation Card (Equation Format with Stacked Fractions) -->
+            <div class="wc-eq-card">
+              <div class="flex items-center justify-between gap-3 mb-3.5">
+                <span class="text-[11px] font-mono-num font-bold uppercase tracking-[0.14em] text-em-400">FORMULA EQUATION ANALISA KREDIT PERBANKAN</span>
+                <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono-num font-semibold text-ivory/90 border border-white/15 bg-obsidian/70 shrink-0">Basis 360 Hari</span>
+              </div>
+
+              <div class="wc-eq-box">
+                <div class="wc-eq-line">
+                  <span class="text-gold-300 font-bold">WC Need</span>
+                  <span>=</span>
+                  <span>[ (</span>
+                  <span class="wc-frac"><span class="wc-frac-num">Days A/R</span><span class="wc-frac-den">360</span></span>
+                  <span>&times; (COGS% + SGA%)) + (</span>
+                  <span class="wc-frac"><span class="wc-frac-num">Days Inv</span><span class="wc-frac-den">360</span></span>
+                  <span>&times; COGS%) &minus; (</span>
+                  <span class="wc-frac"><span class="wc-frac-num">Days A/P</span><span class="wc-frac-den">360</span></span>
+                  <span>&times; COGS%) ] &times;</span>
+                  <span class="text-gold-300 font-bold">Net Sales</span>
+                </div>
+
+                <div class="wc-eq-divider"></div>
+
+                <div class="wc-eq-line">
+                  <span class="wc-text-green font-bold">Plafon Bank Ideal</span>
+                  <span>= (WC Need &times; Porsi Bank Ideal%) &minus; Total Other Bank</span>
+                </div>
+                <div class="wc-eq-line">
+                  <span class="wc-text-blue font-bold">Self Financing</span>
+                  <span>= WC Need &times; (100% &minus; Porsi Bank Ideal%)</span>
+                </div>
+              </div>
+
+              <p class="text-[11px] text-sage mt-3">Menggunakan standar konvensi 360 hari komite kredit perbankan Indonesia.</p>
+            </div>
+
+          </div><!-- /Left Column -->
+
+          <!-- RIGHT COLUMN: Alert Banner + WC Summary + Comparison + Advisory -->
+          <div class="lg:col-span-7 space-y-5">
+
+            <!-- Dynamic Status Alert Banner (Overfinancing = Merah, WC Masuk = Hijau) -->
+            <div id="wcStatusBanner"></div>
+
+            <!-- Kebutuhan Modal Kerja (Working Capital Need) Card -->
+            <div class="pb-card rounded-3xl p-6 sm:p-7 border-gold-500/20">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-white/[0.07]">
+                <h3 class="text-lg sm:text-xl font-extrabold text-ivory">Kebutuhan Modal Kerja (Working Capital Need)</h3>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-export-format="Laporan PDF Profesional (Working Capital Need)" class="scroll-to-consult-btn btn-gold px-3.5 py-2 rounded-xl text-xs inline-flex items-center gap-1.5 cursor-pointer">
+                    <span>Minta PDF &darr;</span>
+                  </button>
+                  <button type="button" data-export-format="Laporan Excel (.xls) (Working Capital Need)" class="scroll-to-consult-btn btn-outline-emerald px-3.5 py-2 rounded-xl text-xs inline-flex items-center gap-1.5 cursor-pointer">
+                    <span>Minta Excel &darr;</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                  <div class="text-xs sm:text-sm text-sage">Total Kebutuhan Modal Kerja Operasional</div>
+                  <div id="wcNeedTotal" class="text-3xl sm:text-4xl font-extrabold text-gold-300 font-mono-num mt-1 tracking-tight">Rp 0</div>
+                </div>
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-mono-num font-bold text-ivory/90 border border-white/15 bg-obsidian/70">100% WC NEED</span>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-3">
+                <div class="rounded-2xl bg-obsidian/70 border border-white/[0.06] p-4">
+                  <div class="text-xs text-sage">Piutang Dagang (A/R)</div>
+                  <div id="wcArValue" class="text-base sm:text-lg font-bold font-mono-num text-ivory mt-1">Rp 0</div>
+                </div>
+                <div class="rounded-2xl bg-obsidian/70 border border-white/[0.06] p-4">
+                  <div class="text-xs text-sage">Persediaan (Inventory)</div>
+                  <div id="wcInvValue" class="text-base sm:text-lg font-bold font-mono-num text-ivory mt-1">Rp 0</div>
+                </div>
+                <div class="rounded-2xl bg-obsidian/70 border border-white/[0.06] p-4">
+                  <div class="text-xs text-sage">Hutang Usaha (A/P) &minus;</div>
+                  <div id="wcApValue" class="text-base sm:text-lg font-bold font-mono-num wc-text-green mt-1">Rp 0</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Struktur Komponen Pembiayaan: Direkomendasikan vs Aktual Data -->
+            <div class="pb-card rounded-3xl p-6 sm:p-7">
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                <div>
+                  <span class="text-[10px] font-mono-num font-bold uppercase tracking-[0.16em] text-gold-400">STRUKTUR KOMPONEN PEMBIAYAAN</span>
+                  <h3 class="text-base sm:text-lg font-extrabold text-ivory mt-0.5">Perbandingan Pembiayaan Direkomendasikan vs Aktual Data</h3>
+                </div>
+                <button type="button" id="wcCopyTo1aBtn" class="px-3.5 py-2 rounded-xl text-[11px] font-semibold text-em-400 border border-em-400/35 bg-em-500/10 hover:bg-em-500/20 transition cursor-pointer">
+                  Salin Bank Financing ke Plafon KRK (1A) &rarr;
+                </button>
+              </div>
+
+              <!-- 2 Comparison Cards -->
+              <div id="wcCompCards" class="grid sm:grid-cols-2 gap-4 mb-5"></div>
+
+              <!-- 5-Column Comparison Table (Direkomendasikan + Porsi Rek. % | Sesuai Data + Porsi Data %) -->
+              <div class="wc-comp-table-wrap rounded-2xl bg-obsidian/70 border border-white/[0.07]">
+                <table class="wc-comp-table">
+                  <thead>
+                    <tr>
+                      <th class="text-left">Komponen Pembiayaan</th>
+                      <th class="text-right wc-text-green">Direkomendasikan<br/><span class="text-[10px] font-normal text-sage">(Rp)</span></th>
+                      <th class="text-right wc-text-green">Porsi Rek.<br/><span class="text-[10px] font-normal text-sage">(%)</span></th>
+                      <th class="text-right text-gold-300">Sesuai Data<br/><span class="text-[10px] font-normal text-sage">(Rp)</span></th>
+                      <th class="text-right text-gold-300">Porsi Data<br/><span class="text-[10px] font-normal text-sage">(%)</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="wcCompTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Rekomendasi Struktur Kredit (Welly Leo Advisory) -->
+            <div class="pb-card rounded-3xl p-6 sm:p-7 border-gold-500/20">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="text-base font-extrabold text-ivory">Rekomendasi Struktur Kredit</h3>
+                <span class="text-[10px] font-mono-num font-bold uppercase tracking-[0.16em] text-gold-400">WELLY LEO ADVISORY</span>
+              </div>
+
+              <div id="wcAdvisoryBody" class="text-sm sm:text-[15px] text-sage leading-relaxed space-y-2.5"></div>
+
+              <div class="mt-5 pt-4 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-4">
+                <p class="text-xs sm:text-sm text-sage max-w-md leading-relaxed">
+                  <strong class="text-ivory">Catatan Banker:</strong> Bank umumnya membiayai 70&ndash;85% dari kebutuhan modal kerja wajar dengan syarat minimal 15&ndash;30% <em>self financing</em> sebagai bukti komitmen pemilik usaha.
+                </p>
+                <button type="button" data-export-format="Konsultasi Struktur Kredit & Working Capital Need" class="scroll-to-consult-btn btn-gold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+                  Diskusi Hasil via WA
+                </button>
+              </div>
+            </div>
+
+          </div><!-- /Right Column -->
+        </div>
+      </div><!-- /#wcNeedWorkspace -->
+
       </section>
 
       <!-- ==================== SECTION TERPISAH: KONSULTASI LANGSUNG KLIEN & EXPORT PDF/EXCEL ==================== -->
@@ -389,21 +685,30 @@
 
               <p id="askFormError" class="hidden text-xs text-red-400 font-medium"></p>
 
-              <!-- 2 Primary PDF / Excel + WA Export Buttons -->
+              <!-- 2 Primary WA Request Buttons (Masuk ke WA Welly Leo dulu untuk semua kalkulator) -->
               <div class="grid sm:grid-cols-2 gap-3 pt-1">
-                <button type="button" id="submitConsultPdf" class="btn-gold py-3.5 px-5 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2">
+                <button type="button" id="submitConsultPdf" class="btn-gold py-3.5 px-5 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                  <span>Kirim WA &amp; Unduh PDF</span>
+                  <span>Minta Laporan PDF via WA</span>
                 </button>
-                <button type="button" id="submitConsultExcel" class="btn-outline-emerald py-3.5 px-5 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2">
+                <button type="button" id="submitConsultExcel" class="btn-outline-emerald py-3.5 px-5 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                  <span>Kirim WA &amp; Unduh Excel</span>
+                  <span>Minta Laporan Excel via WA</span>
                 </button>
               </div>
 
-              <button type="submit" class="w-full py-3 px-5 rounded-xl text-xs font-semibold text-sage border border-white/10 hover:border-gold-500/40 hover:text-ivory transition">
+              <button type="submit" class="w-full py-3 px-5 rounded-xl text-xs font-semibold text-sage border border-white/10 hover:border-gold-500/40 hover:text-ivory transition cursor-pointer">
                 Atau Kirim Pertanyaan Saja ke WhatsApp Welly Leo &rarr;
               </button>
+
+              <!-- Panel Khusus Advisor (Welly Leo) — Tersembunyi untuk nasabah, hanya tampil di Mode Advisor (?advisor=1 atau PIN) -->
+              <div id="advisorDownloadPanel" class="hidden pt-3 mt-2 border-t border-gold-500/30 flex flex-wrap items-center justify-between gap-2 text-xs text-gold-300 bg-gold-500/10 rounded-xl px-3.5 py-2.5">
+                <span class="font-bold">Mode Advisor (Welly Leo):</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="advisorDownloadPdf" class="px-3 py-1.5 rounded-lg border border-gold-500/40 bg-obsidian/70 text-gold-300 hover:bg-gold-500/20 font-semibold transition cursor-pointer">Unduh File PDF</button>
+                  <button type="button" id="advisorDownloadExcel" class="px-3 py-1.5 rounded-lg border border-em-400/40 bg-obsidian/70 text-em-400 hover:bg-em-500/20 font-semibold transition cursor-pointer">Unduh File Excel</button>
+                </div>
+              </div>
             </form>
           </div>
         </div>
