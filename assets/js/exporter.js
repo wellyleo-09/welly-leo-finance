@@ -25,8 +25,15 @@
 
   function cleanAdviceText(html) {
     let text = String(html || "")
+      .replace(/<\/p>\s*<p[^>]*>/gi, "\n")
       .replace(/<br\s*\/?>/gi, "\n")
       .replace(/<[^>]*>/g, "")
+      .replace(/&#10003;|&#9888;|&#x2713;|&#x26A0;|✓|✔|⚠/gi, "")
+      .replace(/&mdash;/gi, "—")
+      .replace(/&ndash;/gi, "–")
+      .replace(/&minus;/gi, "-")
+      .replace(/&amp;/gi, "&")
+      .replace(/&nbsp;/gi, " ")
       .replace(/[ \t]+/g, " ")
       .replace(/\n\s+/g, "\n")
       .trim();
@@ -78,10 +85,11 @@
     if (table && table.headers && table.rows && table.rows.length > 0) {
       const ths = table.headers.map((h, i) => `<th class="${i === 0 ? "c-left" : "c-right"}">${escHtml(h)}</th>`).join("");
       const trs = table.rows
-        .map(
-          (row) =>
-            `<tr>${row.map((cell, ci) => `<td class="${ci === 0 ? "c-left c-bold" : "c-right c-num"}">${escHtml(cell)}</td>`).join("")}</tr>`
-        )
+        .map((row, ri) => {
+          const st = table.rowStatuses && table.rowStatuses[ri];
+          const rowClass = st === "over" ? ' class="row-over"' : st === "safe" ? ' class="row-safe"' : "";
+          return `<tr${rowClass}>${row.map((cell, ci) => `<td class="${ci === 0 ? "c-left c-bold" : "c-right c-num"}">${escHtml(cell)}</td>`).join("")}</tr>`;
+        })
         .join("");
       tableHtml = `
         <div class="section-title">${escHtml(table.title || "Rincian Tabel Proyeksi")}</div>
@@ -240,6 +248,8 @@
       color: #1c2b24;
     }
     tbody tr:nth-child(even) { background: #f6f9f7; }
+    tbody tr.row-over td { background: #fdecec !important; color: #b91c1c !important; font-weight: 700; }
+    tbody tr.row-safe td { background: #e6f7ef !important; color: #0f764a !important; font-weight: 700; }
     .c-left { text-align: left; }
     .c-right { text-align: right; }
     .c-bold { font-weight: 600; }
@@ -291,6 +301,7 @@
         <div><span>Usia</span><strong>${escHtml(client.age ? client.age + " Tahun" : "-")}</strong></div>
         <div><span>Bidang Usaha / Profesi</span><strong>${escHtml(client.business || "-")}</strong></div>
         <div><span>Topik Konsultasi</span><strong>${escHtml(client.topic || "-")}</strong></div>
+        ${payload.pengajuanPlafon ? `<div style="grid-column: 1 / -1;"><span>Pengajuan Plafond</span><strong>${escHtml(payload.pengajuanPlafon)}</strong></div>` : ""}
       </div>
 
       <div class="hero-kpi">
@@ -347,12 +358,18 @@
     const totalCols = Math.max(5, headers.length);
     const mergeAll = totalCols - 1;
 
-    // Compact, balanced column widths (in points) so Excel looks crisp on 1 page without stretched strips!
+    // Auto-fit column widths (in points) based on actual header & cell text length so nothing is truncated!
     const colWidths = [];
     for (let i = 0; i < totalCols; i++) {
-      if (i === 0) colWidths.push(totalCols >= 6 ? 78 : 112);
-      else if (i === 1 && totalCols >= 6) colWidths.push(74);
-      else colWidths.push(totalCols >= 7 ? 112 : totalCols === 6 ? 124 : 138);
+      let maxLen = String(headers[i] || "").length;
+      if (table && table.rows) {
+        table.rows.forEach((r) => {
+          const len = String(r[i] != null ? r[i] : "").length;
+          if (len > maxLen) maxLen = len;
+        });
+      }
+      const minW = i === 0 ? 155 : 115;
+      colWidths.push(Math.max(minW, Math.min(250, Math.round(maxLen * 7.4 + 26))));
     }
 
     const colDefs = colWidths.map((w) => `   <Column ss:AutoFitWidth="0" ss:Width="${w}"/>`).join("\n");
@@ -385,12 +402,18 @@
     <Cell ${rightValSpan > 0 ? `ss:MergeAcross="${rightValSpan}" ` : ""}ss:StyleID="BioVal"><Data ss:Type="String">${escXml(client.age ? client.age + " Tahun" : "-")}</Data></Cell>
    </Row>`);
 
-    rowsXml.push(`   <Row ss:Height="23">
+    rowsXml.push(`   <Row ss:Height="24">
     <Cell ss:StyleID="BioLabel"><Data ss:Type="String">Bidang Usaha</Data></Cell>
     <Cell ${leftValSpan > 1 ? `ss:MergeAcross="${leftValSpan - 1}" ` : ""}ss:StyleID="BioVal"><Data ss:Type="String">${escXml(client.business || "-")}</Data></Cell>
     <Cell ss:StyleID="BioLabel"><Data ss:Type="String">Topik Konsultasi</Data></Cell>
     <Cell ${rightValSpan > 0 ? `ss:MergeAcross="${rightValSpan}" ` : ""}ss:StyleID="BioVal"><Data ss:Type="String">${escXml(client.topic || "-")}</Data></Cell>
    </Row>`);
+    if (payload.pengajuanPlafon) {
+      rowsXml.push(`   <Row ss:Height="24">
+    <Cell ss:StyleID="BioLabel"><Data ss:Type="String">Pengajuan Plafond</Data></Cell>
+    <Cell ss:MergeAcross="${mergeAll - 1}" ss:StyleID="BioVal"><Data ss:Type="String">${escXml(payload.pengajuanPlafon)}</Data></Cell>
+   </Row>`);
+    }
     addBlankRow(10);
 
     // 3. Section: Ringkasan Hasil Simulasi
@@ -423,8 +446,8 @@
     addBlankRow(10);
 
     // 4. Section: Catatan & Rekomendasi Profesional Welly Leo (wrapped cleanly with generous height!)
-    const estimatedLines = Math.max(3, Math.ceil(adviceClean.length / 95) + (adviceClean.match(/\n/g) || []).length);
-    const adviceHeight = Math.min(160, Math.max(54, estimatedLines * 17 + 16));
+    const estimatedLines = Math.max(3, Math.ceil(adviceClean.length / 82) + (adviceClean.match(/\n/g) || []).length + 1);
+    const adviceHeight = Math.max(64, estimatedLines * 19 + 20);
 
     rowsXml.push(`   <Row ss:Height="23">
     <Cell ss:MergeAcross="${mergeAll}" ss:StyleID="SecGold"><Data ss:Type="String">  CATATAN &amp; REKOMENDASI PROFESIONAL WELLY LEO</Data></Cell>
@@ -449,21 +472,29 @@
       }
       rowsXml.push(`   <Row ss:Height="25">\n${thCells.join("\n")}\n   </Row>`);
 
-      // Data rows with alternating luxury zebra shading
+      // Data rows with alternating luxury zebra shading + Red/Green status highlight
       table.rows.forEach((r, rIdx) => {
         const isEven = rIdx % 2 === 1;
+        const rowStatus = table.rowStatuses && table.rowStatuses[rIdx];
         const cells = [];
         for (let c = 0; c < totalCols; c++) {
           const val = r[c] != null ? r[c] : "";
-          const style =
-            c === 0
-              ? isEven ? "TblLeftB" : "TblLeftA"
-              : c === table.headers.length - 1
-              ? isEven ? "TblAccentB" : "TblAccentA"
-              : isEven ? "TblNumB" : "TblNumA";
+          let style;
+          if (rowStatus === "over") {
+            style = c === 0 ? "TblOverLeft" : "TblOverNum";
+          } else if (rowStatus === "safe") {
+            style = c === 0 ? "TblSafeLeft" : "TblSafeNum";
+          } else {
+            style =
+              c === 0
+                ? isEven ? "TblLeftB" : "TblLeftA"
+                : c === table.headers.length - 1
+                ? isEven ? "TblAccentB" : "TblAccentA"
+                : isEven ? "TblNumB" : "TblNumA";
+          }
           cells.push(`    <Cell ss:StyleID="${style}"><Data ss:Type="String">${escXml(val)}</Data></Cell>`);
         }
-        rowsXml.push(`   <Row ss:Height="21">\n${cells.join("\n")}\n   </Row>`);
+        rowsXml.push(`   <Row ss:Height="24">\n${cells.join("\n")}\n   </Row>`);
       });
     }
 
@@ -651,6 +682,30 @@
    <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#0D5737"/>
    <Interior ss:Color="#F3F8F5" ss:Pattern="Solid"/>
   </Style>
+  <Style ss:ID="TblOverLeft">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1" ss:Indent="1"/>
+   <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#F5C2C7"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#F5C2C7"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#F5C2C7"/></Borders>
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#B91C1C"/>
+   <Interior ss:Color="#FDECEC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="TblOverNum">
+   <Alignment ss:Horizontal="Right" ss:Vertical="Center" ss:Indent="1"/>
+   <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#F5C2C7"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#F5C2C7"/></Borders>
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#B91C1C"/>
+   <Interior ss:Color="#FDECEC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="TblSafeLeft">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1" ss:Indent="1"/>
+   <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#A7E3C6"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#A7E3C6"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#A7E3C6"/></Borders>
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#0F764A"/>
+   <Interior ss:Color="#E6F7EF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="TblSafeNum">
+   <Alignment ss:Horizontal="Right" ss:Vertical="Center" ss:Indent="1"/>
+   <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#A7E3C6"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#A7E3C6"/></Borders>
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#0F764A"/>
+   <Interior ss:Color="#E6F7EF" ss:Pattern="Solid"/>
+  </Style>
   <Style ss:ID="FooterNote">
    <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
    <Font ss:FontName="Calibri" ss:Size="9" ss:Italic="1" ss:Color="#5A6E65"/>
@@ -678,13 +733,401 @@ ${rowsXml.join("\n")}
 </Workbook>`;
   }
 
+  // ==================== NATIVE .XLSX (OOXML ZIP) ENGINE — 0 WARNINGS IN EXCEL ====================
+  const CRC_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    let c = 0xffffffff;
+    for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+
+  function makeZipBlob(files) {
+    const enc = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+
+    files.forEach((f) => {
+      const nameBytes = enc.encode(f.name);
+      const dataBytes = enc.encode(f.content);
+      const crc = crc32(dataBytes);
+      const len = dataBytes.length;
+
+      const lh = new Uint8Array(30 + nameBytes.length);
+      const lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true); // STORE
+      lv.setUint16(10, 0, true);
+      lv.setUint16(12, 0, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, len, true);
+      lv.setUint32(22, len, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      lh.set(nameBytes, 30);
+
+      localParts.push(lh, dataBytes);
+
+      const ch = new Uint8Array(46 + nameBytes.length);
+      const cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, 0, true);
+      cv.setUint16(14, 0, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, len, true);
+      cv.setUint32(24, len, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      ch.set(nameBytes, 46);
+
+      centralParts.push(ch);
+      offset += lh.length + dataBytes.length;
+    });
+
+    const centralSize = centralParts.reduce((a, b) => a + b.length, 0);
+    const eocd = new Uint8Array(22);
+    const ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    return new Blob([...localParts, ...centralParts, eocd], {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    });
+  }
+
+  function colLetter(idx) {
+    let s = "";
+    let n = idx + 1;
+    while (n > 0) {
+      const rem = (n - 1) % 26;
+      s = String.fromCharCode(65 + rem) + s;
+      n = Math.floor((n - 1) / 26);
+    }
+    return s;
+  }
+
+  function buildXlsxBlob(payload) {
+    const { client, calcTitle, formulaNote, primaryLabel, primaryFormatted, primarySub, metrics, table, adviceHtml } = payload;
+    const dateStr = getDateStamp();
+    const adviceClean = cleanAdviceText(adviceHtml);
+
+    const headers = (table && table.headers && table.headers.length) ? table.headers : ["Periode", "Keterangan", "Nilai", "Total"];
+    const totalCols = Math.max(5, headers.length);
+    const lastCol = totalCols - 1;
+
+    // Auto-fit column widths (in Excel char units)
+    const colWidths = [];
+    for (let i = 0; i < totalCols; i++) {
+      let maxLen = String(headers[i] || "").length;
+      if (table && table.rows) {
+        table.rows.forEach((r) => {
+          const len = String(r[i] != null ? r[i] : "").length;
+          if (len > maxLen) maxLen = len;
+        });
+      }
+      const minW = i === 0 ? 28 : 19;
+      colWidths.push(Math.max(minW, Math.min(44, maxLen + 5)));
+    }
+
+    // Style index map (matches xl/styles.xml cellXfs below)
+    const ST = {
+      DEFAULT: 0,
+      BANNER_TITLE: 1,
+      BANNER_SUB: 2,
+      SEC_EMERALD: 3,
+      SEC_DARK: 4,
+      SEC_GOLD: 5,
+      BIO_LABEL: 6,
+      BIO_VAL: 7,
+      HERO_LABEL: 8,
+      HERO_VAL: 9,
+      HERO_SUB: 10,
+      KPI_LBL_A: 11,
+      KPI_VAL_A: 12,
+      KPI_LBL_B: 13,
+      KPI_VAL_B: 14,
+      ADVICE: 15,
+      TH_LEFT: 16,
+      TH_RIGHT: 17,
+      TD_LEFT_A: 18,
+      TD_LEFT_B: 19,
+      TD_NUM_A: 20,
+      TD_NUM_B: 21,
+      TD_ACC_A: 22,
+      TD_ACC_B: 23,
+      TD_OVER_LEFT: 24,
+      TD_OVER_NUM: 25,
+      TD_SAFE_LEFT: 26,
+      TD_SAFE_NUM: 27,
+      FOOTER: 28,
+    };
+
+    const sheetRows = [];
+    const merges = [];
+    let rowNum = 0;
+
+    function addRow(height, cellsSpec) {
+      rowNum += 1;
+      const cellXml = cellsSpec
+        .map((c) => {
+          const ref = `${colLetter(c.col)}${rowNum}`;
+          if (c.mergeTo != null && c.mergeTo > c.col) {
+            merges.push(`${ref}:${colLetter(c.mergeTo)}${rowNum}`);
+          }
+          const txt = escXml(c.val == null ? "" : c.val);
+          return `<c r="${ref}" t="inlineStr" s="${c.s || 0}"><is><t xml:space="preserve">${txt}</t></is></c>`;
+        })
+        .join("");
+      sheetRows.push(`<row r="${rowNum}" ht="${height}" customHeight="1">${cellXml}</row>`);
+    }
+
+    function addBlank(h = 10) {
+      rowNum += 1;
+      sheetRows.push(`<row r="${rowNum}" ht="${h}" customHeight="1"/>`);
+    }
+
+    // 1. Banner
+    addRow(34, [{ col: 0, mergeTo: lastCol, s: ST.BANNER_TITLE, val: "WELLY LEO  |  EXECUTIVE FINANCIAL ADVISORY REPORT" }]);
+    addRow(22, [{ col: 0, mergeTo: lastCol, s: ST.BANNER_SUB, val: `${calcTitle}  •  ${formulaNote || "Standar Perbankan"}  •  ${dateStr}  •  WA: 0816-602-318` }]);
+    addBlank(10);
+
+    // 2. Biodata Klien
+    const leftValEnd = Math.max(1, Math.floor(totalCols / 2) - 1);
+    const rightLblCol = leftValEnd + 1;
+    const rightValCol = rightLblCol + 1;
+
+    addRow(24, [{ col: 0, mergeTo: lastCol, s: ST.SEC_EMERALD, val: "  BIODATA & PROFIL KLIEN" }]);
+    addRow(24, [
+      { col: 0, s: ST.BIO_LABEL, val: "Nama Nasabah" },
+      { col: 1, mergeTo: leftValEnd, s: ST.BIO_VAL, val: client.name || "-" },
+      { col: rightLblCol, s: ST.BIO_LABEL, val: "Usia" },
+      { col: rightValCol, mergeTo: lastCol, s: ST.BIO_VAL, val: client.age ? `${client.age} Tahun` : "-" },
+    ]);
+    addRow(24, [
+      { col: 0, s: ST.BIO_LABEL, val: "Bidang Usaha" },
+      { col: 1, mergeTo: leftValEnd, s: ST.BIO_VAL, val: client.business || "-" },
+      { col: rightLblCol, s: ST.BIO_LABEL, val: "Topik Konsultasi" },
+      { col: rightValCol, mergeTo: lastCol, s: ST.BIO_VAL, val: client.topic || "-" },
+    ]);
+    if (payload.pengajuanPlafon) {
+      addRow(24, [
+        { col: 0, s: ST.BIO_LABEL, val: "Pengajuan Plafond" },
+        { col: 1, mergeTo: lastCol, s: ST.BIO_VAL, val: payload.pengajuanPlafon },
+      ]);
+    }
+    addBlank(10);
+
+    // 3. Ringkasan Hasil Simulasi
+    addRow(24, [{ col: 0, mergeTo: lastCol, s: ST.SEC_DARK, val: "  RINGKASAN HASIL SIMULASI" }]);
+    addRow(30, [
+      { col: 0, mergeTo: 1, s: ST.HERO_LABEL, val: primaryLabel },
+      { col: 2, mergeTo: lastCol, s: ST.HERO_VAL, val: primaryFormatted },
+    ]);
+    if (primarySub) {
+      addRow(22, [{ col: 0, mergeTo: lastCol, s: ST.HERO_SUB, val: primarySub }]);
+    }
+    (metrics || []).forEach((m, i) => {
+      addRow(23, [
+        { col: 0, mergeTo: 1, s: i % 2 === 0 ? ST.KPI_LBL_A : ST.KPI_LBL_B, val: m.label },
+        { col: 2, mergeTo: lastCol, s: i % 2 === 0 ? ST.KPI_VAL_A : ST.KPI_VAL_B, val: m.value },
+      ]);
+    });
+    addBlank(10);
+
+    // 4. Catatan & Rekomendasi
+    const estLines = Math.max(3, Math.ceil(adviceClean.length / 82) + (adviceClean.match(/\n/g) || []).length + 1);
+    const advH = Math.max(64, estLines * 19 + 20);
+    addRow(23, [{ col: 0, mergeTo: lastCol, s: ST.SEC_GOLD, val: "  CATATAN & REKOMENDASI PROFESIONAL WELLY LEO" }]);
+    addRow(advH, [{ col: 0, mergeTo: lastCol, s: ST.ADVICE, val: adviceClean }]);
+
+    // 5. Full Schedule Table
+    if (table && table.headers && table.rows && table.rows.length > 0) {
+      addBlank(12);
+      addRow(25, [{ col: 0, mergeTo: lastCol, s: ST.SEC_DARK, val: `  ${(table.title || "TABEL RINCIAN PROYEKSI").toUpperCase()}${table.badge ? "  (" + table.badge + ")" : ""}` }]);
+
+      const thSpec = [];
+      for (let c = 0; c < totalCols; c++) {
+        thSpec.push({ col: c, s: c === 0 ? ST.TH_LEFT : ST.TH_RIGHT, val: table.headers[c] || "" });
+      }
+      addRow(26, thSpec);
+
+      table.rows.forEach((r, rIdx) => {
+        const isEven = rIdx % 2 === 1;
+        const st = table.rowStatuses && table.rowStatuses[rIdx];
+        const rowSpec = [];
+        for (let c = 0; c < totalCols; c++) {
+          let s;
+          if (st === "over") s = c === 0 ? ST.TD_OVER_LEFT : ST.TD_OVER_NUM;
+          else if (st === "safe") s = c === 0 ? ST.TD_SAFE_LEFT : ST.TD_SAFE_NUM;
+          else if (c === 0) s = isEven ? ST.TD_LEFT_B : ST.TD_LEFT_A;
+          else if (c === table.headers.length - 1) s = isEven ? ST.TD_ACC_B : ST.TD_ACC_A;
+          else s = isEven ? ST.TD_NUM_B : ST.TD_NUM_A;
+          rowSpec.push({ col: c, s, val: r[c] != null ? r[c] : "" });
+        }
+        addRow(24, rowSpec);
+      });
+    }
+
+    // 6. Footer
+    addBlank(10);
+    addRow(22, [{ col: 0, mergeTo: lastCol, s: ST.FOOTER, val: "Dokumen ini disusun oleh Welly Leo — Senior Financial Consultant & Ex-Branch Manager  •  WA Bisnis: 0816-602-318  •  Kerahasiaan Data Terjaga 100%" }]);
+
+    const colsXml = colWidths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("");
+    const mergesXml = merges.length ? `<mergeCells count="${merges.length}">${merges.map((m) => `<mergeCell ref="${m}"/>`).join("")}</mergeCells>` : "";
+
+    const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>
+  <sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews>
+  <sheetFormatPr defaultRowHeight="20"/>
+  <cols>${colsXml}</cols>
+  <sheetData>${sheetRows.join("")}</sheetData>
+  ${mergesXml}
+  <pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.2" footer="0.2"/>
+  <pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/>
+</worksheet>`;
+
+    const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="14">
+    <font><sz val="10.5"/><color rgb="FF1A2621"/><name val="Calibri"/></font>
+    <font><b/><sz val="15"/><color rgb="FFF0DAA2"/><name val="Calibri"/></font>
+    <font><sz val="9.5"/><color rgb="FFCFE0D8"/><name val="Calibri"/></font>
+    <font><b/><sz val="10.5"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+    <font><b/><sz val="10.5"/><color rgb="FFF0DAA2"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF08120E"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF3C5449"/><name val="Calibri"/></font>
+    <font><b/><sz val="10.5"/><color rgb="FF0A1914"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FF0B3D27"/><name val="Calibri"/></font>
+    <font><b/><sz val="14"/><color rgb="FF0A5434"/><name val="Calibri"/></font>
+    <font><i/><sz val="9.5"/><color rgb="FF4B6359"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FFB91C1C"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF0F764A"/><name val="Calibri"/></font>
+    <font><i/><sz val="9"/><color rgb="FF5A6E65"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="13">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF071510"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF10271E"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF176947"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF0C2019"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFDFBE76"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFF3F7F5"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFFFFFF"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFE6F6EE"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFBF6E9"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFDECEC"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFF4F6F5"/></patternFill></fill>
+  </fills>
+  <borders count="5">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border><left style="thin"><color rgb="FFD5E0DA"/></left><right style="thin"><color rgb="FFD5E0DA"/></right><top style="thin"><color rgb="FFD5E0DA"/></top><bottom style="thin"><color rgb="FFD5E0DA"/></bottom><diagonal/></border>
+    <border><left style="medium"><color rgb="FFC9A156"/></left><right style="thin"><color rgb="FFDFBE76"/></right><top style="thin"><color rgb="FFDFBE76"/></top><bottom style="thin"><color rgb="FFDFBE76"/></bottom><diagonal/></border>
+    <border><left style="thin"><color rgb="FFF5C2C7"/></left><right style="thin"><color rgb="FFF5C2C7"/></right><top style="thin"><color rgb="FFF5C2C7"/></top><bottom style="thin"><color rgb="FFF5C2C7"/></bottom><diagonal/></border>
+    <border><left style="thin"><color rgb="FFA7E3C6"/></left><right style="thin"><color rgb="FFA7E3C6"/></right><top style="thin"><color rgb="FFA7E3C6"/></top><bottom style="thin"><color rgb="FFA7E3C6"/></bottom><diagonal/></border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="29">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"><alignment vertical="center"/></xf>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="left" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="left" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="4" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="5" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="5" fillId="6" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="6" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="7" fillId="8" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1" indent="1"/></xf>
+    <xf numFmtId="0" fontId="8" fillId="9" borderId="4" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="9" fillId="9" borderId="4" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="10" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="8" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="7" fillId="8" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="7" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="10" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1" indent="1"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="left" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="right" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="7" fillId="8" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1" indent="1"/></xf>
+    <xf numFmtId="0" fontId="7" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1" indent="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="8" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="12" fillId="8" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="12" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="11" fillId="11" borderId="3" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1" indent="1"/></xf>
+    <xf numFmtId="0" fontId="11" fillId="11" borderId="3" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="12" fillId="9" borderId="4" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1" indent="1"/></xf>
+    <xf numFmtId="0" fontId="12" fillId="9" borderId="4" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="13" fillId="12" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+    const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`;
+
+    const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+    const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets><sheet name="Laporan Finansial" sheetId="1" r:id="rId1"/></sheets>
+</workbook>`;
+
+    const wbRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+    return makeZipBlob([
+      { name: "[Content_Types].xml", content: contentTypesXml },
+      { name: "_rels/.rels", content: rootRelsXml },
+      { name: "xl/workbook.xml", content: workbookXml },
+      { name: "xl/_rels/workbook.xml.rels", content: wbRelsXml },
+      { name: "xl/styles.xml", content: stylesXml },
+      { name: "xl/worksheets/sheet1.xml", content: sheetXml },
+    ]);
+  }
+
   function exportExcelReport(payload) {
-    const xml = buildSpreadsheetXml(payload);
-    const blob = new Blob(["\ufeff" + xml], { type: "application/vnd.ms-excel;charset=utf-8" });
+    const blob = buildXlsxBlob(payload);
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = safeFilename(payload.calcTitle) + ".xls";
+    a.download = safeFilename(payload.calcTitle) + ".xlsx";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

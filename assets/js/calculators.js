@@ -1268,6 +1268,10 @@
     } else {
       showStandbyState();
     }
+
+    if (typeof syncKrkSubTabs === "function") {
+      syncKrkSubTabs();
+    }
   }
 
   function triggerCalculate() {
@@ -1368,15 +1372,26 @@
   }
 
   function buildReportPayload(client) {
+    if (activeId === "krk" && activeKrkSubTab === "1b") {
+      if (!lastWcReport) computeWorkingCapital();
+      return Object.assign({ client }, lastWcReport);
+    }
     // Pastikan hasil sudah dihitung sebelum membuat file PDF / Excel
     if (!lastComputed) {
       triggerCalculate();
     }
     const cfg = CALCULATORS[activeId];
+    let pengajuanPlafon = "";
+    if (activeId === "krk" && stateMap.krk && stateMap.krk.plafon > 0) {
+      pengajuanPlafon = fmtRp(stateMap.krk.plafon);
+    } else if (activeId === "dbr" && stateMap.dbr && stateMap.dbr.pinjaman > 0) {
+      pengajuanPlafon = fmtRp(stateMap.dbr.pinjaman);
+    }
     return {
       client,
       calcTitle: cfg.title,
       formulaNote: cfg.formulaNote,
+      pengajuanPlafon,
       primaryLabel: lastComputed ? lastComputed.primaryLabel : "",
       primaryFormatted: lastComputed ? lastComputed.primaryFormatted : "Rp 0",
       primarySub: lastComputed ? lastComputed.primarySub : "",
@@ -1386,21 +1401,52 @@
     };
   }
 
+  function buildAdvisorAutoFillUrl(client) {
+    try {
+      const payloadObj = {
+        id: activeId,
+        sub: activeId === "krk" ? activeKrkSubTab : "1a",
+        c: { n: client.name, a: client.age, b: client.business, t: client.topic },
+        d: activeId === "krk" && activeKrkSubTab === "1b" ? wcState : stateMap[activeId],
+      };
+      const jsonStr = JSON.stringify(payloadObj);
+      const b64 = btoa(unescape(encodeURIComponent(jsonStr)))
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
+      const rawBase = window.location.href.split("?")[0].split("#")[0];
+      const base = rawBase.startsWith("http")
+        ? rawBase
+        : "https://wellyleo-09.github.io/welly-leo-finance/kalkulator.html";
+      return `${base}?advisor=1&d=${b64}`;
+    } catch (e) {
+      return "";
+    }
+  }
+
   function openClientWhatsApp(client, formatLabel) {
+    const isWc1b = activeId === "krk" && activeKrkSubTab === "1b" && lastWcReport;
     const cfg = CALCULATORS[activeId];
+    const calcTitle = isWc1b ? lastWcReport.calcTitle : cfg.title;
+    const summaryLines = isWc1b ? lastWcReport.summaryLines : (lastComputed ? lastComputed.summaryLines : null);
+
     const lines = [
       `Halo Pak Welly, saya *${client.name}* (Usia ${client.age} tahun).`,
       `• Bidang Usaha / Profesi: ${client.business}`,
       `• Topik Konsultasi: *${client.topic}*`,
     ];
     if (formatLabel) {
-      lines.push(`• Permintaan Laporan: *${formatLabel} (${cfg.title})*`);
+      lines.push(`• Permintaan Laporan: *${formatLabel} (${calcTitle})*`);
     }
     if (client.question) {
       lines.push("", "*Pertanyaan / Catatan Saya:*", client.question);
     }
-    if (client.includeCalc && lastComputed && lastComputed.summaryLines) {
-      lines.push("", `*Ringkasan Simulasi — ${cfg.title}:*`, ...lastComputed.summaryLines);
+    if (client.includeCalc && summaryLines) {
+      lines.push("", `*Ringkasan Simulasi — ${calcTitle}:*`, ...summaryLines);
+    }
+    const advisorUrl = buildAdvisorAutoFillUrl(client);
+    if (advisorUrl) {
+      lines.push("", "*Link Cetak PDF/Excel (Khusus Welly):*", advisorUrl);
     }
     lines.push("", "Mohon bantuannya untuk analisa lanjutan ya Pak. Terima kasih!");
     window.open(window.buildWaUrl(lines.join("\n")), "_blank", "noopener");
@@ -1408,16 +1454,17 @@
 
   const btnPdfExport = document.getElementById("submitConsultPdf");
   const btnExcelExport = document.getElementById("submitConsultExcel");
+  const btnAdvisorPdf = document.getElementById("advisorDownloadPdf");
+  const btnAdvisorExcel = document.getElementById("advisorDownloadExcel");
   const askForm = document.getElementById("clientAskForm");
 
+  // Semua permintaan PDF / Excel dari nasabah masuk ke WA Welly Leo dulu (tidak langsung unduh di browser nasabah)
   if (btnPdfExport) {
     btnPdfExport.addEventListener("click", () => {
       const client = readClientForm();
       if (!client) return;
-      if (window.WellyExporter) {
-        window.WellyExporter.exportPdf(buildReportPayload(client));
-      }
-      openClientWhatsApp(client, "Laporan PDF Profesional");
+      buildReportPayload(client);
+      openClientWhatsApp(client, "Permintaan Laporan PDF Profesional");
     });
   }
 
@@ -1425,10 +1472,44 @@
     btnExcelExport.addEventListener("click", () => {
       const client = readClientForm();
       if (!client) return;
+      buildReportPayload(client);
+      openClientWhatsApp(client, "Permintaan Laporan Excel (.xls)");
+    });
+  }
+
+  // Mode Advisor (Welly Leo): Panel Unduh PDF/Excel tersembunyi total dari nasabah.
+  // Hanya tampil saat Welly membuka link khusus (?advisor=1) dari WhatsApp.
+  const advisorPanelEl = document.getElementById("advisorDownloadPanel");
+  function unlockAdvisorMode() {
+    if (advisorPanelEl) advisorPanelEl.classList.remove("hidden");
+  }
+
+  // Khusus Advisor (Welly Leo): unduh langsung file PDF / Excel untuk diberikan ke nasabah
+  if (btnAdvisorPdf) {
+    btnAdvisorPdf.addEventListener("click", () => {
+      const client = {
+        name: (document.getElementById("askName").value || "").trim() || "Calon Nasabah",
+        age: (document.getElementById("askAge").value || "").trim() || "-",
+        business: (document.getElementById("askCompany").value || "").trim() || "-",
+        topic: document.getElementById("askTopic").value || "Konsultasi Finansial",
+      };
+      if (window.WellyExporter) {
+        window.WellyExporter.exportPdf(buildReportPayload(client));
+      }
+    });
+  }
+
+  if (btnAdvisorExcel) {
+    btnAdvisorExcel.addEventListener("click", () => {
+      const client = {
+        name: (document.getElementById("askName").value || "").trim() || "Calon Nasabah",
+        age: (document.getElementById("askAge").value || "").trim() || "-",
+        business: (document.getElementById("askCompany").value || "").trim() || "-",
+        topic: document.getElementById("askTopic").value || "Konsultasi Finansial",
+      };
       if (window.WellyExporter) {
         window.WellyExporter.exportExcel(buildReportPayload(client));
       }
-      openClientWhatsApp(client, "Laporan Excel (.xls)");
     });
   }
 
@@ -1441,7 +1522,610 @@
     });
   }
 
-  // Initialize from URL hash
-  const initialHash = (window.location.hash || "#krk").replace("#", "");
-  renderCalculator(CALCULATORS[initialHash] ? initialHash : "krk");
+  // ==================== MODUL 1B: WORKING CAPITAL NEED & SUB-TAB 1A/1B ====================
+  let activeKrkSubTab = "1a";
+  let lastWcReport = null;
+  let wcHasCalculated = false;
+
+  const krkSubTabsEl = document.getElementById("krkSubTabs");
+  const standardCalcGridEl = document.getElementById("standardCalcGrid");
+  const wcNeedWorkspaceEl = document.getElementById("wcNeedWorkspace");
+  const wcDirtyNoticeEl = document.getElementById("wcDirtyNotice");
+
+  function markWcDirty() {
+    if (wcHasCalculated && wcDirtyNoticeEl) {
+      wcDirtyNoticeEl.classList.remove("hidden");
+    }
+  }
+
+  function showWcStandbyState() {
+    wcHasCalculated = false;
+    lastWcReport = null;
+    if (wcDirtyNoticeEl) wcDirtyNoticeEl.classList.add("hidden");
+    if (wcOtherBankTotalEl) wcOtherBankTotalEl.textContent = "Rp 0";
+    if (wcOtherBankPctPillEl) wcOtherBankPctPillEl.textContent = "0,0%";
+
+    const wcNeedTotalEl = document.getElementById("wcNeedTotal");
+    const wcArValueEl = document.getElementById("wcArValue");
+    const wcInvValueEl = document.getElementById("wcInvValue");
+    const wcApValueEl = document.getElementById("wcApValue");
+    if (wcNeedTotalEl) wcNeedTotalEl.textContent = "Rp 0";
+    if (wcArValueEl) wcArValueEl.textContent = "Rp 0";
+    if (wcInvValueEl) wcInvValueEl.textContent = "Rp 0";
+    if (wcApValueEl) wcApValueEl.textContent = "Rp 0";
+
+    const bannerEl = document.getElementById("wcStatusBanner");
+    if (bannerEl) {
+      bannerEl.innerHTML = `
+        <div class="pb-card rounded-3xl p-6 border-gold-500/25">
+          <div class="text-xs font-mono-num font-bold uppercase tracking-[0.14em] text-gold-400 mb-1">STATUS ANALISA MODAL KERJA</div>
+          <h3 class="text-base sm:text-lg font-extrabold text-ivory">Menunggu Input Data &amp; Klik Hitung</h3>
+          <p class="text-xs sm:text-sm text-sage mt-1.5 leading-relaxed">
+            Lengkapi data operasional, pengajuan plafon, dan Other Bank Financing di sebelah kiri, lalu klik tombol <strong class="text-gold-300">Hitung Kebutuhan Modal Kerja &rarr;</strong> untuk menampilkan analisa Overfinancing / WC Masuk.
+          </p>
+        </div>`;
+    }
+
+    const compCardsEl = document.getElementById("wcCompCards");
+    if (compCardsEl) {
+      compCardsEl.innerHTML = `
+        <div class="sm:col-span-2 rounded-2xl bg-obsidian/70 border border-white/[0.07] p-5 text-center text-xs sm:text-sm text-sage">
+          Perbandingan pembiayaan akan tampil setelah Anda mengklik <strong class="text-gold-300">Hitung Kebutuhan Modal Kerja &rarr;</strong>.
+        </div>`;
+    }
+
+    const tbodyEl = document.getElementById("wcCompTableBody");
+    if (tbodyEl) {
+      tbodyEl.innerHTML = `
+        <tr>
+          <td colspan="5" class="text-center text-sage py-6 text-xs sm:text-sm">Klik tombol <strong class="text-gold-300">Hitung Kebutuhan Modal Kerja &rarr;</strong> untuk melihat rincian tabel.</td>
+        </tr>`;
+    }
+
+    const advEl = document.getElementById("wcAdvisoryBody");
+    if (advEl) {
+      advEl.innerHTML = `<p>Masukkan data di sebelah kiri lalu tekan <strong class="text-gold-300">Hitung Kebutuhan Modal Kerja &rarr;</strong> untuk melihat rekomendasi struktur kredit &amp; Cash Conversion Cycle (CCC).</p>`;
+    }
+  }
+
+  function syncKrkSubTabs() {
+    if (!krkSubTabsEl || !standardCalcGridEl || !wcNeedWorkspaceEl) return;
+    const isKrk = activeId === "krk";
+    krkSubTabsEl.classList.toggle("hidden", !isKrk);
+
+    if (isKrk && activeKrkSubTab === "1b") {
+      standardCalcGridEl.classList.add("hidden");
+      wcNeedWorkspaceEl.classList.remove("hidden");
+      const askActiveNameEl = document.getElementById("askActiveCalcName");
+      if (askActiveNameEl) askActiveNameEl.textContent = "Kalkulator Kebutuhan Modal Kerja (Working Capital Need)";
+      if (wcHasCalculated) {
+        computeWorkingCapital();
+      } else {
+        showWcStandbyState();
+      }
+    } else {
+      standardCalcGridEl.classList.remove("hidden");
+      wcNeedWorkspaceEl.classList.add("hidden");
+      const askActiveNameEl = document.getElementById("askActiveCalcName");
+      if (askActiveNameEl && CALCULATORS[activeId]) {
+        askActiveNameEl.textContent = CALCULATORS[activeId].title;
+      }
+    }
+
+    krkSubTabsEl.querySelectorAll("[data-krk-subtab]").forEach((btn) => {
+      const isAct = btn.getAttribute("data-krk-subtab") === activeKrkSubTab;
+      btn.classList.toggle("active", isAct);
+    });
+  }
+
+  if (krkSubTabsEl) {
+    krkSubTabsEl.querySelectorAll("[data-krk-subtab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeKrkSubTab = btn.getAttribute("data-krk-subtab") || "1a";
+        syncKrkSubTabs();
+      });
+    });
+  }
+
+  // Default State for Modul 1B (semua dimulai dari 0)
+  function getDefaultWcState() {
+    return {
+      netSales: 0,
+      cogs: 0,
+      sga: 0,
+      daysAr: 0,
+      daysInv: 0,
+      daysAp: 0,
+      plafon: 0,
+      bankPortion: 0,
+      otherBanks: [],
+    };
+  }
+
+  let wcState = getDefaultWcState();
+
+  const wcNetSalesEl = document.getElementById("wcNetSales");
+  const wcCogsEl = document.getElementById("wcCogs");
+  const wcSgaEl = document.getElementById("wcSga");
+  const wcDaysArEl = document.getElementById("wcDaysAr");
+  const wcDaysInvEl = document.getElementById("wcDaysInv");
+  const wcDaysApEl = document.getElementById("wcDaysAp");
+  const wcPlafonEl = document.getElementById("wcPlafon");
+  const wcBankPortionEl = document.getElementById("wcBankPortion");
+  const wcOtherBanksListEl = document.getElementById("wcOtherBanksList");
+  const wcOtherBankTotalEl = document.getElementById("wcOtherBankTotal");
+  const wcOtherBankPctPillEl = document.getElementById("wcOtherBankPctPill");
+  const wcAddBankBtn = document.getElementById("wcAddBankBtn");
+  const wcResetBtn = document.getElementById("wcResetBtn");
+  const wcCalcBtn = document.getElementById("wcCalcBtn");
+  const wcCopyTo1aBtn = document.getElementById("wcCopyTo1aBtn");
+
+  function renderOtherBanks() {
+    if (!wcOtherBanksListEl) return;
+    if (wcState.otherBanks.length === 0) {
+      wcOtherBanksListEl.innerHTML = `<div class="text-[11px] text-sage italic py-1">Belum ada fasilitas bank lain. Klik "+ Tambah Bank" jika ada.</div>`;
+      return;
+    }
+    wcOtherBanksListEl.innerHTML = wcState.otherBanks
+      .map(
+        (b, idx) => `
+        <div class="wc-bank-row" data-bank-idx="${idx}">
+          <input type="text" data-bank-name="${idx}" value="${String(b.name || "").replace(/"/g, "&quot;")}" placeholder="Nama Bank" class="pb-input text-xs py-2" />
+          <div class="rp-input-wrap">
+            <span class="rp-prefix text-[11px]">Rp</span>
+            <input type="text" inputmode="numeric" data-bank-amount="${idx}" value="${fmtNumberId(b.amount)}" placeholder="0" class="pb-input has-rp font-mono-num text-xs py-2" />
+          </div>
+          <button type="button" data-bank-remove="${idx}" class="wc-bank-remove" title="Hapus bank">&times;</button>
+        </div>`
+      )
+      .join("");
+
+    wcOtherBanksListEl.querySelectorAll("[data-bank-name]").forEach((inp) => {
+      const idx = parseInt(inp.getAttribute("data-bank-name"), 10);
+      inp.addEventListener("input", () => {
+        if (wcState.otherBanks[idx]) wcState.otherBanks[idx].name = inp.value;
+      });
+    });
+
+    wcOtherBanksListEl.querySelectorAll("[data-bank-amount]").forEach((inp) => {
+      const idx = parseInt(inp.getAttribute("data-bank-amount"), 10);
+      inp.addEventListener("input", () => {
+        const num = parseFormattedInt(inp.value);
+        inp.value = fmtNumberId(num);
+        if (wcState.otherBanks[idx]) wcState.otherBanks[idx].amount = num;
+        markWcDirty();
+      });
+    });
+
+    wcOtherBanksListEl.querySelectorAll("[data-bank-remove]").forEach((btn) => {
+      const idx = parseInt(btn.getAttribute("data-bank-remove"), 10);
+      btn.addEventListener("click", () => {
+        wcState.otherBanks.splice(idx, 1);
+        renderOtherBanks();
+        markWcDirty();
+      });
+    });
+  }
+
+  function syncWcInputsFromState() {
+    if (wcNetSalesEl) wcNetSalesEl.value = fmtNumberId(wcState.netSales);
+    if (wcCogsEl) wcCogsEl.value = wcState.cogs;
+    if (wcSgaEl) wcSgaEl.value = wcState.sga;
+    if (wcDaysArEl) wcDaysArEl.value = wcState.daysAr;
+    if (wcDaysInvEl) wcDaysInvEl.value = wcState.daysInv;
+    if (wcDaysApEl) wcDaysApEl.value = wcState.daysAp;
+    if (wcPlafonEl) wcPlafonEl.value = fmtNumberId(wcState.plafon);
+    if (wcBankPortionEl) wcBankPortionEl.value = wcState.bankPortion;
+    renderOtherBanks();
+  }
+
+  function computeWorkingCapital() {
+    wcHasCalculated = true;
+    if (wcDirtyNoticeEl) wcDirtyNoticeEl.classList.add("hidden");
+    const netSales = Math.max(0, Number(wcState.netSales) || 0);
+    const cogsPct = Math.max(0, Number(wcState.cogs) || 0);
+    const sgaPct = Math.max(0, Number(wcState.sga) || 0);
+    const daysAr = Math.max(0, Number(wcState.daysAr) || 0);
+    const daysInv = Math.max(0, Number(wcState.daysInv) || 0);
+    const daysAp = Math.max(0, Number(wcState.daysAp) || 0);
+    const plafon = Math.max(0, Number(wcState.plafon) || 0);
+    const bankPortionPct = Math.min(100, Math.max(0, Number(wcState.bankPortion) || 0));
+
+    const arVal = (daysAr / 360) * ((cogsPct + sgaPct) / 100) * netSales;
+    const invVal = (daysInv / 360) * (cogsPct / 100) * netSales;
+    const apVal = (daysAp / 360) * (cogsPct / 100) * netSales;
+    const wcNeed = Math.max(0, arVal + invVal - apVal);
+
+    const totalOtherBank = wcState.otherBanks.reduce((acc, b) => acc + Math.max(0, Number(b.amount) || 0), 0);
+    const maxBankFinancing = wcNeed * (bankPortionPct / 100);
+    const idealMainBank = Math.max(0, maxBankFinancing - totalOtherBank);
+    const idealSelfFinancing = Math.max(0, wcNeed - maxBankFinancing);
+
+    const actualTotalBank = plafon + totalOtherBank;
+    const actualSelfFinancing = Math.max(0, wcNeed - actualTotalBank);
+    const gap = actualTotalBank - maxBankFinancing;
+    const isOverfinancing = wcNeed > 0 && gap > 0.5;
+    const totalBankPct = wcNeed > 0 ? (actualTotalBank / wcNeed) * 100 : 0;
+
+    const recMainBankPct = wcNeed > 0 ? (idealMainBank / wcNeed) * 100 : 0;
+    const recOtherBankPct = wcNeed > 0 ? (totalOtherBank / wcNeed) * 100 : 0;
+    const recSelfPct = wcNeed > 0 ? (idealSelfFinancing / wcNeed) * 100 : 0;
+
+    const actMainBankPct = wcNeed > 0 ? (plafon / wcNeed) * 100 : 0;
+    const actOtherBankPct = wcNeed > 0 ? (totalOtherBank / wcNeed) * 100 : 0;
+    const actSelfPct = wcNeed > 0 ? (actualSelfFinancing / wcNeed) * 100 : 0;
+
+    const cccDays = Math.round(daysAr + daysInv - daysAp);
+    const otherBankCount = wcState.otherBanks.filter((b) => (Number(b.amount) || 0) > 0).length;
+
+    // Update Other Bank Footer
+    if (wcOtherBankTotalEl) wcOtherBankTotalEl.textContent = fmtRp(totalOtherBank);
+    if (wcOtherBankPctPillEl) wcOtherBankPctPillEl.textContent = fmtPct(actOtherBankPct, 1);
+
+    // Update WC Need Summary Card
+    const wcNeedTotalEl = document.getElementById("wcNeedTotal");
+    const wcArValueEl = document.getElementById("wcArValue");
+    const wcInvValueEl = document.getElementById("wcInvValue");
+    const wcApValueEl = document.getElementById("wcApValue");
+    if (wcNeedTotalEl) wcNeedTotalEl.textContent = fmtRp(wcNeed);
+    if (wcArValueEl) wcArValueEl.textContent = fmtRp(arVal);
+    if (wcInvValueEl) wcInvValueEl.textContent = fmtRp(invVal);
+    if (wcApValueEl) wcApValueEl.textContent = fmtRp(apVal);
+
+    // Update Status Banner (Overfinancing = RED, WC Masuk = GREEN)
+    const bannerEl = document.getElementById("wcStatusBanner");
+    if (bannerEl) {
+      if (isOverfinancing) {
+        bannerEl.innerHTML = `
+          <div class="wc-alert-danger">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="wc-status-pill-danger">&#9888; ALERT OVERFINANCING TERDETEKSI</span>
+              <span class="text-xs font-mono-num font-bold wc-text-red">Gap: +${fmtRp(gap)}</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-ivory">Total Pembiayaan Bank Melebihi Kebutuhan Modal Kerja Ideal</h3>
+            <p class="text-xs text-ivory/85 mt-1.5 leading-relaxed">
+              Pengajuan plafon sebesar <strong class="font-mono-num text-ivory">${fmtRp(plafon)}</strong> ditambah fasilitas Other Bank (<strong class="font-mono-num wc-text-blue">${fmtRp(totalOtherBank)}</strong>) menghasilkan total pembiayaan bank <strong class="font-mono-num wc-text-red">${fmtRp(actualTotalBank)} (${fmtPct(totalBankPct, 1)} dari Working Capital Need)</strong>, melebihi batas sehat <strong class="text-ivory">${bankPortionPct}% (${fmtRp(maxBankFinancing)})</strong>.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-3 mt-4">
+              <div class="rounded-xl bg-obsidian/70 border border-white/10 p-3">
+                <div class="text-[11px] text-sage">Pengajuan Plafon Saat Ini</div>
+                <div class="text-sm sm:text-base font-bold font-mono-num wc-text-red mt-0.5">${fmtRp(plafon)}</div>
+              </div>
+              <div class="rounded-xl bg-obsidian/75 border border-em-400/45 p-3">
+                <div class="text-[11px] text-sage">Plafon Ideal Maksimal</div>
+                <div class="text-sm sm:text-base font-bold font-mono-num wc-text-green mt-0.5">${fmtRp(idealMainBank)}</div>
+              </div>
+              <div class="rounded-xl bg-red-950/60 border border-red-400/35 p-3">
+                <div class="text-[11px] text-red-200/80">Rekomendasi Penurunan</div>
+                <div class="text-sm sm:text-base font-bold font-mono-num wc-text-red mt-0.5">&minus; ${fmtRp(gap)}</div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <p class="text-[11px] text-ivory/80 max-w-md leading-relaxed">
+                <strong class="text-gold-300">Catatan Risiko Kredit:</strong> Jika plafon tetap dipertahankan tanpa penurunan, dana berisiko terpakai di luar modal kerja (<em>side streaming</em>) dan berpotensi ditolak komite kredit.
+              </p>
+              <button type="button" id="wcAdjustIdealBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold wc-text-green border border-em-400/45 bg-em-500/15 hover:bg-em-500/25 transition cursor-pointer">
+                Sesuaikan ke Plafon Ideal
+              </button>
+            </div>
+          </div>`;
+        const adjustBtn = document.getElementById("wcAdjustIdealBtn");
+        if (adjustBtn) {
+          adjustBtn.addEventListener("click", () => {
+            wcState.plafon = Math.round(idealMainBank);
+            if (wcPlafonEl) wcPlafonEl.value = fmtNumberId(wcState.plafon);
+            computeWorkingCapital();
+          });
+        }
+      } else {
+        const sisaRuang = Math.max(0, maxBankFinancing - actualTotalBank);
+        bannerEl.innerHTML = `
+          <div class="wc-alert-safe">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="wc-status-pill-safe">&#10003; STRUKTUR PEMBIAYAAN SEHAT (WC MASUK)</span>
+              <span class="text-xs font-mono-num font-bold wc-text-green">Ruang Plafon: ${fmtRp(sisaRuang)}</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-ivory">Pengajuan Plafon Berada Dalam Batas Sehat Modal Kerja</h3>
+            <p class="text-xs text-ivory/85 mt-1.5 leading-relaxed">
+              Pengajuan plafon sebesar <strong class="font-mono-num wc-text-green">${fmtRp(plafon)}</strong> ditambah Other Bank (<strong class="font-mono-num wc-text-blue">${fmtRp(totalOtherBank)}</strong>) menghasilkan total pembiayaan bank <strong class="font-mono-num wc-text-green">${fmtRp(actualTotalBank)} (${fmtPct(totalBankPct, 1)} dari Working Capital Need)</strong>, masih sesuai batas sehat <strong class="text-ivory">${bankPortionPct}% (${fmtRp(maxBankFinancing)})</strong>.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-3 mt-4">
+              <div class="rounded-xl bg-obsidian/70 border border-em-400/35 p-3">
+                <div class="text-[11px] text-sage">Pengajuan Plafon Saat Ini</div>
+                <div class="text-sm sm:text-base font-bold font-mono-num wc-text-green mt-0.5">${fmtRp(plafon)}</div>
+              </div>
+              <div class="rounded-xl bg-obsidian/75 border border-white/10 p-3">
+                <div class="text-[11px] text-sage">Plafon Ideal Maksimal</div>
+                <div class="text-sm sm:text-base font-bold font-mono-num text-ivory mt-0.5">${fmtRp(idealMainBank)}</div>
+              </div>
+              <div class="rounded-xl bg-obsidian/70 border border-em-400/25 p-3">
+                <div class="text-[11px] text-sage">Sisa Ruang Pembiayaan</div>
+                <div class="text-sm sm:text-base font-bold font-mono-num wc-text-green mt-0.5">${fmtRp(sisaRuang)}</div>
+              </div>
+            </div>
+          </div>`;
+      }
+    }
+
+    // Update 2 Comparison Cards
+    const compCardsEl = document.getElementById("wcCompCards");
+    if (compCardsEl) {
+      const actualBarColor = isOverfinancing ? "#f87171" : "#34d399";
+      const actualTextClass = isOverfinancing ? "wc-text-red" : "wc-text-green";
+      compCardsEl.innerHTML = `
+        <div class="rounded-2xl bg-obsidian/70 border border-white/[0.08] p-4 space-y-3.5">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/[0.06]">
+            <span class="text-[11px] font-bold uppercase tracking-[0.12em] wc-text-green">1. PEMBIAYAAN DIREKOMENDASIKAN</span>
+            <span class="text-[10px] text-sage">Ideal Bank</span>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs gap-2">
+              <span class="text-sage">Plafon Bank Utama Ideal</span>
+              <span class="font-mono-num font-bold text-ivory">${fmtRp(idealMainBank)} (${fmtPct(recMainBankPct, 1)})</span>
+            </div>
+            <div class="wc-bar-track"><div class="wc-bar-fill" style="width:${Math.min(100, recMainBankPct)}%; background:#34d399;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs gap-2">
+              <span class="text-sage">Other Bank (${otherBankCount} Bank)</span>
+              <span class="font-mono-num font-bold wc-text-blue">${fmtRp(totalOtherBank)} (${fmtPct(recOtherBankPct, 1)})</span>
+            </div>
+            <div class="wc-bar-track"><div class="wc-bar-fill" style="width:${Math.min(100, recOtherBankPct)}%; background:#60a5fa;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs gap-2">
+              <span class="text-sage">Self Financing Ideal</span>
+              <span class="font-mono-num font-bold wc-text-green">${fmtRp(idealSelfFinancing)} (${fmtPct(recSelfPct, 1)})</span>
+            </div>
+            <div class="wc-bar-track"><div class="wc-bar-fill" style="width:${Math.min(100, recSelfPct)}%; background:#27b376;"></div></div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-obsidian/70 border ${isOverfinancing ? "border-red-400/35" : "border-em-400/35"} p-4 space-y-3.5">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/[0.06]">
+            <span class="text-[11px] font-bold uppercase tracking-[0.12em] ${actualTextClass}">2. KOMPONEN SESUAI DATA</span>
+            <span class="text-[10px] ${actualTextClass} font-semibold">${isOverfinancing ? "Overfinancing" : "WC Masuk"}</span>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs gap-2">
+              <span class="text-sage">Pengajuan Bank Utama</span>
+              <span class="font-mono-num font-bold ${actualTextClass}">${fmtRp(plafon)} (${fmtPct(actMainBankPct, 1)})</span>
+            </div>
+            <div class="wc-bar-track"><div class="wc-bar-fill" style="width:${Math.min(100, actMainBankPct)}%; background:${actualBarColor};"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs gap-2">
+              <span class="text-sage">Other Bank (${otherBankCount} Bank)</span>
+              <span class="font-mono-num font-bold wc-text-blue">${fmtRp(totalOtherBank)} (${fmtPct(actOtherBankPct, 1)})</span>
+            </div>
+            <div class="wc-bar-track"><div class="wc-bar-fill" style="width:${Math.min(100, actOtherBankPct)}%; background:#60a5fa;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs gap-2">
+              <span class="text-sage">Sisa Self Financing Aktual</span>
+              <span class="font-mono-num font-bold ${actualSelfFinancing <= 0 ? "wc-text-red" : "wc-text-green"}">${fmtRp(actualSelfFinancing)} (${fmtPct(actSelfPct, 1)})</span>
+            </div>
+            <div class="wc-bar-track"><div class="wc-bar-fill" style="width:${Math.min(100, actSelfPct)}%; background:${actualSelfFinancing <= 0 ? "#f87171" : "#34d399"};"></div></div>
+          </div>
+        </div>`;
+    }
+
+    // Update 5-Column Comparison Table (Porsi % masing-masing + Merah jika Overfinancing, Hijau jika WC Masuk)
+    const tbodyEl = document.getElementById("wcCompTableBody");
+    if (tbodyEl) {
+      const statusRowClass = isOverfinancing ? "wc-row-over" : "wc-row-safe";
+      const statusColorClass = isOverfinancing ? "wc-text-red" : "wc-text-green";
+      const dotColor = isOverfinancing ? "#f87171" : "#34d399";
+      tbodyEl.innerHTML = `
+        <tr>
+          <td class="text-left font-bold text-ivory">Total Working Capital Need</td>
+          <td class="text-right font-mono-num font-bold text-ivory">${fmtNumberId(wcNeed)}</td>
+          <td class="text-right font-mono-num font-bold text-gold-300">100,0%</td>
+          <td class="text-right font-mono-num font-bold text-ivory">${fmtNumberId(wcNeed)}</td>
+          <td class="text-right font-mono-num font-bold text-gold-300">100,0%</td>
+        </tr>
+        <tr class="${statusRowClass}">
+          <td class="text-left font-bold ${statusColorClass}">
+            <span style="display:inline-block;width:7px;height:7px;border-radius:9999px;background:${dotColor};margin-right:6px;"></span>
+            Pengajuan Bank Utama
+          </td>
+          <td class="text-right font-mono-num font-bold text-ivory">${fmtNumberId(idealMainBank)}</td>
+          <td class="text-right font-mono-num font-bold wc-text-green">${fmtPct(recMainBankPct, 1)}</td>
+          <td class="text-right font-mono-num font-bold ${statusColorClass}">${fmtNumberId(plafon)}</td>
+          <td class="text-right font-mono-num font-bold ${statusColorClass}">${fmtPct(actMainBankPct, 1)}</td>
+        </tr>
+        <tr>
+          <td class="text-left text-sage">Total Other Bank Financing</td>
+          <td class="text-right font-mono-num wc-text-blue">${fmtNumberId(totalOtherBank)}</td>
+          <td class="text-right font-mono-num wc-text-blue">${fmtPct(recOtherBankPct, 1)}</td>
+          <td class="text-right font-mono-num wc-text-blue">${fmtNumberId(totalOtherBank)}</td>
+          <td class="text-right font-mono-num wc-text-blue">${fmtPct(actOtherBankPct, 1)}</td>
+        </tr>
+        <tr>
+          <td class="text-left font-semibold text-ivory">Self Financing (Dana Sendiri)</td>
+          <td class="text-right font-mono-num font-bold wc-text-green">${fmtNumberId(idealSelfFinancing)}</td>
+          <td class="text-right font-mono-num font-bold wc-text-green">${fmtPct(recSelfPct, 1)}</td>
+          <td class="text-right font-mono-num font-bold ${actualSelfFinancing <= 0 ? "wc-text-red" : "wc-text-green"}">${fmtNumberId(actualSelfFinancing)}</td>
+          <td class="text-right font-mono-num font-bold ${actualSelfFinancing <= 0 ? "wc-text-red" : "wc-text-green"}">${fmtPct(actSelfPct, 1)}</td>
+        </tr>`;
+    }
+
+    // Update Advisory Body
+    const advEl = document.getElementById("wcAdvisoryBody");
+    const cccNote =
+      cccDays > 60
+        ? "Siklus kas relatif panjang; mempercepat penagihan piutang (A/R) dan perputaran persediaan akan menurunkan kebutuhan plafon kredit."
+        : "Siklus kas tergolong efisien; menjaga disiplin penagihan A/R dan termin supplier akan mempertahankan likuiditas optimal.";
+
+    const advisoryHtml = isOverfinancing
+      ? `<p class="font-semibold wc-text-red">&#9888; Rekomendasi Penurunan Plafon Ideal: Turunkan pengajuan sebesar <span class="font-mono-num">${fmtRp(gap)}</span> menjadi <span class="font-mono-num wc-text-green">${fmtRp(idealMainBank)}</span>.</p>
+         <p>Dengan menurunkan plafon ke <strong class="font-mono-num text-ivory">${fmtRp(idealMainBank)}</strong>, total fasilitas perbankan (termasuk Other Bank <strong class="font-mono-num wc-text-blue">${fmtRp(totalOtherBank)}</strong>) akan tepat berada di batas ideal <strong class="wc-text-green">${bankPortionPct}%</strong> dari kebutuhan modal kerja, sementara sisa <strong class="wc-text-green">${100 - bankPortionPct}% (${fmtRp(idealSelfFinancing)})</strong> ditutup oleh Self Financing.</p>
+         <p><strong class="text-ivory">Cash Conversion Cycle (CCC): ${cccDays} hari</strong> &mdash; ${cccNote}</p>`
+      : `<p class="font-semibold wc-text-green">&#10003; Struktur Pembiayaan Sehat (WC Masuk): Pengajuan plafon <span class="font-mono-num">${fmtRp(plafon)}</span> layak secara kebutuhan modal kerja.</p>
+         <p>Total fasilitas perbankan (<strong class="font-mono-num text-ivory">${fmtRp(actualTotalBank)}</strong> atau <strong class="wc-text-green">${fmtPct(totalBankPct, 1)}</strong> dari WC Need) masih berada di bawah batas maksimal <strong class="wc-text-green">${bankPortionPct}% (${fmtRp(maxBankFinancing)})</strong> dengan kontribusi Self Financing aktual sebesar <strong class="font-mono-num wc-text-green">${fmtRp(actualSelfFinancing)} (${fmtPct(actSelfPct, 1)})</strong>.</p>
+         <p><strong class="text-ivory">Cash Conversion Cycle (CCC): ${cccDays} hari</strong> &mdash; ${cccNote}</p>`;
+
+    if (advEl) advEl.innerHTML = advisoryHtml;
+
+    // Save structured report for PDF / Excel / WhatsApp export
+    lastWcReport = {
+      calcTitle: "Kalkulator Kebutuhan Modal Kerja (Working Capital Need)",
+      formulaNote: "Standar Komite Kredit Perbankan — Basis 360 Hari",
+      pengajuanPlafon: `${fmtRp(plafon)} (${isOverfinancing ? "OVERFINANCING" : "WC MASUK"})`,
+      primaryLabel: "Total Kebutuhan Modal Kerja (Working Capital Need)",
+      primaryFormatted: fmtRp(wcNeed),
+      primarySub: isOverfinancing
+        ? `Status: OVERFINANCING (+${fmtRp(gap)}) | Plafon Ideal Maksimal: ${fmtRp(idealMainBank)}`
+        : `Status: WC MASUK (Sehat) | Total Bank Financing: ${fmtPct(totalBankPct, 1)} dari WC Need`,
+      metrics: [
+        { label: "Piutang Dagang (A/R)", value: fmtRp(arVal) },
+        { label: "Persediaan (Inventory)", value: fmtRp(invVal) },
+        { label: "Hutang Usaha (A/P) -", value: fmtRp(apVal) },
+        { label: "Plafon Bank Utama Ideal", value: `${fmtRp(idealMainBank)} (${fmtPct(recMainBankPct, 1)})` },
+        { label: "Pengajuan Bank Utama", value: `${fmtRp(plafon)} (${fmtPct(actMainBankPct, 1)})` },
+        { label: "Cash Conversion Cycle (CCC)", value: `${cccDays} Hari` },
+      ],
+      table: {
+        title: "Perbandingan Pembiayaan Direkomendasikan vs Sesuai Data",
+        badge: isOverfinancing ? "OVERFINANCING" : "WC MASUK",
+        headers: ["Komponen Pembiayaan", "Direkomendasikan (Rp)", "Porsi Rek. (%)", "Sesuai Data (Rp)", "Porsi Data (%)"],
+        rowStatuses: [null, isOverfinancing ? "over" : "safe", null, null],
+        rows: [
+          ["Total Working Capital Need", fmtRp(wcNeed), "100,0%", fmtRp(wcNeed), "100,0%"],
+          ["Pengajuan Bank Utama", fmtRp(idealMainBank), fmtPct(recMainBankPct, 1), fmtRp(plafon), fmtPct(actMainBankPct, 1)],
+          ["Total Other Bank Financing", fmtRp(totalOtherBank), fmtPct(recOtherBankPct, 1), fmtRp(totalOtherBank), fmtPct(actOtherBankPct, 1)],
+          ["Self Financing (Dana Sendiri)", fmtRp(idealSelfFinancing), fmtPct(recSelfPct, 1), fmtRp(actualSelfFinancing), fmtPct(actSelfPct, 1)],
+        ],
+      },
+      adviceHtml: advisoryHtml,
+      summaryLines: [
+        `• Net Sales: ${fmtRp(netSales)} | COGS: ${cogsPct}% | SGA: ${sgaPct}%`,
+        `• Siklus (A/R / Inv / A/P): ${daysAr} / ${daysInv} / ${daysAp} hari (CCC: ${cccDays} hari)`,
+        `• Total Working Capital Need: ${fmtRp(wcNeed)}`,
+        `• Pengajuan Bank Utama: ${fmtRp(plafon)} (${fmtPct(actMainBankPct, 1)}) vs Plafon Ideal: ${fmtRp(idealMainBank)} (${fmtPct(recMainBankPct, 1)})`,
+        ...(wcState.otherBanks.filter((b) => (Number(b.amount) || 0) > 0).length > 0
+          ? [
+              `• Other Bank Financing (Total: ${fmtRp(totalOtherBank)} | ${fmtPct(actOtherBankPct, 1)}):`,
+              ...wcState.otherBanks
+                .filter((b) => (Number(b.amount) || 0) > 0)
+                .map((b, i) => `   - ${(b.name || `Bank Lain ${i + 1}`).trim()}: ${fmtRp(b.amount)}`),
+            ]
+          : [`• Other Bank Financing: Rp 0 (0,0%)`]),
+        `• Status Analisa: ${isOverfinancing ? `OVERFINANCING (+${fmtRp(gap)})` : "WC MASUK (Sehat)"}`,
+      ],
+    };
+  }
+
+  // Bind Modul 1B Inputs (tidak hitung otomatis, baru tampil setelah klik Hitung)
+  if (wcNetSalesEl) {
+    wcNetSalesEl.addEventListener("input", () => {
+      wcState.netSales = parseFormattedInt(wcNetSalesEl.value);
+      wcNetSalesEl.value = fmtNumberId(wcState.netSales);
+      markWcDirty();
+    });
+  }
+  if (wcPlafonEl) {
+    wcPlafonEl.addEventListener("input", () => {
+      wcState.plafon = parseFormattedInt(wcPlafonEl.value);
+      wcPlafonEl.value = fmtNumberId(wcState.plafon);
+      markWcDirty();
+    });
+  }
+  if (wcCogsEl) wcCogsEl.addEventListener("input", () => { wcState.cogs = Math.max(0, parseFloat(wcCogsEl.value) || 0); markWcDirty(); });
+  if (wcSgaEl) wcSgaEl.addEventListener("input", () => { wcState.sga = Math.max(0, parseFloat(wcSgaEl.value) || 0); markWcDirty(); });
+  if (wcDaysArEl) wcDaysArEl.addEventListener("input", () => { wcState.daysAr = Math.max(0, parseFloat(wcDaysArEl.value) || 0); markWcDirty(); });
+  if (wcDaysInvEl) wcDaysInvEl.addEventListener("input", () => { wcState.daysInv = Math.max(0, parseFloat(wcDaysInvEl.value) || 0); markWcDirty(); });
+  if (wcDaysApEl) wcDaysApEl.addEventListener("input", () => { wcState.daysAp = Math.max(0, parseFloat(wcDaysApEl.value) || 0); markWcDirty(); });
+  if (wcBankPortionEl) wcBankPortionEl.addEventListener("input", () => { wcState.bankPortion = Math.min(100, Math.max(0, parseFloat(wcBankPortionEl.value) || 0)); markWcDirty(); });
+
+  if (wcAddBankBtn) {
+    wcAddBankBtn.addEventListener("click", () => {
+      wcState.otherBanks.push({ name: `Bank Lain ${wcState.otherBanks.length + 1}`, amount: 0 });
+      renderOtherBanks();
+      markWcDirty();
+    });
+  }
+
+  if (wcCalcBtn) {
+    wcCalcBtn.addEventListener("click", computeWorkingCapital);
+  }
+
+  if (wcResetBtn) {
+    wcResetBtn.addEventListener("click", () => {
+      wcState = getDefaultWcState();
+      syncWcInputsFromState();
+      showWcStandbyState();
+    });
+  }
+
+  if (wcCopyTo1aBtn) {
+    wcCopyTo1aBtn.addEventListener("click", () => {
+      const netSales = Math.max(0, Number(wcState.netSales) || 0);
+      const arVal = (wcState.daysAr / 360) * ((wcState.cogs + wcState.sga) / 100) * netSales;
+      const invVal = (wcState.daysInv / 360) * (wcState.cogs / 100) * netSales;
+      const apVal = (wcState.daysAp / 360) * (wcState.cogs / 100) * netSales;
+      const wcNeed = Math.max(0, arVal + invVal - apVal);
+      const totalOther = wcState.otherBanks.reduce((a, b) => a + Math.max(0, Number(b.amount) || 0), 0);
+      const idealPlafon = Math.max(0, Math.round(wcNeed * (wcState.bankPortion / 100) - totalOther));
+
+      stateMap.krk.plafon = idealPlafon > 0 ? idealPlafon : Math.round(wcState.plafon);
+      activeKrkSubTab = "1a";
+      renderCalculator("krk");
+    });
+  }
+
+  syncWcInputsFromState();
+  showWcStandbyState();
+
+  // Initialize from URL params (?advisor=1&d=...) or URL hash
+  const urlParams = new URLSearchParams(window.location.search);
+  const isAdvisorParam = urlParams.get("advisor") === "1";
+  const encodedData = urlParams.get("d");
+
+  if (isAdvisorParam) {
+    unlockAdvisorMode();
+  }
+
+  let restoredFromLink = false;
+  if (encodedData) {
+    try {
+      const b64 = encodedData.replace(/-/g, "+").replace(/_/g, "/");
+      const pad = b64.length % 4 === 0 ? "" : "=".repeat(4 - (b64.length % 4));
+      const parsed = JSON.parse(decodeURIComponent(escape(atob(b64 + pad))));
+      if (parsed && parsed.c) {
+        if (document.getElementById("askName")) document.getElementById("askName").value = parsed.c.n || "";
+        if (document.getElementById("askAge")) document.getElementById("askAge").value = parsed.c.a || "";
+        if (document.getElementById("askCompany")) document.getElementById("askCompany").value = parsed.c.b || "";
+        if (document.getElementById("askTopic") && parsed.c.t) document.getElementById("askTopic").value = parsed.c.t;
+      }
+      if (parsed && parsed.id === "krk" && parsed.sub === "1b" && parsed.d) {
+        wcState = Object.assign(getDefaultWcState(), parsed.d);
+        if (!Array.isArray(wcState.otherBanks)) wcState.otherBanks = [];
+        syncWcInputsFromState();
+        activeKrkSubTab = "1b";
+        renderCalculator("krk");
+        computeWorkingCapital();
+        restoredFromLink = true;
+      } else if (parsed && CALCULATORS[parsed.id] && parsed.d) {
+        stateMap[parsed.id] = Object.assign({}, CALCULATORS[parsed.id].defaults, parsed.d);
+        activeKrkSubTab = "1a";
+        hasCalculated[parsed.id] = true;
+        renderCalculator(parsed.id);
+        restoredFromLink = true;
+      }
+      if (restoredFromLink && isAdvisorParam && advisorPanelEl) {
+        setTimeout(() => advisorPanelEl.scrollIntoView({ behavior: "smooth", block: "center" }), 350);
+      }
+    } catch (e) {}
+  }
+
+  if (!restoredFromLink) {
+    const initialHash = (window.location.hash || "#krk").replace("#", "");
+    if (initialHash === "wc" || initialHash === "krk-1b") {
+      activeKrkSubTab = "1b";
+      renderCalculator("krk");
+    } else {
+      renderCalculator(CALCULATORS[initialHash] ? initialHash : "krk");
+    }
+  }
 })();
