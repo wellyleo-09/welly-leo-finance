@@ -20,7 +20,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1612'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23D4AF6A' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='26' fill='%23E5C884'%3EWL%3C/text%3E%3C/svg%3E" />
 
-  <!-- Override & Patch Video Stage: Hapus Blur saat Pause & Lancarkan Transisi Video 03 -->
+  <!-- Override & Patch Video Stage: Responsive Fit Screen di HP & PC + Tanpa Blur saat Pause -->
   <style>
     :root {
       --bg-obsidian: #060D0B;
@@ -175,35 +175,90 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
+    /* Stage Video: Flex column yang adaptif di HP maupun PC agar tidak pernah terpotong atau meluber */
     .video-stage {
       position: relative;
       width: 100%;
-      min-height: 460px;
-      border-radius: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: clamp(440px, 68dvh, 580px);
+      border-radius: 1.25rem;
       overflow: hidden;
       background: radial-gradient(circle at 20% 20%, #122D24 0%, #07110E 65%, #050B09 100%);
       border: 1px solid rgba(212, 175, 106, 0.28);
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
     }
 
+    @media (min-width: 768px) {
+      .video-stage {
+        border-radius: 1.5rem;
+        min-height: 520px;
+      }
+    }
+
+    /* Fullscreen Mode Support saat user klik tombol Fullscreen di HP / PC */
+    .video-stage:fullscreen,
+    .video-stage:-webkit-full-screen,
+    .video-stage.is-fullscreen-fallback {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      max-width: 100vw !important;
+      max-height: 100dvh !important;
+      min-height: 100dvh !important;
+      border-radius: 0 !important;
+      border: none !important;
+      z-index: 9998 !important;
+      margin: 0 !important;
+    }
+
+    /* Header atas video (Badge & Scene Counter) */
+    .video-top-bar {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.85rem 0.9rem 0.25rem;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .video-top-bar {
+        padding: 1.15rem 1.5rem 0.5rem;
+      }
+    }
+
+    /* Area Konten Scene di tengah: otomatis pas ruang antara header & kontrol bawah */
     #videoSceneContainer {
       position: relative;
+      flex: 1 1 auto;
       width: 100%;
       max-width: 100%;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4.5rem 1.5rem 8.5rem;
-      min-height: 460px;
+      padding: 0.75rem 0.9rem;
       box-sizing: border-box;
+      z-index: 10;
     }
 
-    /* Paksa semua elemen di dalam scene agar muat di layar, tidak terpotong, & font diperbesar */
+    @media (min-width: 640px) {
+      #videoSceneContainer {
+        padding: 1.25rem 2rem;
+      }
+    }
+
+    /* Paksa semua elemen di dalam scene agar muat 100% di layar HP & PC tanpa meluber */
     #videoSceneContainer > *,
     #videoSceneContainer .motion-scene {
       width: 100% !important;
-      max-width: 100% !important;
+      max-width: 54rem !important;
       box-sizing: border-box !important;
       margin-left: auto !important;
       margin-right: auto !important;
@@ -224,35 +279,54 @@
       box-sizing: border-box !important;
     }
 
-    /* Perbesar font judul & teks di dalam video agar nyaman dibaca */
+    /* Tipografi proporsional: nyaman & jelas dibaca di layar HP kecil (360px) hingga desktop lebar */
     #videoSceneContainer h2,
     #videoSceneContainer h3 {
-      font-size: clamp(1.55rem, 3.4vw, 2.55rem) !important;
-      line-height: 1.28 !important;
-      padding-left: 0.75rem !important;
-      padding-right: 0.75rem !important;
+      font-size: clamp(1.25rem, 4.4vw, 2.35rem) !important;
+      line-height: 1.25 !important;
+      padding-left: 0.25rem !important;
+      padding-right: 0.25rem !important;
     }
 
     #videoSceneContainer p,
     #videoSceneContainer blockquote {
-      font-size: clamp(1.05rem, 2vw, 1.38rem) !important;
-      line-height: 1.55 !important;
+      font-size: clamp(0.9rem, 2.3vw, 1.25rem) !important;
+      line-height: 1.5 !important;
+    }
+
+    /* Grid kartu di dalam scene otomatis rapih di HP maupun PC */
+    #videoSceneContainer .grid {
+      gap: 0.65rem !important;
+      margin-top: 1rem !important;
+    }
+
+    @media (min-width: 640px) {
+      #videoSceneContainer .grid {
+        gap: 1rem !important;
+        margin-top: 1.5rem !important;
+      }
     }
 
     #videoCaption {
-      font-size: clamp(0.95rem, 1.6vw, 1.125rem) !important;
-      line-height: 1.55 !important;
+      font-size: clamp(0.8rem, 2.1vw, 1.02rem) !important;
+      line-height: 1.48 !important;
     }
 
-    /* Kembalikan posisi tombol navigasi & kontrol video tetap di BAWAH layar video */
+    /* Kontrol video berada di bagian bawah dalam alur flex sehingga TIDAK PERNAH menutupi konten utama */
     .video-controls-bar {
-      position: absolute !important;
-      bottom: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
+      position: relative !important;
+      flex-shrink: 0;
+      width: 100%;
       z-index: 25;
-      padding: 1rem 1.25rem 1.15rem;
-      background: linear-gradient(180deg, rgba(6, 13, 11, 0) 0%, rgba(6, 13, 11, 0.92) 38%, rgba(6, 13, 11, 0.98) 100%);
+      padding: 0.65rem 0.9rem 0.9rem;
+      background: linear-gradient(180deg, rgba(6, 13, 11, 0.35) 0%, rgba(6, 13, 11, 0.94) 32%, rgba(6, 13, 11, 0.99) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    @media (min-width: 640px) {
+      .video-controls-bar {
+        padding: 0.85rem 1.5rem 1.15rem;
+      }
     }
 
     /* Pastikan layar video TIDAK PERNAH di-blur saat pause maupun saat overlay tampil */
@@ -268,17 +342,20 @@
       -webkit-backdrop-filter: none !important;
     }
 
-    /* Overlay tombol play tetap jernih */
+    /* Overlay tombol play berada tepat di atas area tengah tanpa menghalangi kontrol bawah */
     .video-play-overlay {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 6.5rem;
       z-index: 22;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.75rem;
-      background: rgba(6, 13, 11, 0.14) !important;
+      gap: 0.65rem;
+      background: rgba(6, 13, 11, 0.18) !important;
       cursor: pointer;
       transition: opacity 0.25s ease !important;
     }
@@ -287,18 +364,25 @@
       pointer-events: none;
     }
     .video-play-circle {
-      width: 4.25rem;
-      height: 4.25rem;
+      width: 3.6rem;
+      height: 3.6rem;
       border-radius: 9999px;
       background: linear-gradient(135deg, #E5C884, #D4AF6A);
       color: #060D0B;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
+      font-size: 1.2rem;
       font-weight: 900;
       box-shadow: 0 12px 32px rgba(212, 175, 106, 0.45);
       transition: transform 0.2s ease;
+    }
+    @media (min-width: 640px) {
+      .video-play-circle {
+        width: 4.25rem;
+        height: 4.25rem;
+        font-size: 1.35rem;
+      }
     }
     .video-play-overlay:hover .video-play-circle {
       transform: scale(1.06);
@@ -312,7 +396,7 @@
 
     .motion-scene {
       width: 100%;
-      max-width: 56rem;
+      max-width: 54rem;
       margin: 0 auto;
       will-change: transform, opacity;
       transform: translate3d(0, 0, 0);
@@ -323,7 +407,7 @@
     @keyframes wlSceneSmoothIn {
       0% {
         opacity: 0;
-        transform: translate3d(0, 14px, 0);
+        transform: translate3d(0, 12px, 0);
       }
       100% {
         opacity: 1;
@@ -332,7 +416,7 @@
     }
 
     .scene-enter-smooth {
-      animation: wlSceneSmoothIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+      animation: wlSceneSmoothIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
     }
 
     /* FAQ & Form helpers */
@@ -624,7 +708,7 @@
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- Pillar 1: Struktur & Analisa Kredit (Animated Credit Chart + Card SVG) -->
+          <!-- Pillar 1: Struktur & Analisa Kredit -->
           <div class="pb-card comp-card rounded-2xl p-6 reveal">
             <div class="comp-icon-wrap">
               <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
@@ -641,7 +725,7 @@
             <div class="comp-progress-track"><div class="comp-progress-fill"></div></div>
           </div>
 
-          <!-- Pillar 2: Proteksi Kredit Rekening Koran (Animated Shield + Check SVG) -->
+          <!-- Pillar 2: Proteksi Kredit Rekening Koran -->
           <div class="pb-card comp-card rounded-2xl p-6 reveal">
             <div class="comp-icon-wrap">
               <svg class="w-12 h-12 anim-shield" viewBox="0 0 64 64" fill="none">
@@ -656,7 +740,7 @@
             <div class="comp-progress-track"><div class="comp-progress-fill"></div></div>
           </div>
 
-          <!-- Pillar 3: Tax Planning Efisien (Animated Ledger + Calculator Bars SVG) -->
+          <!-- Pillar 3: Tax Planning Efisien -->
           <div class="pb-card comp-card rounded-2xl p-6 reveal">
             <div class="comp-icon-wrap">
               <svg class="w-12 h-12 anim-float" viewBox="0 0 64 64" fill="none">
@@ -679,7 +763,7 @@
             <div class="comp-progress-track"><div class="comp-progress-fill"></div></div>
           </div>
 
-          <!-- Pillar 4: Pembentukan Paper Asset (Animated Rising Coins + Document SVG) -->
+          <!-- Pillar 4: Pembentukan Paper Asset -->
           <div class="pb-card comp-card rounded-2xl p-6 reveal">
             <div class="comp-icon-wrap">
               <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
@@ -701,7 +785,7 @@
       </div>
     </section>
 
-    <!-- ==================== TENTANG WELLY LEO (BIODATA GAMBAR 1) ==================== -->
+    <!-- ==================== TENTANG WELLY LEO ==================== -->
     <section id="tentang" class="py-20 lg:py-28 bg-surface/60 border-y border-white/[0.06]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-12 items-start">
@@ -743,7 +827,7 @@
             </div>
           </div>
 
-          <!-- Right Animated Career Timeline Card (sesuai Gambar 2) -->
+          <!-- Right Animated Career Timeline Card -->
           <div class="lg:col-span-6 reveal">
             <div class="pb-card rounded-3xl p-6 sm:p-8 border-gold-500/20">
               <div class="flex items-center justify-between gap-3 pb-6 mb-6 border-b border-white/[0.07]">
@@ -813,20 +897,20 @@
     </section>
 
     <!-- ==================== 3 VIDEO MOTION EXPLAINER INTERAKTIF ==================== -->
-    <section id="video" class="py-20 lg:py-28">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mx-auto text-center mb-12 reveal">
+    <section id="video" class="py-16 sm:py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-12 reveal">
           <div class="eyebrow-pill mb-4">VIDEO MOTION EXPLAINER</div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ivory">
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-ivory">
             Pahami Strategi Keuangan &amp; Peluang Bisnis dalam 3 Presentasi Singkat
           </h2>
           <p class="text-sage mt-3.5 text-sm sm:text-base">
-            Tonton animasi visual interaktif berikut—dilengkapi simulasi alur, angka ilustrasi, dan iringan musik latar eksklusif.
+            Tonton animasi visual interaktif berikut—dirancang optimal dan nyaman dilihat baik di layar HP maupun PC.
           </p>
         </div>
 
         <!-- 3 Video Selector Tabs -->
-        <div class="grid md:grid-cols-3 gap-4 mb-7 reveal" role="tablist" aria-label="Pilih topik video">
+        <div class="grid md:grid-cols-3 gap-3.5 sm:gap-4 mb-6 sm:mb-7 reveal" role="tablist" aria-label="Pilih topik video">
           <button type="button" data-video-id="krk" class="video-tab-btn is-active text-left rounded-2xl p-4 sm:p-5">
             <div class="flex items-center justify-between mb-2">
               <span class="text-[11px] font-bold uppercase tracking-[0.15em] text-gold-400 font-mono-num">VIDEO 01</span>
@@ -855,27 +939,27 @@
           </button>
         </div>
 
-        <!-- Cinema Motion Stage -->
+        <!-- Cinema Motion Stage (Fit Screen HP & PC) -->
         <div class="reveal">
           <div id="videoStage" class="video-stage">
             <!-- Top Overlay Brand & Scene Counter -->
-            <div class="absolute top-3 inset-x-3 sm:inset-x-6 flex items-center justify-between gap-2 z-20 pointer-events-none">
-              <div class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-obsidian/80 border border-white/10 text-[10px] sm:text-[11px] text-gold-300 font-medium max-w-[70%] truncate">
+            <div class="video-top-bar">
+              <div class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-obsidian/85 border border-white/10 text-[10px] sm:text-[11px] text-gold-300 font-medium max-w-[70%] truncate">
                 <span id="videoLiveDot" class="w-2 h-2 rounded-full bg-em-400 shrink-0"></span>
                 <span id="videoBadgeLabel" class="truncate">VIDEO 01 &bull; PROTEKSI KREDIT REKENING KORAN</span>
               </div>
-              <div id="videoSceneCounter" class="shrink-0 px-2.5 py-1 rounded-full bg-obsidian/80 border border-white/10 text-[10px] sm:text-[11px] font-mono-num text-sage">
+              <div id="videoSceneCounter" class="shrink-0 px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/10 text-[10px] sm:text-[11px] font-mono-num text-sage">
                 Scene 1 / 4
               </div>
             </div>
 
-            <!-- Dynamic Motion Scenes rendered by assets/js/videos.js -->
+            <!-- Dynamic Motion Scenes -->
             <div id="videoSceneContainer"></div>
 
             <!-- Central Play Overlay (Audio & Animasi jalan saat klik Play, tanpa efek blur) -->
             <div id="videoPlayOverlay" class="video-play-overlay px-4 text-center" role="button" tabindex="0" aria-label="Putar Video dan Audio">
               <div class="video-play-circle">&#9654;</div>
-              <span id="videoOverlayLabel" class="px-4 py-1.5 rounded-full bg-obsidian/90 border border-gold-500/35 text-xs sm:text-sm font-bold text-gold-300 tracking-wide">
+              <span id="videoOverlayLabel" class="px-4 py-1.5 rounded-full bg-obsidian/90 border border-gold-500/35 text-xs sm:text-sm font-bold text-gold-300 tracking-wide shadow-lg">
                 Putar Video 01 &bull; Dengan Audio
               </span>
             </div>
@@ -883,33 +967,38 @@
             <!-- Bottom Cinema Control Bar -->
             <div class="video-controls-bar">
               <!-- Subtitle / Narration Caption -->
-              <p id="videoCaption" class="text-xs sm:text-sm text-ivory/95 text-center max-w-3xl mx-auto mb-3 leading-relaxed bg-obsidian/80 px-3 sm:px-3.5 py-1.5 rounded-lg border border-white/[0.06]"></p>
+              <p id="videoCaption" class="text-ivory/95 text-center max-w-3xl mx-auto mb-2.5 leading-relaxed bg-obsidian/85 px-3 sm:px-4 py-2 rounded-xl border border-white/[0.08]"></p>
 
               <!-- Progress Bar -->
-              <div id="videoProgressTrack" class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden cursor-pointer mb-3">
+              <div id="videoProgressTrack" class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden cursor-pointer mb-2.5">
                 <div id="videoProgressBar" class="h-full bg-gradient-to-r from-em-400 to-gold-400 transition-all duration-150" style="width: 0%"></div>
               </div>
 
               <!-- Controls Row -->
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <button id="videoPlayBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-gold-500 text-obsidian font-bold text-xs inline-flex items-center gap-1.5 hover:bg-gold-400 transition">
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                  <button id="videoPlayBtn" type="button" class="px-3 sm:px-3.5 py-1.5 rounded-lg bg-gold-500 text-obsidian font-bold text-xs inline-flex items-center gap-1.5 hover:bg-gold-400 transition">
                     <span id="videoPlayIcon">&#9654;</span>
                     <span id="videoPlayText">Putar</span>
                   </button>
-                  <button id="videoPrevBtn" type="button" aria-label="Scene sebelumnya" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-ivory text-xs transition">&larr;</button>
-                  <button id="videoNextBtn" type="button" aria-label="Scene berikutnya" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-ivory text-xs transition">&rarr;</button>
-                  <button id="videoVoiceBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-ivory/90 text-xs inline-flex items-center gap-1.5 transition" title="Nyalakan/Matikan audio video">
+                  <button id="videoPrevBtn" type="button" aria-label="Scene sebelumnya" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-ivory text-xs transition">&larr;</button>
+                  <button id="videoNextBtn" type="button" aria-label="Scene berikutnya" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-ivory text-xs transition">&rarr;</button>
+                  <button id="videoVoiceBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-ivory/90 text-xs inline-flex items-center gap-1.5 transition" title="Nyalakan/Matikan audio video">
                     <span id="videoVoiceIcon">&#128266;</span>
                     <span id="videoVoiceText" class="hidden sm:inline">Audio: On</span>
+                  </button>
+                  <button id="videoFullscreenBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-ivory/90 text-xs inline-flex items-center gap-1.5 transition" title="Layar Penuh (Fullscreen)">
+                    <span id="videoFullscreenIcon">&#x26F6;</span>
+                    <span id="videoFullscreenText" class="hidden sm:inline">Layar Penuh</span>
                   </button>
                 </div>
 
                 <!-- Scene Dots + Contextual CTA -->
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-3 ml-auto">
                   <div id="videoDots" class="flex items-center gap-1.5"></div>
-                  <a id="videoContextCta" href="#" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-gold-300 hover:text-gold-400 transition">
-                    <span>Diskusikan Topik Ini via WA</span>
+                  <a id="videoContextCta" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-gold-300 hover:text-gold-400 transition">
+                    <span class="hidden md:inline">Diskusikan Topik Ini via WA</span>
+                    <span class="md:hidden">Tanya WA</span>
                     <span>&rarr;</span>
                   </a>
                 </div>
@@ -920,7 +1009,7 @@
       </div>
     </section>
 
-    <!-- ==================== TEASER 6 KALKULATOR (LINK KE HALAMAN BARU) ==================== -->
+    <!-- ==================== TEASER 6 KALKULATOR ==================== -->
     <section id="kalkulator" class="py-20 lg:py-24 bg-surface/65 border-y border-white/[0.06]">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
         <div class="pb-card rounded-3xl p-8 sm:p-11 lg:p-12 border-gold-500/25 relative overflow-hidden">
@@ -1074,7 +1163,7 @@
 
         </div>
 
-        <!-- ==================== BIODATA CALON KANDIDAT PARTNER (ANIMATED FORM) ==================== -->
+        <!-- ==================== BIODATA CALON KANDIDAT PARTNER ==================== -->
         <div id="candidateFormWrap" class="mt-12 reveal">
           <div class="pb-card rounded-3xl p-6 sm:p-9 lg:p-10 border-em-400/30 relative overflow-hidden">
             <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 12% 15%, rgba(39, 179, 118, 0.14), transparent 52%), radial-gradient(circle at 88% 85%, rgba(212, 175, 106, 0.13), transparent 52%);"></div>
@@ -1136,7 +1225,7 @@
                   </div>
                   <input type="hidden" id="candJobStatus" value="Karyawan" />
 
-                  <!-- Smoothly Expanding Bidang Field (tampil untuk Karyawan & Wiraswasta) -->
+                  <!-- Smoothly Expanding Bidang Field -->
                   <div id="candFieldExpand" class="field-expand is-open">
                     <div class="field-expand-inner">
                       <label id="candFieldLabel" for="candField" class="block text-xs font-semibold text-gold-300 mb-1.5">
@@ -1502,18 +1591,18 @@
 
             if (container) {
               container.innerHTML = `
-                <div class="motion-scene scene-enter-smooth text-center px-2 sm:px-6">
-                  <span class="inline-block px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-[0.16em] uppercase bg-gold-500/15 border border-gold-500/35 text-gold-300 mb-3.5">
+                <div class="motion-scene scene-enter-smooth text-center px-1 sm:px-6">
+                  <span class="inline-block px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold tracking-[0.14em] uppercase bg-gold-500/15 border border-gold-500/35 text-gold-300 mb-2.5 sm:mb-3.5">
                     ${sc.tag}
                   </span>
-                  <h3 class="text-2xl sm:text-4xl font-extrabold text-ivory leading-snug max-w-3xl mx-auto">
+                  <h3 class="font-extrabold text-ivory leading-snug max-w-3xl mx-auto">
                     ${sc.title}
                   </h3>
-                  <div class="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto mt-6">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4 max-w-2xl mx-auto mt-3.5 sm:mt-6">
                     ${sc.cards.map((c) => `
-                      <div class="rounded-2xl bg-card/90 border border-white/10 p-4 sm:p-5 text-left">
-                        <div class="text-xs sm:text-sm uppercase tracking-wider text-sage">${c.label}</div>
-                        <div class="text-lg sm:text-2xl font-extrabold ${c.accent} mt-1.5">${c.value}</div>
+                      <div class="rounded-xl sm:rounded-2xl bg-card/90 border border-white/10 p-3 sm:p-5 text-left">
+                        <div class="text-[11px] sm:text-xs uppercase tracking-wider text-sage">${c.label}</div>
+                        <div class="text-base sm:text-2xl font-extrabold ${c.accent} mt-1">${c.value}</div>
                       </div>
                     `).join("")}
                   </div>
@@ -1524,7 +1613,7 @@
             if (dotsEl) {
               dotsEl.innerHTML = vid.scenes.map((_, idx) => `
                 <button type="button" data-dot="${idx}" aria-label="Scene ${idx + 1}"
-                  class="h-2 rounded-full transition-all ${idx === sceneIndex ? "w-6 bg-gold-400" : "w-2 bg-white/25 hover:bg-white/45"}"></button>
+                  class="h-2 rounded-full transition-all ${idx === sceneIndex ? "w-5 sm:w-6 bg-gold-400" : "w-2 bg-white/25 hover:bg-white/45"}"></button>
               `).join("");
               dotsEl.querySelectorAll("[data-dot]").forEach((btn) => {
                 btn.addEventListener("click", () => {
@@ -1638,10 +1727,12 @@
         })();
       }
 
-      // ==================== VIDEO 03 RESPONSIVE & NO-BLUR SAFE GUARD ====================
+      // ==================== VIDEO STAGE RESPONSIVE, FULLSCREEN & NO-BLUR SAFE GUARD ====================
       (function guardVideoStage() {
         const stage = document.getElementById("videoStage");
         const playOverlay = document.getElementById("videoPlayOverlay");
+        const fsBtn = document.getElementById("videoFullscreenBtn");
+        const fsText = document.getElementById("videoFullscreenText");
         if (!stage) return;
 
         // Pastikan overlay tidak pernah menerapkan blur saat video dijeda (pause)
@@ -1649,6 +1740,47 @@
           playOverlay.style.backdropFilter = "none";
           playOverlay.style.webkitBackdropFilter = "none";
           playOverlay.style.filter = "none";
+        }
+
+        // Dukungan tombol Layar Penuh (Fullscreen) yang bekerja di HP (iOS/Android) maupun PC
+        if (fsBtn) {
+          const updateFsLabel = () => {
+            const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement || stage.classList.contains("is-fullscreen-fallback"));
+            if (fsText) fsText.textContent = isFs ? "Keluar" : "Layar Penuh";
+          };
+
+          fsBtn.addEventListener("click", async () => {
+            const isNativeFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+            const isFallbackFs = stage.classList.contains("is-fullscreen-fallback");
+
+            if (isNativeFs) {
+              if (document.exitFullscreen) await document.exitFullscreen().catch(() => {});
+              else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            } else if (isFallbackFs) {
+              stage.classList.remove("is-fullscreen-fallback");
+              document.body.style.overflow = "";
+              updateFsLabel();
+            } else {
+              try {
+                if (stage.requestFullscreen) {
+                  await stage.requestFullscreen();
+                } else if (stage.webkitRequestFullscreen) {
+                  stage.webkitRequestFullscreen();
+                } else {
+                  stage.classList.add("is-fullscreen-fallback");
+                  document.body.style.overflow = "hidden";
+                  updateFsLabel();
+                }
+              } catch (_) {
+                stage.classList.add("is-fullscreen-fallback");
+                document.body.style.overflow = "hidden";
+                updateFsLabel();
+              }
+            }
+          });
+
+          document.addEventListener("fullscreenchange", updateFsLabel);
+          document.addEventListener("webkitfullscreenchange", updateFsLabel);
         }
       })();
 
@@ -1714,7 +1846,7 @@
         }
       }
 
-      // Candidate Bio Form (Pekerjaan: Karyawan / Wiraswasta -> Bidang?, Tidak Bekerja -> hide)
+      // Candidate Bio Form
       const jobGroup = document.getElementById("jobStatusGroup");
       const jobHidden = document.getElementById("candJobStatus");
       const fieldExpand = document.getElementById("candFieldExpand");
@@ -1811,7 +1943,7 @@
         });
       }
 
-      // ==================== VIDEO 03 ANTI-JAM & NO-BLUR PATCH ====================
+      // ==================== VIDEO ANTI-JAM & NO-BLUR PATCH ====================
       (function patchVideoPlayer() {
         const stage = document.getElementById("videoStage");
         const sceneContainer = document.getElementById("videoSceneContainer");
@@ -1821,7 +1953,6 @@
         const playOverlay = document.getElementById("videoPlayOverlay");
         if (!stage || !sceneContainer) return;
 
-        // Bersihkan typo "Binis" -> "Bisnis" & pastikan scene transisi mulus tanpa stuck/jam
         const sanitizeSceneContent = () => {
           [sceneContainer, badgeLabel, overlayLabel, captionEl].forEach((node) => {
             if (!node) return;
@@ -1830,7 +1961,6 @@
             }
           });
 
-          // Reset & trigger animasi GPU halus setiap pergantian scene agar tidak nge-jam
           const activeScene = sceneContainer.firstElementChild;
           if (activeScene && !activeScene.dataset.patched) {
             activeScene.dataset.patched = "1";
@@ -1842,13 +1972,11 @@
 
         sanitizeSceneContent();
 
-        // Pantau perubahan DOM pada scene container agar selalu mulus & bebas typo
         const sceneObserver = new MutationObserver(() => {
           sanitizeSceneContent();
         });
         sceneObserver.observe(sceneContainer, { childList: true, subtree: true });
 
-        // Pastikan saat video di-pause, layar tetap jernih 100% tanpa blur
         const stageObserver = new MutationObserver(() => {
           if (playOverlay) {
             playOverlay.style.backdropFilter = "none";
@@ -1858,7 +1986,6 @@
         });
         stageObserver.observe(stage, { attributes: true, attributeFilter: ["class"] });
 
-        // Recovery otomatis jika timer/animation frame Video 03 sempat tertahan saat pindah tab
         document.addEventListener("visibilitychange", () => {
           if (!document.hidden && window.WellyVideoPlayer) {
             const activeTab = document.querySelector(".video-tab-btn.is-active");
@@ -1869,7 +1996,7 @@
         });
       })();
 
-      // Scroll Reveal Observer (Safe Progressive Enhancement for Opera / file://)
+      // Scroll Reveal Observer
       const revealEls = document.querySelectorAll(".reveal");
       if ("IntersectionObserver" in window && revealEls.length) {
         document.documentElement.classList.add("js-reveal-ready");
@@ -1892,7 +2019,6 @@
             obs.observe(el);
           }
         });
-        // Failsafe: ensure nothing ever stays hidden even if observer skips
         window.addEventListener("scroll", () => {
           revealEls.forEach((el) => {
             if (!el.classList.contains("is-visible")) {
