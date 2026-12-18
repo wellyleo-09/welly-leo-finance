@@ -14,6 +14,229 @@
   <link rel="stylesheet" href="assets/css/tailwind.local.css" />
   <link rel="stylesheet" href="assets/css/styles.css" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1612'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23D4AF6A' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='26' fill='%23E5C884'%3EWL%3C/text%3E%3C/svg%3E" />
+
+  <!-- Self-Contained CSS untuk Toggle 1A/1B, Keterangan UPMK Pesangon & Tabel Referensi UU No. 27 Tahun 2026 -->
+  <style>
+    .is-hidden-section {
+      display: none !important;
+    }
+
+    /* Keterangan Dinamis Dasar UP & UPMK di bawah input Masa Kerja */
+    .upmk-live-note {
+      margin-top: 0.65rem;
+      padding: 0.85rem 1rem;
+      border-radius: 0.8rem;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.10), rgba(6, 13, 11, 0.88));
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      color: #F7F5EE;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .upmk-live-note .upmk-note-title {
+      font-weight: 700;
+      color: #E5C884;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .upmk-live-note .upmk-note-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin: 0.4rem 0;
+    }
+
+    .upmk-live-note .upmk-pill {
+      padding: 0.45rem 0.65rem;
+      border-radius: 0.55rem;
+      background: rgba(6, 13, 11, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .upmk-live-note .upmk-pill-label {
+      display: block;
+      font-size: 0.68rem;
+      color: #9FB2A9;
+    }
+
+    .upmk-live-note .upmk-pill-val {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #34D399;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .upmk-live-note .upmk-note-explain {
+      margin: 0.35rem 0 0 0;
+      font-size: 0.74rem;
+      color: #9FB2A9;
+    }
+
+    .upmk-live-note .upmk-note-explain strong {
+      color: #F7F5EE;
+    }
+
+    @media (max-width: 520px) {
+      .upmk-live-note .upmk-note-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Styling mandiri untuk Referensi UU No. 27 Tahun 2026 */
+    #pesangonUu2026Section {
+      margin-top: 2rem;
+      padding: 1.75rem;
+      border-radius: 1.25rem;
+      background: linear-gradient(155deg, rgba(16, 36, 30, 0.94), rgba(6, 13, 11, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      color: #F7F5EE;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    #pesangonUu2026Section * {
+      box-sizing: border-box;
+    }
+
+    .uu26-header-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #F7F5EE;
+      margin: 0 0 0.65rem 0;
+      line-height: 1.3;
+    }
+
+    .uu26-lead {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: #9FB2A9;
+      margin: 0 0 1.5rem 0;
+    }
+
+    .uu26-lead strong { color: #F7F5EE; font-weight: 700; }
+
+    .uu26-subtitle {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #E5C884;
+      margin: 0 0 0.75rem 0;
+      letter-spacing: 0.02em;
+    }
+
+    .uu26-subtitle-green {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #34D399;
+      margin: 0 0 0.75rem 0;
+      letter-spacing: 0.02em;
+    }
+
+    .uu26-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(6, 13, 11, 0.72);
+    }
+
+    .uu26-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 0.82rem;
+    }
+
+    .uu26-table-compact { min-width: 280px; }
+
+    .uu26-table thead tr {
+      background: rgba(16, 36, 30, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .uu26-table th {
+      text-align: left;
+      padding: 0.8rem 1rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .uu26-th-gold { color: #E5C884; }
+    .uu26-th-muted { color: #9FB2A9; }
+    .uu26-th-green { color: #34D399; }
+
+    .uu26-table tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.15s ease;
+    }
+
+    .uu26-table tbody tr:last-child { border-bottom: none; }
+    .uu26-table tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+
+    .uu26-table td {
+      padding: 0.75rem 1rem;
+      vertical-align: middle;
+      line-height: 1.45;
+    }
+
+    .uu26-td-main { color: #F7F5EE; font-weight: 600; }
+    .uu26-td-old { color: #9FB2A9; }
+    .uu26-td-new { color: #34D399; font-weight: 700; }
+
+    .uu26-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .uu26-card {
+      padding: 1.15rem 1.25rem;
+      border-radius: 0.9rem;
+      background: rgba(6, 13, 11, 0.78);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: #9FB2A9;
+    }
+
+    .uu26-card strong { color: #F7F5EE; }
+    .uu26-card-gold { border: 1px solid rgba(212, 175, 106, 0.35); }
+    .uu26-card-green { border: 1px solid rgba(52, 211, 153, 0.32); }
+    .uu26-card-red { border: 1px solid rgba(248, 113, 113, 0.35); }
+
+    .uu26-card-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .uu26-title-gold { color: #E5C884; }
+    .uu26-title-green { color: #34D399; }
+    .uu26-title-red { color: #F87171; }
+
+    .uu26-bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .uu26-cards-grid,
+      .uu26-bottom-grid { grid-template-columns: 1fr; }
+      #pesangonUu2026Section { padding: 1.2rem; }
+    }
+  </style>
 </head>
 <body class="bg-obsidian text-ivory min-h-screen flex flex-col">
 
@@ -60,7 +283,7 @@
         </p>
       </div>
 
-      <!-- 6 Animated Calculator Cards (sesuai Gambar 2 — klik langsung buka & scroll ke workspace) -->
+      <!-- 6 Animated Calculator Cards -->
       <div id="calcTabs" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto mb-14" role="tablist">
         <!-- Kalkulator 01: Rekening Koran -->
         <button type="button" data-calc-tab="krk" class="calc-card group cursor-pointer w-full">
@@ -213,8 +436,8 @@
       <!-- Calculator Active Workspace (2-Column: Inputs | Live Results & Visuals) -->
       <section id="calculatorWorkspace" class="scroll-mt-24 pt-2">
 
-      <!-- Sub-Tab Switcher khusus Kalkulator 01 (KRK): Modul 1A & Modul 1B -->
-      <div id="krkSubTabs" class="krk-subtabs">
+      <!-- Sub-Tab Switcher khusus Kalkulator 01 (KRK): Modul 1A & Modul 1B (TERSEMBUNYI di awal, hanya tampil saat klik KRK) -->
+      <div id="krkSubTabs" class="krk-subtabs is-hidden-section">
         <button type="button" data-krk-subtab="1a" class="krk-subtab-btn active">
           <span class="krk-subtab-badge">1A</span>
           <div>
@@ -250,7 +473,7 @@
           <!-- Dynamic Input Fields injected by calculators.js -->
           <div id="calcInputs" class="space-y-5"></div>
 
-          <!-- Action Buttons: HITUNG & RESET (Hasil hanya muncul setelah klik Hitung!) -->
+          <!-- Action Buttons: HITUNG & RESET -->
           <div class="mt-6 pt-5 border-t border-white/[0.07] space-y-3">
             <div id="calcDirtyNotice" class="hidden px-3.5 py-2 rounded-xl bg-gold-500/12 border border-gold-500/35 text-[11px] font-semibold text-gold-300">
               Data telah diubah &mdash; klik tombol <strong>HITUNG</strong> untuk memperbarui hasil &amp; tabel.
@@ -294,7 +517,7 @@
             <!-- Advisory Insight Box -->
             <div id="advisoryNote" class="rounded-2xl bg-gold-500/[0.08] border border-gold-500/25 p-4 text-xs sm:text-sm text-ivory/90 leading-relaxed mb-6"></div>
 
-            <!-- Export Buttons -> Redirect Smoothly to Konsultasi Langsung Klien -->
+            <!-- Export Buttons -->
             <div class="pt-4 border-t border-white/[0.07]">
               <p class="text-[11px] text-sage mb-3 flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
@@ -316,8 +539,140 @@
 
       </div>
 
-      <!-- Full Animated Financial Schedule Table Container (KRK / Angsuran / Deposito / Pensiun / Pendidikan / PPh 21) -->
+      <!-- Full Animated Financial Schedule Table Container -->
       <div id="calcTableContainer" class="mt-6"></div>
+
+      <!-- Referensi Perubahan Utama Pesangon UU No. 27 Tahun 2026 (Hanya tampil di Kalkulator 06: Pesangon PHK) -->
+      <section id="pesangonUu2026Section" class="is-hidden-section" aria-label="Perubahan Utama Pesangon di UU No. 27 Tahun 2026">
+        <h3 class="uu26-header-title">
+          <span>&#9878;&#65039;</span>
+          <span>Perubahan Utama Pesangon di UU No. 27 Tahun 2026 (Menggantikan PP 35/2021)</span>
+        </h3>
+        <p class="uu26-lead">
+          Berdasarkan <strong>UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan</strong> (berlaku 28 Oktober 2026), tabel dasar masa kerja <strong>Uang Pesangon (UP: 1&ndash;9 bulan upah)</strong> dan <strong>Uang Penghargaan Masa Kerja (UPMK: 2&ndash;10 bulan upah mulai 3 tahun)</strong> tetap berlaku, namun <strong>faktor pengali alasan PHK mengalami kenaikan signifikan</strong> karena penghapusan skema pengali 0,5&times; dan 0,75&times;.
+        </p>
+
+        <h4 class="uu26-subtitle">Perbandingan Faktor Pengali: PP 35/2021 vs UU No. 27 Tahun 2026 (Pasal 233&ndash;249)</h4>
+        <div class="uu26-table-wrap">
+          <table class="uu26-table">
+            <thead>
+              <tr>
+                <th class="uu26-th-gold">Alasan PHK</th>
+                <th class="uu26-th-muted">Aturan Lama (PP 35/2021)</th>
+                <th class="uu26-th-green">Aturan Baru (UU 27/2026)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="uu26-td-main">Memasuki Usia Pensiun (Pasal 247)</td>
+                <td class="uu26-td-old">1,75&times; UP + 1&times; UPMK</td>
+                <td class="uu26-td-new">2&times; UP + 1&times; UPMK</td>
+              </tr>
+              <tr>
+                <td class="uu26-td-main">Tutup karena Rugi / Pailit / Force Majeure (Pasal 237&ndash;240)</td>
+                <td class="uu26-td-old">0,5&times; UP + 1&times; UPMK</td>
+                <td class="uu26-td-new">1&times; UP + 1&times; UPMK</td>
+              </tr>
+              <tr>
+                <td class="uu26-td-main">Pelanggaran Setelah SP 1, 2, dan 3 (Pasal 244)</td>
+                <td class="uu26-td-old">0,5&times; UP + 1&times; UPMK</td>
+                <td class="uu26-td-new">1&times; UP + 1&times; UPMK</td>
+              </tr>
+              <tr>
+                <td class="uu26-td-main">Merger/Akuisisi: Pengusaha Menolak (Pasal 236)</td>
+                <td class="uu26-td-old">1&times; UP + 1&times; UPMK</td>
+                <td class="uu26-td-new">2&times; UP + 1&times; UPMK</td>
+              </tr>
+              <tr>
+                <td class="uu26-td-main">Perusahaan Tutup Permanen (Bukan Rugi)</td>
+                <td class="uu26-td-old">1&times; UP + 1&times; UPMK</td>
+                <td class="uu26-td-new">1&times; UP + 1,5&times; UPMK</td>
+              </tr>
+              <tr>
+                <td class="uu26-td-main">Sakit Berkepanjangan (&gt;12 Bulan)</td>
+                <td class="uu26-td-old">2&times; UP + 1&times; UPMK</td>
+                <td class="uu26-td-new">2&times; UP + 2&times; UPMK</td>
+              </tr>
+              <tr>
+                <td class="uu26-td-main">Pekerja Meninggal Dunia (Pasal 249)</td>
+                <td class="uu26-td-old">2&times; UP + 1&times; UPMK</td>
+                <td class="uu26-td-new">2&times; UP + 1&times; UPMK</td>
+              </tr>
+              <tr>
+                <td class="uu26-td-main">Resign / Mangkir 5 Hari Berturut-turut (Pasal 233)</td>
+                <td class="uu26-td-old">UPH + Uang Pisah</td>
+                <td class="uu26-td-new">UPH + Uang Pisah (min. 1 bln upah jika belum diatur)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="uu26-cards-grid">
+          <div class="uu26-card uu26-card-gold">
+            <div class="uu26-card-title uu26-title-gold"><span>&#128188;</span><span>Dana Cadangan Pesangon (Pasal 253)</span></div>
+            <p style="margin:0;">Pengusaha (selain usaha mikro &amp; kecil) kini <strong>wajib menyediakan Dana Cadangan Pesangon</strong> untuk menjamin hak PHK di luar usia pensiun atau pekerja tanpa program pensiun.</p>
+          </div>
+          <div class="uu26-card uu26-card-green">
+            <div class="uu26-card-title uu26-title-green"><span>&#9881;&#65039;</span><span>Integrasi Program Pensiun (Pasal 248)</span></div>
+            <p style="margin:0;">Iuran pensiun yang dibayar pengusaha tetap diperhitungkan sebagai bagian pesangon; jika nilainya di bawah hak menurut UU 27/2026, perusahaan wajib membayar selisihnya.</p>
+          </div>
+          <div class="uu26-card uu26-card-red">
+            <div class="uu26-card-title uu26-title-red"><span>&#128737;&#65039;</span><span>Jaminan Aset &amp; Sanksi (Pasal 295 &amp; 299)</span></div>
+            <p style="margin:0;">Hak pesangon pekerja menjadi utang yang dijamin dengan seluruh aset pemberi kerja, dan kesengajaan tidak membayar dapat dikenai sanksi pidana hingga 4 tahun.</p>
+          </div>
+        </div>
+
+        <div class="uu26-bottom-grid">
+          <div>
+            <h4 class="uu26-subtitle">Tabel Dasar Masa Kerja UP &amp; UPMK Rinci (UU 27/2026)</h4>
+            <div class="uu26-table-wrap">
+              <table class="uu26-table uu26-table-compact">
+                <thead>
+                  <tr>
+                    <th class="uu26-th-gold">Masa Kerja</th>
+                    <th class="uu26-th-gold">Pesangon (UP)</th>
+                    <th class="uu26-th-gold">UPMK</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="uu26-td-main">&lt; 1 tahun</td><td class="uu26-td-old">1 bln upah</td><td class="uu26-td-old">-</td></tr>
+                  <tr><td class="uu26-td-main">1 - &lt; 2 tahun</td><td class="uu26-td-old">2 bln upah</td><td class="uu26-td-old">-</td></tr>
+                  <tr><td class="uu26-td-main">2 - &lt; 3 tahun</td><td class="uu26-td-old">3 bln upah</td><td class="uu26-td-old">-</td></tr>
+                  <tr><td class="uu26-td-main">3 - &lt; 6 tahun</td><td class="uu26-td-old">4&ndash;6 bln upah</td><td class="uu26-td-new">2 bln upah</td></tr>
+                  <tr><td class="uu26-td-main">6 - &lt; 9 tahun</td><td class="uu26-td-old">7&ndash;9 bln upah</td><td class="uu26-td-new">3 bln upah</td></tr>
+                  <tr><td class="uu26-td-main">9 - &lt; 12 tahun</td><td class="uu26-td-old">9 bln upah (Max)</td><td class="uu26-td-new">4 bln upah</td></tr>
+                  <tr><td class="uu26-td-main">12 - &lt; 15 tahun</td><td class="uu26-td-old">9 bln upah (Max)</td><td class="uu26-td-new">5 bln upah</td></tr>
+                  <tr><td class="uu26-td-main">15 - &lt; 18 tahun</td><td class="uu26-td-old">9 bln upah (Max)</td><td class="uu26-td-new">6 bln upah (cth: 17 th)</td></tr>
+                  <tr><td class="uu26-td-main">18 - &lt; 21 tahun</td><td class="uu26-td-old">9 bln upah (Max)</td><td class="uu26-td-new">7 bln upah</td></tr>
+                  <tr><td class="uu26-td-main">21 - &lt; 24 tahun</td><td class="uu26-td-old">9 bln upah (Max)</td><td class="uu26-td-new">8 bln upah</td></tr>
+                  <tr><td class="uu26-td-main">24+ tahun</td><td class="uu26-td-old">9 bln upah (Max)</td><td class="uu26-td-new">10 bln upah (Max)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="uu26-subtitle-green">Tarif Pajak PPh 21 Final Pesangon (PP 68/2009 / PMK 16/2010)</h4>
+            <div class="uu26-table-wrap">
+              <table class="uu26-table uu26-table-compact">
+                <thead>
+                  <tr>
+                    <th class="uu26-th-green">Penghasilan Bruto</th>
+                    <th class="uu26-th-green">Tarif Pajak</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="uu26-td-main">s.d. Rp 50.000.000</td><td class="uu26-td-new">0% (Bebas)</td></tr>
+                  <tr><td class="uu26-td-main">&gt; Rp 50 jt s.d. Rp 100 jt</td><td class="uu26-td-old">5%</td></tr>
+                  <tr><td class="uu26-td-main">&gt; Rp 100 jt s.d. Rp 500 jt</td><td class="uu26-td-old">15%</td></tr>
+                  <tr><td class="uu26-td-main">&gt; Rp 500.000.000</td><td class="uu26-td-old">25%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
       </div><!-- /#standardCalcGrid -->
 
       <!-- ==================== MODUL 1B: KALKULATOR WORKING CAPITAL NEED & FINANCING ==================== -->
@@ -457,7 +812,7 @@
               </div>
             </div>
 
-            <!-- Formula Equation Card (Equation Format with Stacked Fractions) -->
+            <!-- Formula Equation Card -->
             <div class="wc-eq-card">
               <div class="flex items-center justify-between gap-3 mb-3.5">
                 <span class="text-[11px] font-mono-num font-bold uppercase tracking-[0.14em] text-em-400">FORMULA EQUATION ANALISA KREDIT PERBANKAN</span>
@@ -498,10 +853,10 @@
           <!-- RIGHT COLUMN: Alert Banner + WC Summary + Comparison + Advisory -->
           <div class="lg:col-span-7 space-y-5">
 
-            <!-- Dynamic Status Alert Banner (Overfinancing = Merah, WC Masuk = Hijau) -->
+            <!-- Dynamic Status Alert Banner -->
             <div id="wcStatusBanner"></div>
 
-            <!-- Kebutuhan Modal Kerja (Working Capital Need) Card -->
+            <!-- Kebutuhan Modal Kerja Card -->
             <div class="pb-card rounded-3xl p-6 sm:p-7 border-gold-500/20">
               <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-white/[0.07]">
                 <h3 class="text-lg sm:text-xl font-extrabold text-ivory">Kebutuhan Modal Kerja (Working Capital Need)</h3>
@@ -539,7 +894,7 @@
               </div>
             </div>
 
-            <!-- Struktur Komponen Pembiayaan: Direkomendasikan vs Aktual Data -->
+            <!-- Struktur Komponen Pembiayaan -->
             <div class="pb-card rounded-3xl p-6 sm:p-7">
               <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
                 <div>
@@ -551,10 +906,8 @@
                 </button>
               </div>
 
-              <!-- 2 Comparison Cards -->
               <div id="wcCompCards" class="grid sm:grid-cols-2 gap-4 mb-5"></div>
 
-              <!-- 5-Column Comparison Table (Direkomendasikan + Porsi Rek. % | Sesuai Data + Porsi Data %) -->
               <div class="wc-comp-table-wrap rounded-2xl bg-obsidian/70 border border-white/[0.07]">
                 <table class="wc-comp-table">
                   <thead>
@@ -571,7 +924,7 @@
               </div>
             </div>
 
-            <!-- Rekomendasi Struktur Kredit (Welly Leo Advisory) -->
+            <!-- Rekomendasi Struktur Kredit -->
             <div class="pb-card rounded-3xl p-6 sm:p-7 border-gold-500/20">
               <div class="flex items-center justify-between gap-2 mb-3">
                 <h3 class="text-base font-extrabold text-ivory">Rekomendasi Struktur Kredit</h3>
@@ -602,7 +955,6 @@
           <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 90% 15%, rgba(212, 175, 106, 0.14), transparent 50%), radial-gradient(circle at 10% 85%, rgba(39, 179, 118, 0.12), transparent 55%);"></div>
 
           <div class="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            <!-- Left Profile & Assurance -->
             <div class="lg:col-span-5 space-y-5">
               <div class="eyebrow-pill">KONSULTASI LANGSUNG KLIEN</div>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-ivory leading-tight">
@@ -612,7 +964,6 @@
                 Lengkapi <strong class="text-ivory">Nama, Usia, Bidang Usaha, dan Topik</strong> Anda di samping untuk mengunduh laporan <strong class="text-gold-300">PDF / Excel profesional</strong> lengkap dengan tabel proyeksi sekaligus terhubung langsung ke WhatsApp bisnis Welly Leo.
               </p>
 
-              <!-- Welly Leo Profile Card -->
               <div class="flex items-center gap-4 p-4 rounded-2xl bg-obsidian/80 border border-gold-500/25">
                 <img src="assets/img/welly-leo.jpg" alt="Welly Leo — Senior Financial Consultant" class="w-16 h-16 rounded-2xl object-cover object-top border-2 border-gold-400/60 shrink-0" />
                 <div>
@@ -638,7 +989,6 @@
               </ul>
             </div>
 
-            <!-- Right Interactive Client Consultation + PDF/Excel Request Form -->
             <form id="clientAskForm" class="lg:col-span-7 rounded-2xl bg-obsidian/80 border border-white/[0.08] p-5 sm:p-7 space-y-4">
               <div id="askRequestedFormatBadge" class="hidden px-3.5 py-2 rounded-xl bg-gold-500/12 border border-gold-500/35 text-xs font-semibold text-gold-300"></div>
 
@@ -685,7 +1035,6 @@
 
               <p id="askFormError" class="hidden text-xs text-red-400 font-medium"></p>
 
-              <!-- 2 Primary WA Request Buttons (Masuk ke WA Welly Leo dulu untuk semua kalkulator) -->
               <div class="grid sm:grid-cols-2 gap-3 pt-1">
                 <button type="button" id="submitConsultPdf" class="btn-gold py-3.5 px-5 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
@@ -701,7 +1050,6 @@
                 Atau Kirim Pertanyaan Saja ke WhatsApp Welly Leo &rarr;
               </button>
 
-              <!-- Panel Khusus Advisor (Welly Leo) — Tersembunyi untuk nasabah, hanya tampil di Mode Advisor (?advisor=1 atau PIN) -->
               <div id="advisorDownloadPanel" class="hidden pt-3 mt-2 border-t border-gold-500/30 flex flex-wrap items-center justify-between gap-2 text-xs text-gold-300 bg-gold-500/10 rounded-xl px-3.5 py-2.5">
                 <span class="font-bold">Mode Advisor (Welly Leo):</span>
                 <div class="flex items-center gap-2">
@@ -723,5 +1071,171 @@
   <script src="assets/js/config.js"></script>
   <script src="assets/js/exporter.js"></script>
   <script src="assets/js/calculators.js"></script>
+
+  <!-- Script Toggle 1A/1B, UU 27/2026 & Peningkatan UI Pesangon (tanpa mengubah rumus/separator calculators.js) -->
+  <script>
+    (function () {
+      const krkSubTabs = document.getElementById("krkSubTabs");
+      const pesangonSection = document.getElementById("pesangonUu2026Section");
+      const calcInputs = document.getElementById("calcInputs");
+      const tabs = document.querySelectorAll("[data-calc-tab]");
+      let currentTabId = null;
+
+      function getUpUpmkBreakdown(years) {
+        const mk = Math.max(0, Number(years) || 0);
+
+        let up = 9;
+        let upRange = "≥ 8 tahun (maksimal)";
+        if (mk < 1) { up = 1; upRange = "< 1 tahun"; }
+        else if (mk < 2) { up = 2; upRange = "1 – < 2 tahun"; }
+        else if (mk < 3) { up = 3; upRange = "2 – < 3 tahun"; }
+        else if (mk < 4) { up = 4; upRange = "3 – < 4 tahun"; }
+        else if (mk < 5) { up = 5; upRange = "4 – < 5 tahun"; }
+        else if (mk < 6) { up = 6; upRange = "5 – < 6 tahun"; }
+        else if (mk < 7) { up = 7; upRange = "6 – < 7 tahun"; }
+        else if (mk < 8) { up = 8; upRange = "7 – < 8 tahun"; }
+
+        let upmk = 0;
+        let upmkRange = "< 3 tahun (belum berhak)";
+        if (mk >= 24) { upmk = 10; upmkRange = "≥ 24 tahun (maksimal)"; }
+        else if (mk >= 21) { upmk = 8; upmkRange = "21 – < 24 tahun"; }
+        else if (mk >= 18) { upmk = 7; upmkRange = "18 – < 21 tahun"; }
+        else if (mk >= 15) { upmk = 6; upmkRange = "15 – < 18 tahun"; }
+        else if (mk >= 12) { upmk = 5; upmkRange = "12 – < 15 tahun"; }
+        else if (mk >= 9) { upmk = 4; upmkRange = "9 – < 12 tahun"; }
+        else if (mk >= 6) { upmk = 3; upmkRange = "6 – < 9 tahun"; }
+        else if (mk >= 3) { upmk = 2; upmkRange = "3 – < 6 tahun"; }
+
+        return { up, upRange, upmk, upmkRange, mk };
+      }
+
+      function enhancePesangonInputs() {
+        if (currentTabId !== "pesangon" || !calcInputs) return;
+
+        // 1. Sembunyikan slot "Jumlah Karyawan" secara visual & set default 1 orang agar rumus calculators.js tetap aman
+        const labels = calcInputs.querySelectorAll("label");
+        let masaKerjaInput = null;
+        let masaKerjaWrapper = null;
+
+        labels.forEach(function (lbl) {
+          const text = (lbl.textContent || "").toLowerCase();
+          if (text.includes("jumlah karyawan")) {
+            const fieldWrap = lbl.parentElement;
+            if (fieldWrap) {
+              fieldWrap.style.display = "none";
+              const inp = fieldWrap.querySelector("input");
+              if (inp && (inp.value === "" || inp.value === "0")) {
+                inp.value = "0";
+              }
+              // Buat kolom sebelahnya (Masa Kerja) mengambil lebar penuh grid
+              const parentGrid = fieldWrap.parentElement;
+              if (parentGrid && parentGrid.classList.contains("grid")) {
+                parentGrid.style.gridTemplateColumns = "1fr";
+              }
+            }
+          }
+          if (text.includes("masa kerja")) {
+            masaKerjaWrapper = lbl.parentElement;
+            if (masaKerjaWrapper) {
+              masaKerjaInput = masaKerjaWrapper.querySelector("input");
+            }
+          }
+        });
+
+        // 2. Tambahkan kotak keterangan dinamis UP & UPMK tepat di bawah input Masa Kerja
+        if (masaKerjaWrapper && masaKerjaInput) {
+          let noteBox = document.getElementById("upmkLiveNoteBox");
+          if (!noteBox) {
+            noteBox = document.createElement("div");
+            noteBox.id = "upmkLiveNoteBox";
+            noteBox.className = "upmk-live-note";
+            masaKerjaWrapper.appendChild(noteBox);
+          }
+
+          function renderUpmkNote() {
+            const raw = String(masaKerjaInput.value || "0").replace(/[^0-9.,]/g, "").replace(",", ".");
+            const val = parseFloat(raw) || 0;
+            const info = getUpUpmkBreakdown(val);
+
+            noteBox.innerHTML =
+              '<div class="upmk-note-title"><span>&#128202;</span><span>Dasar Tabel Masa Kerja (' + info.mk + ' Tahun)</span></div>' +
+              '<div class="upmk-note-grid">' +
+                '<div class="upmk-pill">' +
+                  '<span class="upmk-pill-label">Uang Pesangon (UP)</span>' +
+                  '<span class="upmk-pill-val">' + info.up + '&times; upah</span>' +
+                '</div>' +
+                '<div class="upmk-pill">' +
+                  '<span class="upmk-pill-label">Uang Penghargaan (UPMK)</span>' +
+                  '<span class="upmk-pill-val">' + info.upmk + '&times; upah</span>' +
+                '</div>' +
+              '</div>' +
+              '<p class="upmk-note-explain">' +
+                'UP dasar <strong>' + info.upRange + '</strong>. ' +
+                'UPMK dasar <strong>' + info.upmkRange + '</strong> ' +
+                '(setiap kenaikan 3 tahun masa kerja mulai tahun ke-3 menambah +1&times; upah, dan melompat ke 10&times; upah pada masa kerja &ge; 24 tahun).' +
+              '</p>';
+          }
+
+          if (!masaKerjaInput.dataset.upmkBound) {
+            masaKerjaInput.dataset.upmkBound = "1";
+            masaKerjaInput.addEventListener("input", renderUpmkNote);
+            masaKerjaInput.addEventListener("change", renderUpmkNote);
+          }
+          renderUpmkNote();
+        }
+      }
+
+      function applyVisibility(tabId) {
+        currentTabId = tabId;
+        if (krkSubTabs) {
+          krkSubTabs.classList.toggle("is-hidden-section", tabId !== "krk");
+        }
+        if (pesangonSection) {
+          pesangonSection.classList.toggle("is-hidden-section", tabId !== "pesangon");
+        }
+        if (tabId === "pesangon") {
+          setTimeout(enhancePesangonInputs, 30);
+          setTimeout(enhancePesangonInputs, 180);
+        }
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyVisibility(btn.getAttribute("data-calc-tab"));
+        });
+      });
+
+      const tabObserver = new MutationObserver(function () {
+        let activeId = null;
+        tabs.forEach(function (btn) {
+          if (
+            btn.classList.contains("active") ||
+            btn.classList.contains("is-active") ||
+            btn.getAttribute("aria-selected") === "true"
+          ) {
+            activeId = btn.getAttribute("data-calc-tab");
+          }
+        });
+        if (activeId) applyVisibility(activeId);
+      });
+
+      tabs.forEach(function (btn) {
+        tabObserver.observe(btn, { attributes: true, attributeFilter: ["class", "aria-selected"] });
+      });
+
+      // Pantau jika calculators.js me-render ulang form input (misalnya setelah klik Reset)
+      if (calcInputs) {
+        const inputsObserver = new MutationObserver(function () {
+          if (currentTabId === "pesangon") {
+            enhancePesangonInputs();
+          }
+        });
+        inputsObserver.observe(calcInputs, { childList: true });
+      }
+
+      // Default saat halaman pertama kali dibuka: 1A/1B dan UU 27/2026 disembunyikan
+      applyVisibility(null);
+    })();
+  </script>
 </body>
 </html>
