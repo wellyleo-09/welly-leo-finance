@@ -87,16 +87,23 @@
       const trs = table.rows
         .map((row, ri) => {
           const st = table.rowStatuses && table.rowStatuses[ri];
-          const rowClass = st === "over" ? ' class="row-over"' : st === "safe" ? ' class="row-safe"' : "";
+          const rowClass =
+            st === "over" ? ' class="row-over"' :
+            st === "safe" ? ' class="row-safe"' :
+            st === "premi" ? ' class="row-premi"' :
+            st === "cost" ? ' class="row-cost"' :
+            st === "net" ? ' class="row-net"' : "";
           return `<tr${rowClass}>${row.map((cell, ci) => `<td class="${ci === 0 ? "c-left c-bold" : "c-right c-num"}">${escHtml(cell)}</td>`).join("")}</tr>`;
         })
         .join("");
       tableHtml = `
-        <div class="section-title">${escHtml(table.title || "Rincian Tabel Proyeksi")}</div>
-        <table>
-          <thead><tr>${ths}</tr></thead>
-          <tbody>${trs}</tbody>
-        </table>`;
+        <div class="${payload.tableOnNewPage ? "table-section-break" : "table-section-wrap"}">
+          <div class="section-title">${escHtml(table.title || "Rincian Tabel Proyeksi")}</div>
+          <table>
+            <thead><tr>${ths}</tr></thead>
+            <tbody>${trs}</tbody>
+          </table>
+        </div>`;
     }
 
     const html = `<!DOCTYPE html>
@@ -105,7 +112,24 @@
   <meta charset="UTF-8" />
   <title>Laporan ${escHtml(calcTitle)} — Welly Leo</title>
   <style>
-    @page { size: A4; margin: 14mm; }
+    @page { size: A4; margin: 0; }
+    .table-section-break { page-break-before: always; break-before: page; padding-top: 4px; }
+    tr.row-premi td { background: #fef08a !important; color: #713f12 !important; font-weight: 700 !important; }
+    tr.row-cost td { color: #b91c1c !important; }
+    tr.row-net td { background: #d1fae5 !important; color: #065f46 !important; font-weight: 700 !important; }
+    @media print {
+      body { padding: 8mm 11mm !important; font-size: 11px !important; line-height: 1.35 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sheet { box-shadow: none !important; border-radius: 0 !important; }
+      .header { padding: 14px 20px !important; }
+      .content { padding: 14px 20px 14px !important; }
+      .client-box, .hero-box, .advice-box { padding: 10px 14px !important; margin-bottom: 10px !important; }
+      .metrics-grid { gap: 8px !important; margin-bottom: 10px !important; }
+      .metric-card { padding: 8px 12px !important; }
+      .section-title { margin: 10px 0 6px !important; }
+      table th, table td { padding: 5px 8px !important; font-size: 10.5px !important; }
+      .footer { padding: 8px 20px !important; font-size: 10px !important; }
+      .table-section-break { page-break-before: always; break-before: page; padding-top: 10mm !important; }
+    }
     * { box-sizing: border-box; }
     body {
       font-family: "Segoe UI", Arial, Helvetica, sans-serif;
@@ -719,13 +743,13 @@ ${rowsXml.join("\n")}
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
    <PageSetup>
-    <Layout x:Orientation="Landscape"/>
-    <PageMargins x:Bottom="0.5" x:Left="0.4" x:Right="0.4" x:Top="0.5"/>
+    <Layout x:Orientation="Portrait"/>
+    <PageMargins x:Bottom="0.4" x:Left="0.35" x:Right="0.35" x:Top="0.4"/>
    </PageSetup>
    <FitToPage/>
    <Print>
     <FitWidth>1</FitWidth>
-    <FitHeight>0</FitHeight>
+    <FitHeight>1</FitHeight>
    </Print>
    <DoNotDisplayGridlines/>
   </WorksheetOptions>
@@ -1010,7 +1034,7 @@ ${rowsXml.join("\n")}
   <sheetData>${sheetRows.join("")}</sheetData>
   ${mergesXml}
   <pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.2" footer="0.2"/>
-  <pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/>
+  <pageSetup orientation="portrait" fitToWidth="1" fitToHeight="1"/>
 </worksheet>`;
 
     const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>

@@ -1376,6 +1376,14 @@
       if (!lastWcReport) computeWorkingCapital();
       return Object.assign({ client }, lastWcReport);
     }
+    if (activeId === "pesangon" && activePesangonSubTab === "6b") {
+      if (activeTpMode === "pph21") {
+        if (!lastP21Report) computePPh21();
+        return Object.assign({ client }, lastP21Report);
+      }
+      if (!lastTpReport) computeTaxPlan();
+      return Object.assign({ client }, lastTpReport);
+    }
     // Pastikan hasil sudah dihitung sebelum membuat file PDF / Excel
     if (!lastComputed) {
       triggerCalculate();
@@ -1403,11 +1411,13 @@
 
   function buildAdvisorAutoFillUrl(client) {
     try {
+      const isWc1b = activeId === "krk" && activeKrkSubTab === "1b";
+      const isPes6b = activeId === "pesangon" && activePesangonSubTab === "6b";
       const payloadObj = {
         id: activeId,
-        sub: activeId === "krk" ? activeKrkSubTab : "1a",
+        sub: isWc1b ? "1b" : isPes6b ? "6b" : activeId === "krk" ? activeKrkSubTab : "1a",
         c: { n: client.name, a: client.age, b: client.business, t: client.topic },
-        d: activeId === "krk" && activeKrkSubTab === "1b" ? wcState : stateMap[activeId],
+        d: isWc1b ? wcState : isPes6b ? Object.assign({ tpMode: activeTpMode }, tpState, p21State) : stateMap[activeId],
       };
       const jsonStr = JSON.stringify(payloadObj);
       const b64 = btoa(unescape(encodeURIComponent(jsonStr)))
@@ -1426,9 +1436,11 @@
 
   function openClientWhatsApp(client, formatLabel) {
     const isWc1b = activeId === "krk" && activeKrkSubTab === "1b" && lastWcReport;
+    const isPes6b = activeId === "pesangon" && activePesangonSubTab === "6b";
+    const tpRep = isPes6b ? (activeTpMode === "pph21" ? lastP21Report : lastTpReport) : null;
     const cfg = CALCULATORS[activeId];
-    const calcTitle = isWc1b ? lastWcReport.calcTitle : cfg.title;
-    const summaryLines = isWc1b ? lastWcReport.summaryLines : (lastComputed ? lastComputed.summaryLines : null);
+    const calcTitle = isWc1b ? lastWcReport.calcTitle : tpRep ? tpRep.calcTitle : cfg.title;
+    const summaryLines = isWc1b ? lastWcReport.summaryLines : tpRep ? tpRep.summaryLines : (lastComputed ? lastComputed.summaryLines : null);
 
     const lines = [
       `Halo Pak Welly, saya *${client.name}* (Usia ${client.age} tahun).`,
@@ -1591,11 +1603,17 @@
   function syncKrkSubTabs() {
     if (!krkSubTabsEl || !standardCalcGridEl || !wcNeedWorkspaceEl) return;
     const isKrk = activeId === "krk";
+    const isPes = activeId === "pesangon";
     krkSubTabsEl.classList.toggle("hidden", !isKrk);
+    if (pesangonSubTabsEl) {
+      pesangonSubTabsEl.classList.toggle("hidden", !isPes);
+      pesangonSubTabsEl.classList.toggle("is-hidden-section", !isPes);
+    }
 
     if (isKrk && activeKrkSubTab === "1b") {
       standardCalcGridEl.classList.add("hidden");
       wcNeedWorkspaceEl.classList.remove("hidden");
+      if (taxPlanWorkspaceEl) taxPlanWorkspaceEl.classList.add("hidden");
       const askActiveNameEl = document.getElementById("askActiveCalcName");
       if (askActiveNameEl) askActiveNameEl.textContent = "Kalkulator Kebutuhan Modal Kerja (Working Capital Need)";
       if (wcHasCalculated) {
@@ -1603,13 +1621,34 @@
       } else {
         showWcStandbyState();
       }
+    } else if (isPes && activePesangonSubTab === "6b") {
+      standardCalcGridEl.classList.add("hidden");
+      wcNeedWorkspaceEl.classList.add("hidden");
+      if (taxPlanWorkspaceEl) taxPlanWorkspaceEl.classList.remove("hidden");
+      const pesUuEl = document.getElementById("pesangonUu2026Section");
+      if (pesUuEl) pesUuEl.classList.add("is-hidden-section");
+      const askActiveNameEl = document.getElementById("askActiveCalcName");
+      if (askActiveNameEl) {
+        askActiveNameEl.textContent = activeTpMode === "pph21"
+          ? "Kalkulator Tax Planning — Simulasi PPh 21 Karyawan"
+          : "Kalkulator Tax Planning — Tax Efficiency (PPh Badan)";
+      }
     } else {
       standardCalcGridEl.classList.remove("hidden");
       wcNeedWorkspaceEl.classList.add("hidden");
+      if (taxPlanWorkspaceEl) taxPlanWorkspaceEl.classList.add("hidden");
+      const pesUuEl = document.getElementById("pesangonUu2026Section");
+      if (pesUuEl) pesUuEl.classList.toggle("is-hidden-section", !isPes);
       const askActiveNameEl = document.getElementById("askActiveCalcName");
       if (askActiveNameEl && CALCULATORS[activeId]) {
         askActiveNameEl.textContent = CALCULATORS[activeId].title;
       }
+    }
+
+    if (pesangonSubTabsEl) {
+      pesangonSubTabsEl.querySelectorAll("[data-pesangon-subtab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-pesangon-subtab") === activePesangonSubTab);
+      });
     }
 
     krkSubTabsEl.querySelectorAll("[data-krk-subtab]").forEach((btn) => {
@@ -2077,6 +2116,471 @@
   syncWcInputsFromState();
   showWcStandbyState();
 
+  // ==================== MODUL 6B: KALKULATOR TAX PLANNING (PPH BADAN & PPH 21) ====================
+  let activePesangonSubTab = "6a";
+  let activeTpMode = "badan";
+  let lastTpReport = null;
+  let lastP21Report = null;
+
+  const pesangonSubTabsEl = document.getElementById("pesangonSubTabs");
+  const taxPlanWorkspaceEl = document.getElementById("taxPlanWorkspace");
+  const tpBadanSectionEl = document.getElementById("tpBadanSection");
+  const tpPph21SectionEl = document.getElementById("tpPph21Section");
+  const tpModeBadanBtn = document.getElementById("tpModeBadanBtn");
+  const tpModePph21Btn = document.getElementById("tpModePph21Btn");
+
+  const TAX_OMZET_BATAS_FASILITAS = 4800000000;
+  const TAX_OMZET_BATAS_FLAT = 50000000000;
+  const PTKP_MAP = {
+    "TK/0": 54000000, "TK/1": 58500000, "TK/2": 63000000, "TK/3": 67500000,
+    "K/0": 58500000, "K/1": 63000000, "K/2": 67500000, "K/3": 72000000,
+  };
+
+  function getDefaultTpState() {
+    return {
+      companyName: "", reportYear: "", omzetMonthly: 0, hppPercent: 0,
+      sgaEmpCount: 0, sgaEmpSalary: 0, sgaOtherOps: 0,
+      otherIncome: 0, otherExpense: 0,
+      allocEmpCount: 0, allocEmpPremi: 0, allocMgrCount: 0, allocMgrPremi: 0,
+      useLoan: false, loanPlafond: 0, loanIR: 0, loanUsage: 0,
+    };
+  }
+  function getDefaultP21State() {
+    return {
+      p21EmpName: "", p21EmpAge: 0, p21PtkpStatus: "K/2",
+      p21GajiPokok: 0, p21Thr: 0, p21Premi: 0,
+    };
+  }
+
+  let tpState = getDefaultTpState();
+  let p21State = getDefaultP21State();
+
+  function tpParseNum(v) {
+    const cleaned = String(v || "").replace(/[^0-9]/g, "");
+    return cleaned ? parseInt(cleaned, 10) : 0;
+  }
+  function tpParsePct(v) {
+    const cleaned = String(v || "").replace(/,/g, ".").replace(/[^0-9.]/g, "");
+    const n = parseFloat(cleaned);
+    return isNaN(n) ? 0 : n;
+  }
+  function tpFmtNum(n) {
+    if (!n || n === 0) return "";
+    return Math.round(n).toLocaleString("id-ID");
+  }
+  function tpFmtRp(n, isNeg) {
+    const absVal = Math.round(Math.abs(Number(n) || 0));
+    const str = "Rp " + absVal.toLocaleString("id-ID");
+    if (absVal === 0) return "Rp 0";
+    if (isNeg || n < 0) return "(" + str + ")";
+    return str;
+  }
+  function tpFmtPct(n) {
+    return (Number(n) || 0).toFixed(2).replace(".", ",") + "%";
+  }
+
+  function getTaxTier31E(omzetAnnual) {
+    if (omzetAnnual <= TAX_OMZET_BATAS_FASILITAS) {
+      return { label: "11%", note: "Omzet <= Rp 4,8 M: tarif efektif 11% (Pasal 31E)." };
+    }
+    if (omzetAnnual <= TAX_OMZET_BATAS_FLAT) {
+      const pct = (TAX_OMZET_BATAS_FASILITAS / omzetAnnual) * 100;
+      return { label: "11% & 22% proporsional", note: `Omzet > Rp 4,8 M s.d. Rp 50 M: ${pct.toFixed(2)}% laba kena tarif 11%, sisanya 22% (Pasal 31E).` };
+    }
+    return { label: "22%", note: "Omzet > Rp 50 M: tarif flat 22% (Pasal 31E)." };
+  }
+
+  function calcPPhBadan31E(labaSebelumPajak, omzetAnnual) {
+    if (!(labaSebelumPajak > 0)) return 0;
+    if (omzetAnnual <= TAX_OMZET_BATAS_FASILITAS) return labaSebelumPajak * 0.11;
+    if (omzetAnnual <= TAX_OMZET_BATAS_FLAT) {
+      const labaFasilitas = labaSebelumPajak * (TAX_OMZET_BATAS_FASILITAS / omzetAnnual);
+      return labaFasilitas * 0.11 + (labaSebelumPajak - labaFasilitas) * 0.22;
+    }
+    return labaSebelumPajak * 0.22;
+  }
+
+  function calcProgPPh21(pkp) {
+    if (pkp <= 0) return { t1: 0, t2: 0, t3: 0, t4: 0, t5: 0, total: 0 };
+    const l1 = Math.min(pkp, 60000000);
+    const l2 = Math.min(Math.max(pkp - 60000000, 0), 190000000);
+    const l3 = Math.min(Math.max(pkp - 250000000, 0), 250000000);
+    const l4 = Math.min(Math.max(pkp - 500000000, 0), 4500000000);
+    const l5 = Math.max(pkp - 5000000000, 0);
+    const t1 = l1 * 0.05, t2 = l2 * 0.15, t3 = l3 * 0.25, t4 = l4 * 0.30, t5 = l5 * 0.35;
+    return { t1, t2, t3, t4, t5, total: t1 + t2 + t3 + t4 + t5 };
+  }
+
+  function setTpMode(mode) {
+    activeTpMode = mode === "pph21" ? "pph21" : "badan";
+    if (tpBadanSectionEl) tpBadanSectionEl.classList.toggle("hidden", activeTpMode !== "badan");
+    if (tpPph21SectionEl) tpPph21SectionEl.classList.toggle("hidden", activeTpMode !== "pph21");
+    if (tpModeBadanBtn && tpModePph21Btn) {
+      const activeCls = "tp-shimmer-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-gold-500/20 text-gold-300 border border-gold-500/50 text-center";
+      const idleCls = "tp-shimmer-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-obsidian/60 text-sage border border-white/15 hover:text-ivory hover:border-gold-500/40 text-center";
+      tpModeBadanBtn.className = activeTpMode === "badan" ? activeCls : idleCls;
+      tpModePph21Btn.className = activeTpMode === "pph21" ? activeCls : idleCls;
+    }
+    if (activeId === "pesangon" && activePesangonSubTab === "6b") {
+      const askActiveNameEl = document.getElementById("askActiveCalcName");
+      if (askActiveNameEl) {
+        askActiveNameEl.textContent = activeTpMode === "pph21"
+          ? "Kalkulator Tax Planning — Simulasi PPh 21 Karyawan"
+          : "Kalkulator Tax Planning — Tax Efficiency (PPh Badan)";
+      }
+    }
+  }
+
+  function syncTpInputsFromState() {
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    setVal("tpCompanyName", tpState.companyName || "");
+    setVal("tpReportYear", tpState.reportYear || "");
+    setVal("tpOmzetMonthly", tpFmtNum(tpState.omzetMonthly));
+    setVal("tpHppPercent", tpState.hppPercent ? String(tpState.hppPercent).replace(".", ",") : "");
+    setVal("tpSgaEmpCount", tpFmtNum(tpState.sgaEmpCount));
+    setVal("tpSgaEmpSalary", tpFmtNum(tpState.sgaEmpSalary));
+    setVal("tpSgaOtherOps", tpFmtNum(tpState.sgaOtherOps));
+    setVal("tpOtherIncome", tpFmtNum(tpState.otherIncome));
+    setVal("tpOtherExpense", tpFmtNum(tpState.otherExpense));
+    setVal("tpAllocEmpCount", tpFmtNum(tpState.allocEmpCount));
+    setVal("tpAllocEmpPremi", tpFmtNum(tpState.allocEmpPremi));
+    setVal("tpAllocMgrCount", tpFmtNum(tpState.allocMgrCount));
+    setVal("tpAllocMgrPremi", tpFmtNum(tpState.allocMgrPremi));
+    const useLoanEl = document.getElementById("tpUseLoan");
+    if (useLoanEl) useLoanEl.checked = !!tpState.useLoan;
+    const loanFieldsEl = document.getElementById("tpLoanFields");
+    if (loanFieldsEl) loanFieldsEl.classList.toggle("hidden", !tpState.useLoan);
+    setVal("tpLoanPlafond", tpFmtNum(tpState.loanPlafond));
+    setVal("tpLoanIR", tpState.loanIR ? String(tpState.loanIR).replace(".", ",") : "");
+    setVal("tpLoanUsage", tpState.loanUsage ? String(tpState.loanUsage).replace(".", ",") : "");
+
+    // PPh 21
+    setVal("p21EmpName", p21State.p21EmpName || "");
+    setVal("p21EmpAge", tpFmtNum(p21State.p21EmpAge));
+    setVal("p21PtkpStatus", p21State.p21PtkpStatus || "K/2");
+    setVal("p21GajiPokok", tpFmtNum(p21State.p21GajiPokok));
+    setVal("p21Thr", tpFmtNum(p21State.p21Thr));
+    setVal("p21Premi", tpFmtNum(p21State.p21Premi));
+
+    updateTpInlineHints();
+  }
+
+  function updateTpInlineHints() {
+    const omzAnn = (tpState.omzetMonthly || 0) * 12;
+    const hppNom = omzAnn * ((tpState.hppPercent || 0) / 100);
+    const totalSga = (tpState.sgaEmpCount || 0) * (tpState.sgaEmpSalary || 0) * 12 + (tpState.sgaOtherOps || 0);
+    const totalPremi = (tpState.allocEmpCount || 0) * (tpState.allocEmpPremi || 0) + (tpState.allocMgrCount || 0) * (tpState.allocMgrPremi || 0);
+    const sgaPct = omzAnn > 0 ? (totalSga / omzAnn) * 100 : 0;
+    const premiPct = omzAnn > 0 ? (totalPremi / omzAnn) * 100 : 0;
+    const omzEl = document.getElementById("tpOmzetAnnualHint");
+    const hppEl = document.getElementById("tpHppNominalHint");
+    const sgaTotEl = document.getElementById("tpSgaTotalHint");
+    const sgaPctEl = document.getElementById("tpSgaPctHint");
+    const premiPctEl = document.getElementById("tpPremiPctHint");
+    const loanIntEl = document.getElementById("tpLoanInterestHint");
+    const loanInt = tpState.useLoan ? (tpState.loanPlafond || 0) * ((tpState.loanIR || 0) / 100) * ((tpState.loanUsage || 0) / 100) : 0;
+    if (omzEl) omzEl.textContent = omzAnn > 0 ? tpFmtRp(omzAnn) : "-";
+    if (hppEl) hppEl.textContent = hppNom > 0 ? tpFmtRp(hppNom) : "-";
+    if (sgaTotEl) sgaTotEl.textContent = totalSga > 0 ? tpFmtRp(totalSga) : "-";
+    if (sgaPctEl) sgaPctEl.textContent = omzAnn > 0 && totalSga > 0 ? tpFmtPct(sgaPct) : "-";
+    if (premiPctEl) premiPctEl.textContent = omzAnn > 0 && totalPremi > 0 ? `${tpFmtPct(premiPct)} dari Sales` : "- % Sales";
+    if (loanIntEl) loanIntEl.textContent = loanInt > 0 ? tpFmtRp(loanInt) : "-";
+  }
+
+  function showTpStandbyState() {
+    lastTpReport = null;
+    const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+    setTxt("tpResultCompany", "Ringkasan Efisiensi PPh Badan");
+    setTxt("tpTaxTierBadge", "Tarif Pasal 31E: -");
+    setTxt("tpCardSaving", "-");
+    setTxt("tpCardSavingPct", "Efisiensi: -");
+    setTxt("tpCardPremi", "-");
+    setTxt("tpCardPremiMo", "Per bulan: - • % Sales: -");
+    setTxt("tpCardNpm", "-");
+    setTxt("tpCardTaxRateNote", "Sebelum → Sesudah");
+    const tbody = document.getElementById("tpPlTableBody");
+    if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="text-center text-sage py-6">Isi data keuangan di sebelah kiri lalu klik <strong>HITUNG TAX PLANNING</strong>.</td></tr>';
+    const adv = document.getElementById("tpAdvisoryBody");
+    if (adv) adv.innerHTML = '<p>Lengkapi data keuangan perusahaan dan alokasi premi dana pesangon, lalu tekan <strong class="text-ivory">HITUNG TAX PLANNING</strong> untuk melihat estimasi penghematan PPh Badan sesuai Pasal 31E UU PPh.</p>';
+  }
+
+  function showP21StandbyState() {
+    lastP21Report = null;
+    const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+    setTxt("p21CardConv", "-");
+    setTxt("p21CardConvMo", "Per bulan: -");
+    setTxt("p21CardPlan", "-");
+    setTxt("p21CardPlanMo", "Per bulan: -");
+    setTxt("p21CardDiff", "-");
+    setTxt("p21CardDiffRate", "Tarif efektif: -");
+    const tbody = document.getElementById("p21TableBody");
+    if (tbody) tbody.innerHTML = '<tr><td colspan="3" class="text-center text-sage py-6">Isi data karyawan di sebelah kiri lalu klik <strong>HITUNG PPH 21</strong>.</td></tr>';
+  }
+
+  function computeTaxPlan() {
+    const compName = (tpState.companyName || "").trim() ? tpState.companyName.trim().toUpperCase() : "PERUSAHAAN";
+    const year = (tpState.reportYear || "").trim() || "2026";
+    const omzetAnnual = (tpState.omzetMonthly || 0) * 12;
+    const hppNominal = omzetAnnual * ((tpState.hppPercent || 0) / 100);
+    const grossProfit = omzetAnnual - hppNominal;
+    const sgaSalaryAnnual = (tpState.sgaEmpCount || 0) * (tpState.sgaEmpSalary || 0) * 12;
+    const totalSga = sgaSalaryAnnual + (tpState.sgaOtherOps || 0);
+    const totalPremi = (tpState.allocEmpCount || 0) * (tpState.allocEmpPremi || 0) + (tpState.allocMgrCount || 0) * (tpState.allocMgrPremi || 0);
+    const annualLoanInterest = tpState.useLoan ? (tpState.loanPlafond || 0) * ((tpState.loanIR || 0) / 100) * ((tpState.loanUsage || 0) / 100) : 0;
+
+    const ebitLeft = grossProfit - totalSga;
+    const ebitRight = grossProfit - totalSga - totalPremi;
+    const npbtLeft = ebitLeft + (tpState.otherIncome || 0) - annualLoanInterest - (tpState.otherExpense || 0);
+    const npbtRight = ebitRight + (tpState.otherIncome || 0) - annualLoanInterest - (tpState.otherExpense || 0);
+
+    const taxTier = getTaxTier31E(omzetAnnual);
+    const taxLeft = calcPPhBadan31E(npbtLeft, omzetAnnual);
+    const taxRight = calcPPhBadan31E(npbtRight, omzetAnnual);
+    const eatLeft = npbtLeft - taxLeft;
+    const eatRight = npbtRight - taxRight;
+    const npmLeft = omzetAnnual > 0 ? (eatLeft / omzetAnnual) * 100 : 0;
+    const npmRight = omzetAnnual > 0 ? (eatRight / omzetAnnual) * 100 : 0;
+    const taxSaving = Math.max(0, taxLeft - taxRight);
+    const taxSavingPct = taxLeft > 0 ? (taxSaving / taxLeft) * 100 : 0;
+
+    const pctOfSales = (v) => omzetAnnual > 0 ? tpFmtPct((v / omzetAnnual) * 100) : "0,00%";
+    const premiPctSales = omzetAnnual > 0 ? (totalPremi / omzetAnnual) * 100 : 0;
+
+    const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+    setTxt("tpResultCompany", `${compName} (Tahun ${year})`);
+    setTxt("tpTaxTierBadge", `Tarif Pasal 31E: ${taxTier.label}`);
+    setTxt("tpCardSaving", `${tpFmtRp(taxSaving)}/thn`);
+    setTxt("tpCardSavingPct", `Efisiensi: ${tpFmtPct(taxSavingPct)} dari PPh Konvensional`);
+    setTxt("tpCardPremi", tpFmtRp(totalPremi));
+    setTxt("tpCardPremiMo", `${tpFmtRp(totalPremi / 12)}/bln • ${tpFmtPct(premiPctSales)} Sales`);
+    setTxt("tpCardNpm", `${tpFmtPct(npmLeft)} → ${tpFmtPct(npmRight)}`);
+    setTxt("tpCardTaxRateNote", taxTier.note);
+
+    const rows = [
+      { label: "Penjualan / Omzet Tahunan", l: tpFmtRp(omzetAnnual), lp: "100,00%", r: tpFmtRp(omzetAnnual), rp: "100,00%", type: "bold" },
+      { label: "HPP / COGS", l: tpFmtRp(hppNominal, true), lp: pctOfSales(hppNominal), r: tpFmtRp(hppNominal, true), rp: pctOfSales(hppNominal), type: "cost" },
+      { label: "Laba Kotor (Gross Profit)", l: tpFmtRp(grossProfit), lp: pctOfSales(grossProfit), r: tpFmtRp(grossProfit), rp: pctOfSales(grossProfit), type: "bold" },
+      { label: "Biaya Operasional (SG&A)", l: tpFmtRp(totalSga, true), lp: pctOfSales(totalSga), r: tpFmtRp(totalSga, true), rp: pctOfSales(totalSga), type: "cost" },
+      { label: "Alokasi Premi Dana Pesangon", l: "Rp 0", lp: "0,00%", r: tpFmtRp(totalPremi, true), rp: pctOfSales(totalPremi), type: "premi" },
+      { label: "Laba Usaha (EBIT)", l: tpFmtRp(ebitLeft), lp: pctOfSales(ebitLeft), r: tpFmtRp(ebitRight), rp: pctOfSales(ebitRight), type: "bold" },
+      { label: "Pendapatan Lain-lain", l: tpFmtRp(tpState.otherIncome), lp: pctOfSales(tpState.otherIncome), r: tpFmtRp(tpState.otherIncome), rp: pctOfSales(tpState.otherIncome), type: "normal" },
+      { label: "Bunga Kredit Modal Kerja", l: tpFmtRp(annualLoanInterest, true), lp: pctOfSales(annualLoanInterest), r: tpFmtRp(annualLoanInterest, true), rp: pctOfSales(annualLoanInterest), type: "cost" },
+      { label: "Biaya Lain-lain", l: tpFmtRp(tpState.otherExpense, true), lp: pctOfSales(tpState.otherExpense), r: tpFmtRp(tpState.otherExpense, true), rp: pctOfSales(tpState.otherExpense), type: "cost" },
+      { label: "Laba Sebelum Pajak (NPBT)", l: tpFmtRp(npbtLeft), lp: pctOfSales(npbtLeft), r: tpFmtRp(npbtRight), rp: pctOfSales(npbtRight), type: "bold" },
+      { label: `PPh Badan (${taxTier.label})`, l: tpFmtRp(taxLeft, true), lp: pctOfSales(taxLeft), r: tpFmtRp(taxRight, true), rp: pctOfSales(taxRight), type: "cost" },
+      { label: "Laba Bersih (EAT / Net Profit)", l: tpFmtRp(eatLeft), lp: pctOfSales(eatLeft), r: tpFmtRp(eatRight), rp: pctOfSales(eatRight), type: "net" },
+    ];
+
+    const tbody = document.getElementById("tpPlTableBody");
+    if (tbody) {
+      tbody.innerHTML = rows.map((row) => {
+        const trCls = row.type === "premi" ? "tp-row-premi" : row.type === "net" ? "tp-row-net" : row.type === "cost" ? "tp-row-cost" : row.type === "bold" ? "font-bold text-ivory" : "text-sage";
+        return `<tr class="${trCls}"><td>${row.label}</td><td class="text-right font-mono-num whitespace-nowrap">${row.l}</td><td class="text-right font-mono-num whitespace-nowrap tp-pct-cell">${row.lp}</td><td class="text-right font-mono-num whitespace-nowrap">${row.r}</td><td class="text-right font-mono-num whitespace-nowrap tp-pct-cell">${row.rp}</td></tr>`;
+      }).join("");
+    }
+
+    const regNotesHtml = `<div class="mt-3 pt-3 border-t border-white/10 space-y-1.5 text-xs text-sage/90"><div class="font-bold text-gold-300">Landasan Regulasi &amp; Rekomendasi Welly Leo:</div><p>a. <strong>UU No. 36 Tahun 2008 Pasal 6 &amp; Pasal 9:</strong> Premi asuransi dibayar pemberi kerja dapat dibiayakan (<em>Deductible Expense</em>) sepanjang diperhitungkan sebagai objek PPh 21.</p><p>b. <strong>UU No. 36 Tahun 2008 Pasal 4 ayat (3) huruf e:</strong> Pembayaran manfaat polis asuransi jiwa &amp; dwiguna kepada orang pribadi Bukan Objek PPh.</p><p>c. <strong>PP No. 35 Tahun 2021 &amp; UU Cipta Kerja:</strong> Ketentuan Uang Pesangon (UP), UPMK, dan Uang Penggantian Hak (UPH) — rekomendasi dari Welly Leo.</p></div>`;
+    const adviceHtml = `<p>Dengan mengalokasikan premi dana pesangon sebesar <strong class="text-gold-300">${tpFmtRp(totalPremi)}/tahun (${tpFmtPct(premiPctSales)} dari Sales)</strong>, perusahaan berpotensi menghemat PPh Badan sebesar <strong class="text-em-400">${tpFmtRp(taxSaving)}/tahun</strong> (${tpFmtPct(taxSavingPct)} lebih efisien) sekaligus membangun cadangan kewajiban pesangon sesuai regulasi.</p><p class="text-xs text-sage/90 mt-1.5">${taxTier.note}</p>${regNotesHtml}`;
+    const adv = document.getElementById("tpAdvisoryBody");
+    if (adv) adv.innerHTML = adviceHtml;
+
+    const exportRows = rows.map((row) => [row.label, row.l, row.lp, row.r, row.rp]);
+    lastTpReport = {
+      calcTitle: `Kalkulator Tax Planning — PPh Badan (${compName})`,
+      tableOnNewPage: true,
+      formulaNote: `Tarif PPh Badan otomatis sesuai Pasal 31E UU PPh (${taxTier.label}).`,
+      primaryLabel: "Penghematan PPh Badan (Tax Saving / Tahun)",
+      primaryFormatted: tpFmtRp(taxSaving),
+      primarySub: `Efisiensi ${tpFmtPct(taxSavingPct)} • Dana Pesangon: ${tpFmtRp(totalPremi)}/thn (${tpFmtPct(premiPctSales)} Sales)`,
+      metrics: [
+        { label: "Omzet Tahunan", value: tpFmtRp(omzetAnnual) },
+        { label: "Premi Dana Pesangon / Thn", value: `${tpFmtRp(totalPremi)} (${tpFmtPct(premiPctSales)} Sales)` },
+        { label: "PPh Badan Tanpa Program", value: tpFmtRp(taxLeft) },
+        { label: "PPh Badan Dengan Tax Plan", value: tpFmtRp(taxRight) },
+      ],
+      table: { headers: ["Komponen Laba Rugi", "Tanpa Program (Rp)", "% Sales", "Dengan Tax Plan (Rp)", "% Sales"], rows: exportRows, rowStatuses: rows.map((row) => row.type) },
+      adviceHtml,
+      summaryLines: [
+        `• Perusahaan: ${compName} (${year})`,
+        `• Omzet Tahunan: ${tpFmtRp(omzetAnnual)}`,
+        `• Premi Dana Pesangon: ${tpFmtRp(totalPremi)} / tahun (${tpFmtPct(premiPctSales)} Sales)`,
+        `• PPh Badan Konvensional: ${tpFmtRp(taxLeft)}`,
+        `• PPh Badan Dengan Tax Plan: ${tpFmtRp(taxRight)}`,
+        `• *Penghematan Pajak (Tax Saving): ${tpFmtRp(taxSaving)} / tahun (${tpFmtPct(taxSavingPct)})*`,
+      ],
+    };
+  }
+
+  function computePPh21() {
+    const status = p21State.p21PtkpStatus || "K/2";
+    const ptkp = PTKP_MAP[status] || 67500000;
+    const gajiBln = p21State.p21GajiPokok || 0;
+    const gajiThn = gajiBln * 12;
+    const thrThn = p21State.p21Thr || 0;
+    const premiThn = p21State.p21Premi || 0;
+
+    const jkk = gajiThn * 0.0024;
+    const jkm = gajiThn * 0.0030;
+    const bpjs = Math.min(gajiBln, 12000000) * 0.04 * 12;
+    const brutoConv = gajiThn + jkk + jkm + bpjs + thrThn;
+    const brutoPlan = brutoConv + premiThn;
+    const biayaJabConv = Math.min(brutoConv * 0.05, 6000000);
+    const biayaJabPlan = Math.min(brutoPlan * 0.05, 6000000);
+    const jht = gajiThn * 0.02;
+    const jp = Math.min(gajiBln * 0.01, 110863) * 12;
+    const nettoConv = Math.max(0, brutoConv - biayaJabConv - jht - jp);
+    const nettoPlan = Math.max(0, brutoPlan - biayaJabPlan - jht - jp);
+    const pkpConv = Math.max(0, Math.floor((nettoConv - ptkp) / 1000) * 1000);
+    const pkpPlan = Math.max(0, Math.floor((nettoPlan - ptkp) / 1000) * 1000);
+    const taxConv = calcProgPPh21(pkpConv);
+    const taxPlan = calcProgPPh21(pkpPlan);
+    const diff = Math.max(0, taxPlan.total - taxConv.total);
+    const effRate = premiThn > 0 ? (diff / premiThn) * 100 : 0;
+
+    const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+    setTxt("p21CardConv", tpFmtRp(taxConv.total));
+    setTxt("p21CardConvMo", `Per bulan: ${tpFmtRp(taxConv.total / 12)}`);
+    setTxt("p21CardPlan", tpFmtRp(taxPlan.total));
+    setTxt("p21CardPlanMo", `Per bulan: ${tpFmtRp(taxPlan.total / 12)}`);
+    setTxt("p21CardDiff", tpFmtRp(diff));
+    setTxt("p21CardDiffRate", `Tarif efektif atas premi: ${tpFmtPct(effRate)}`);
+
+    const rows = [
+      ["Gaji Pokok Tahunan (12 Bln)", tpFmtRp(gajiThn), tpFmtRp(gajiThn)],
+      ["JKK + JKM + BPJS Kesehatan", tpFmtRp(jkk + jkm + bpjs), tpFmtRp(jkk + jkm + bpjs)],
+      ["THR & Bonus Tahunan", tpFmtRp(thrThn), tpFmtRp(thrThn)],
+      ["Premi Dana Pesangon / Thn", "Rp 0", tpFmtRp(premiThn)],
+      ["Penghasilan Bruto Tahunan", tpFmtRp(brutoConv), tpFmtRp(brutoPlan)],
+      ["Pengurang (Biaya Jabatan, JHT, JP)", tpFmtRp(biayaJabConv + jht + jp, true), tpFmtRp(biayaJabPlan + jht + jp, true)],
+      ["Penghasilan Netto Tahunan", tpFmtRp(nettoConv), tpFmtRp(nettoPlan)],
+      [`PTKP (${status})`, tpFmtRp(ptkp, true), tpFmtRp(ptkp, true)],
+      ["PKP (Penghasilan Kena Pajak)", tpFmtRp(pkpConv), tpFmtRp(pkpPlan)],
+      ["Total PPh 21 Terutang / Tahun", tpFmtRp(taxConv.total), tpFmtRp(taxPlan.total)],
+      ["PPh 21 per Bulan", tpFmtRp(taxConv.total / 12), tpFmtRp(taxPlan.total / 12)],
+    ];
+
+    const tbody = document.getElementById("p21TableBody");
+    if (tbody) {
+      tbody.innerHTML = rows.map((r, idx) => {
+        const trCls = idx === 3 ? "tp-row-premi" : [5, 7].includes(idx) ? "tp-row-cost" : [4, 6, 8, 9].includes(idx) ? "font-bold text-ivory" : "text-sage";
+        return `<tr class="${trCls}"><td>${r[0]}</td><td class="text-right font-mono-num">${r[1]}</td><td class="text-right font-mono-num ${idx === 9 ? "wc-text-green" : ""}">${r[2]}</td></tr>`;
+      }).join("");
+    }
+
+    const empLabel = (p21State.p21EmpName || "").trim() || "Karyawan";
+    lastP21Report = {
+      calcTitle: `Kalkulator Tax Planning — Simulasi PPh 21 (${empLabel})`,
+      formulaNote: `Perhitungan PPh Pasal 21 Progresif UU HPP dengan status PTKP ${status}.`,
+      primaryLabel: "Selisih PPh 21 Karyawan / Tahun",
+      primaryFormatted: tpFmtRp(diff),
+      primarySub: `Tarif Efektif atas Premi: ${tpFmtPct(effRate)}`,
+      metrics: [
+        { label: "Gaji Pokok / Bulan", value: tpFmtRp(gajiBln) },
+        { label: "Premi Pesangon / Thn", value: tpFmtRp(premiThn) },
+        { label: "PPh 21 Konvensional", value: tpFmtRp(taxConv.total) },
+        { label: "PPh 21 Dengan Premi", value: tpFmtRp(taxPlan.total) },
+      ],
+      table: { headers: ["Komponen PPh 21", "Konvensional", "Dengan Premi"], rows, rowStatuses: ["normal", "normal", "normal", "premi", "bold", "cost", "bold", "cost", "bold", "net", "normal"] },
+      adviceHtml: `<p>Tambahan PPh 21 karyawan atas fasilitas premi dana pesangon sebesar ${tpFmtRp(premiThn)}/tahun adalah <strong>${tpFmtRp(diff)}/tahun</strong> (tarif efektif ${tpFmtPct(effRate)}).</p>`,
+      summaryLines: [
+        `• Karyawan: ${empLabel} (PTKP ${status})`,
+        `• Gaji Pokok: ${tpFmtRp(gajiBln)} / bln`,
+        `• Premi Pesangon: ${tpFmtRp(premiThn)} / thn`,
+        `• PPh 21 Konvensional: ${tpFmtRp(taxConv.total)} / thn`,
+        `• PPh 21 Dengan Premi: ${tpFmtRp(taxPlan.total)} / thn`,
+        `• *Selisih PPh 21: ${tpFmtRp(diff)} / thn (Tarif Efektif ${tpFmtPct(effRate)})*`,
+      ],
+    };
+  }
+
+  // Bind Sub-Tab 6A / 6B
+  if (pesangonSubTabsEl) {
+    pesangonSubTabsEl.querySelectorAll("[data-pesangon-subtab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activePesangonSubTab = btn.getAttribute("data-pesangon-subtab") || "6a";
+        syncKrkSubTabs();
+      });
+    });
+  }
+  if (tpModeBadanBtn) tpModeBadanBtn.addEventListener("click", () => setTpMode("badan"));
+  if (tpModePph21Btn) tpModePph21Btn.addEventListener("click", () => setTpMode("pph21"));
+
+  // Bind Currency / Integer / Percent Inputs with live thousand separator
+  const tpNumMap = [
+    ["tpOmzetMonthly", "omzetMonthly"], ["tpSgaEmpCount", "sgaEmpCount"],
+    ["tpSgaEmpSalary", "sgaEmpSalary"], ["tpSgaOtherOps", "sgaOtherOps"],
+    ["tpOtherIncome", "otherIncome"], ["tpOtherExpense", "otherExpense"],
+    ["tpAllocEmpCount", "allocEmpCount"], ["tpAllocEmpPremi", "allocEmpPremi"],
+    ["tpAllocMgrCount", "allocMgrCount"], ["tpAllocMgrPremi", "allocMgrPremi"],
+    ["tpLoanPlafond", "loanPlafond"],
+  ];
+  tpNumMap.forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", () => {
+      const val = tpParseNum(el.value);
+      tpState[key] = val;
+      el.value = tpFmtNum(val);
+      updateTpInlineHints();
+    });
+  });
+
+  [["tpHppPercent", "hppPercent"], ["tpLoanIR", "loanIR"], ["tpLoanUsage", "loanUsage"]].forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", () => {
+      tpState[key] = tpParsePct(el.value);
+      updateTpInlineHints();
+    });
+  });
+
+  const tpCompEl = document.getElementById("tpCompanyName");
+  if (tpCompEl) tpCompEl.addEventListener("input", () => { tpState.companyName = tpCompEl.value; });
+  const tpYearEl = document.getElementById("tpReportYear");
+  if (tpYearEl) tpYearEl.addEventListener("input", () => { tpState.reportYear = tpYearEl.value.replace(/[^0-9]/g, ""); tpYearEl.value = tpState.reportYear; });
+  const tpUseLoanEl = document.getElementById("tpUseLoan");
+  if (tpUseLoanEl) {
+    tpUseLoanEl.addEventListener("change", () => {
+      tpState.useLoan = tpUseLoanEl.checked;
+      const loanFieldsEl = document.getElementById("tpLoanFields");
+      if (loanFieldsEl) loanFieldsEl.classList.toggle("hidden", !tpState.useLoan);
+      updateTpInlineHints();
+    });
+  }
+
+  // Bind PPh 21 Inputs
+  [["p21EmpAge", "p21EmpAge"], ["p21GajiPokok", "p21GajiPokok"], ["p21Thr", "p21Thr"], ["p21Premi", "p21Premi"]].forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", () => {
+      const val = tpParseNum(el.value);
+      p21State[key] = val;
+      el.value = tpFmtNum(val);
+    });
+  });
+  const p21NameEl = document.getElementById("p21EmpName");
+  if (p21NameEl) p21NameEl.addEventListener("input", () => { p21State.p21EmpName = p21NameEl.value; });
+  const p21PtkpEl = document.getElementById("p21PtkpStatus");
+  if (p21PtkpEl) p21PtkpEl.addEventListener("change", () => { p21State.p21PtkpStatus = p21PtkpEl.value; });
+
+  // Bind Hitung & Reset Buttons
+  const tpCalcBtn = document.getElementById("tpCalcBtn");
+  if (tpCalcBtn) tpCalcBtn.addEventListener("click", computeTaxPlan);
+  ["tpResetBtn", "tpResetBtnTop"].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) btn.addEventListener("click", () => { tpState = getDefaultTpState(); syncTpInputsFromState(); showTpStandbyState(); });
+  });
+  const p21CalcBtn = document.getElementById("p21CalcBtn");
+  if (p21CalcBtn) p21CalcBtn.addEventListener("click", computePPh21);
+  ["p21ResetBtn", "p21ResetBtnTop"].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) btn.addEventListener("click", () => { p21State = getDefaultP21State(); syncTpInputsFromState(); showP21StandbyState(); });
+  });
+
+  syncTpInputsFromState();
+  showTpStandbyState();
+  showP21StandbyState();
+
   // Initialize from URL params (?advisor=1&d=...) or URL hash
   const urlParams = new URLSearchParams(window.location.search);
   const isAdvisorParam = urlParams.get("advisor") === "1";
@@ -2106,6 +2610,16 @@
         renderCalculator("krk");
         computeWorkingCapital();
         restoredFromLink = true;
+      } else if (parsed && parsed.id === "pesangon" && parsed.sub === "6b" && parsed.d) {
+        tpState = Object.assign(getDefaultTpState(), parsed.d);
+        p21State = Object.assign(getDefaultP21State(), parsed.d);
+        syncTpInputsFromState();
+        activePesangonSubTab = "6b";
+        setTpMode(parsed.d.tpMode || "badan");
+        renderCalculator("pesangon");
+        if (activeTpMode === "pph21") computePPh21();
+        else computeTaxPlan();
+        restoredFromLink = true;
       } else if (parsed && CALCULATORS[parsed.id] && parsed.d) {
         stateMap[parsed.id] = Object.assign({}, CALCULATORS[parsed.id].defaults, parsed.d);
         activeKrkSubTab = "1a";
@@ -2124,6 +2638,9 @@
     if (initialHash === "wc" || initialHash === "krk-1b") {
       activeKrkSubTab = "1b";
       renderCalculator("krk");
+    } else if (initialHash === "tax-planning" || initialHash === "pesangon-6b") {
+      activePesangonSubTab = "6b";
+      renderCalculator("pesangon");
     } else {
       renderCalculator(CALCULATORS[initialHash] ? initialHash : "krk");
     }
