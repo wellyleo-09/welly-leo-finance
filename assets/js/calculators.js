@@ -1417,7 +1417,7 @@
         id: activeId,
         sub: isWc1b ? "1b" : isPes6b ? "6b" : activeId === "krk" ? activeKrkSubTab : "1a",
         c: { n: client.name, a: client.age, b: client.business, t: client.topic },
-        d: isWc1b ? wcState : isPes6b ? Object.assign({ tpMode: activeTpMode }, tpState, p21State) : stateMap[activeId],
+        d: isWc1b ? wcState : isPes6b ? Object.assign({}, activeTpMode === "pph21" ? p21State : tpState, { tpMode: activeTpMode }) : stateMap[activeId],
       };
       const jsonStr = JSON.stringify(payloadObj);
       const b64 = btoa(unescape(encodeURIComponent(jsonStr)))
@@ -2611,8 +2611,12 @@
         computeWorkingCapital();
         restoredFromLink = true;
       } else if (parsed && parsed.id === "pesangon" && parsed.sub === "6b" && parsed.d) {
-        tpState = Object.assign(getDefaultTpState(), parsed.d);
-        p21State = Object.assign(getDefaultP21State(), parsed.d);
+        const defTp = getDefaultTpState();
+        const defP21 = getDefaultP21State();
+        tpState = Object.assign({}, defTp);
+        p21State = Object.assign({}, defP21);
+        Object.keys(defTp).forEach((k) => { if (parsed.d[k] !== undefined) tpState[k] = parsed.d[k]; });
+        Object.keys(defP21).forEach((k) => { if (parsed.d[k] !== undefined) p21State[k] = parsed.d[k]; });
         syncTpInputsFromState();
         activePesangonSubTab = "6b";
         setTpMode(parsed.d.tpMode || "badan");
